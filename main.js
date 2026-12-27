@@ -137,7 +137,7 @@ async function copyText(text) {
   return done;
 }
 
-/* 앱·웹 항목마다 공유 주소 복사 버튼. 항목 주소는 li의 id */
+/* 앱·웹 항목마다 공유 주소 복사 버튼. li의 id가 곧 주소이고, 그 폴더의 페이지에 미리보기 정보가 있음 */
 document.querySelectorAll('#games li[id]').forEach((item) => {
   const button = document.createElement('button');
   const name = item.querySelector('strong').textContent;
@@ -149,7 +149,7 @@ document.querySelectorAll('#games li[id]').forEach((item) => {
   item.querySelector('strong').id = `${item.id}-name`;
   label('링크 복사', 'Copy link');
   button.addEventListener('click', async () => {
-    const address = `https://jubo.kim/#${item.id}`;
+    const address = `https://jubo.kim/${item.id}/`;
     if (!await copyText(address)) { prompt(name, address); return; }
     label('복사됨!', 'Copied!');
     clearTimeout(timer);
@@ -228,6 +228,11 @@ $('form').addEventListener('submit', async (event) => {
 });
 
 /* 시작 */
+/* 옛 주소에서 /index.html로 들어온 경우: 주소창을 정리하고, 기기에 남은 옛 이동 기억을 새 페이지로 덮음 */
+if (location.pathname === '/index.html') {
+  history.replaceState(null, '', `/${location.search}${location.hash}`);
+  fetch('/', { cache: 'reload' }).catch(() => {});
+}
 const asked = new URLSearchParams(location.search).get('lang') || store.get('lang');
 setLang(asked === 'en' ? 'en' : 'ko');
 setDark(store.get('theme') === 'dark');
