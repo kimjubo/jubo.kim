@@ -82,7 +82,19 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 /* 색이 섞이는 동안 그림 속 도형 수천 개를 다시 계산하지 않게 여기서 끊음 */
 .scene, .sheet { color: #000; --ink: #000; --bg: #000; --on: #000; --soft: #000; --tint: #000; --line: #000; --field: #000; --edge: #000; --grid: #000; --bar: #000; --hello: #000; color-scheme: light; --fade: 0s; }
 .world { position: absolute; inset: 0; }
-.hi { color: var(--hello); position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-top: .1em; font-weight: 900; font-size: clamp(56px, 7.4vw, 150px); line-height: 1; letter-spacing: -.05em; white-space: nowrap; will-change: transform; pointer-events: none; }
+/* 인사말: 하늘과 산 사이. --u는 그림 한 칸의 화면 크기 */
+.greet { position: absolute; inset: 0; color: #07573a; font-weight: 900; font-size: clamp(56px, 7.4vw, 150px); line-height: 1; white-space: nowrap; will-change: transform; pointer-events: none; }
+.night .greet { color: #fff0cf; }
+.hi { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 410 - .5em); text-align: center; letter-spacing: -.05em; animation: rise 2.8s .3s cubic-bezier(.16, .8, .3, 1) both; }
+.greet b { position: absolute; left: var(--p); bottom: calc(var(--u) * 250); font: inherit; opacity: 0; animation: drift var(--t) var(--d) linear infinite; }
+@keyframes rise { from { transform: translateY(calc(var(--u) * 100 + .7em)); } to { transform: none; } }
+@keyframes drift {
+  0% { opacity: .6; transform: translate(calc(var(--p) * -1), 0); }
+  14% { transform: translate(calc(var(--p) * -1 + 12px), calc(var(--u) * -130)); }
+  28% { transform: translate(calc(var(--p) * -1 - 10px), calc(var(--u) * -260)); }
+  36% { opacity: .6; }
+  46%, 100% { opacity: 0; transform: translate(calc(var(--p) * -1 + 8px), calc(var(--u) * -430)); }
+}
 .hero .actions { position: absolute; z-index: 3; inset: auto 0 1.5rem; justify-content: flex-end; pointer-events: none; }
 .hero .actions a { pointer-events: auto; }
 /* 커서 그림자: 옅은 그늘 위에 도면 선만 얹음(검정은 screen에서 사라짐) */
@@ -96,7 +108,9 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .sheet svg .k, .world svg .d { display: none; }
 .sheet svg .d * { fill: none; stroke: #ffe27a; }
 .sheet svg .d text { fill: #ffe27a; stroke: none; font-weight: 500; font-size: 13px; letter-spacing: 0; }
-.sheet .hi { color: transparent; -webkit-text-stroke: 1.5px #f1fff6; }
+/* 도면에는 큰 인사만. 작은 인사까지 그리면 느려짐 */
+.sheet .greet b { display: none; }
+.sheet .greet { color: #000; -webkit-text-stroke: 1.5px #f1fff6; }
 /* 움직이는 것들: 그림 속 자리는 street.js가 정함 */
 .flow { transform: translateX(var(--rest)); animation: flow var(--t) var(--d) linear infinite; }
 .float { animation: float var(--t) var(--d) ease-in-out infinite alternate; }
@@ -105,17 +119,6 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .spin { animation: spin var(--t) linear infinite; }
 .fly { transform: translateX(var(--rest)); animation: fly var(--t) var(--d) linear infinite; }
 .drive { transform: translateX(var(--rest)); animation: var(--k) var(--t) var(--d) linear infinite; }
-/* 인사말: 0.5초마다 다음 글자가 건반처럼 눌림. 8초에 한 번 되풀이 */
-.key { display: inline-block; transform-origin: 50% 100%; animation: key 8s calc(1s + var(--i) * .125s) infinite; }
-.still .key { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .key { animation: none; } }
-@keyframes key {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  .4% { transform: translateY(.15em) scaleY(.94); }
-  .85% { transform: translateY(.15em) scaleY(.94); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  1.5% { transform: translateY(-.025em); }
-  1.9%, 100% { transform: none; }
-}
 @keyframes flow { from { transform: translateX(-800px); } to { transform: translateX(3000px); } }
 @keyframes float { 0% { transform: translate(0, 9px) rotate(-.4deg); } 50% { transform: translate(var(--x), -2px); } 100% { transform: translate(0, -15px) rotate(.4deg); } }
 @keyframes flap { from { transform: scaleY(1.15); } to { transform: scaleY(-.45); } }
@@ -125,7 +128,8 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 @keyframes drive-right { 0% { transform: translateX(-660px); } 28%, 100% { transform: translateX(2860px); } }
 @keyframes drive-left { 0% { transform: translateX(2820px); } 22%, 100% { transform: translateX(-640px); } }
 @keyframes drive-bike { 0% { transform: translateX(-560px); } 42%, 100% { transform: translateX(2760px); } }
-.still .hero svg * { animation-play-state: paused; }
+.still .hero svg *, .still .greet * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hi { animation: none; } .greet b { animation: none; opacity: .6; transform: translate(calc(var(--p) * -1), calc(var(--u) * -330)); } .greet b:nth-of-type(even) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero svg * { animation: none !important; } }
 html:not(.js) .shadow, html:not(.js) .lens { display: none; }
 .actions .text:last-child { padding-right: 0; }

@@ -8,12 +8,24 @@
   const find = (selector) => [...hero.querySelectorAll(selector)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const [world, shadow, lens, sheet] = ['.world', '.shadow', '.lens', '.sheet'].map((s) => hero.querySelector(s));
-  const greetings = find('.hi');
-  /* 글자를 하나씩 나눔. 읽어주는 기기에는 한 낱말로 남김 */
-  find('.hi > span').forEach((word) => {
-    const text = word.textContent;
-    const keys = [...text].map((letter, i) => `<span class="key" style="--i:${i}">${letter}</span>`).join('');
-    word.innerHTML = `<span class="sr">${text}</span><span aria-hidden="true">${keys}</span>`;
+
+  /* 하늘과 산 사이에 끼우는 인사말. 가운데 큰 인사는 한 번 떠오르고, 열 나라 인사는 산 곳곳에서 계속 떠오름 */
+  const WORDS = [['ja', 'こんにちは'], ['es', '¡Hola!'], ['zh-Hans', '你好'], ['fr', 'Bonjour'], ['ar', 'مرحبا'], ['', '<span lang="ko">Hello</span><span lang="en">안녕하세요</span>'], ['hi', 'नमस्ते'], ['de', 'Guten Tag'], ['ru', 'Здравствуйте'], ['vi', 'Xin chào']];
+  const EVERY = 2.6;
+  let places = [];
+  /* 가로 열 칸을 섞어 하나씩 뽑으므로 무작위여도 겹치지 않음 */
+  const place = () => {
+    if (!places.length) places = WORDS.map((_, i) => i).sort(() => Math.random() - .5);
+    return 3 + places.pop() * 10.2 + Math.random() * 3 - 1.5;
+  };
+  const floats = WORDS.map(([lang, word], i) => ({ lang, word, left: place(), delay: 1.6 + i * EVERY + Math.random(), size: .27 + Math.random() * .13 }));
+  const greet = () => `<div class="greet" aria-hidden="true" style="--t:${WORDS.length * EVERY}s">${floats.map((f) => `<b${f.lang && ` lang="${f.lang}"`} style="--p:${f.left}%;font-size:${f.size}em;--d:${f.delay}s">${f.word}</b>`).join('')}<div class="hi"><span lang="ko">안녕하세요?</span><span lang="en">Hello</span></div></div>`;
+  /* 한 번 올라갈 때마다 다음 자리를 새로 뽑음. 낮 그림, 밤 그림, 도면이 같은 자리를 씀 */
+  hero.addEventListener('animationiteration', ({ animationName, target }) => {
+    if (animationName !== 'drift' || !scene.contains(target)) return;
+    const i = [...target.parentElement.children].indexOf(target);
+    floats[i].left = place();
+    find('.greet').forEach((group) => { group.children[i].style.setProperty('--p', `${floats[i].left}%`); });
   });
 
   const { defs, layers } = streetArt;
@@ -41,7 +53,7 @@
   const nightDefs = night(defs).replace(/(id="shopg".*?)#[0-9a-f]{6}(.*?)#[0-9a-f]{6}/, '$1#8a6a3c$2#ffe0a0');
 
   let view = '0 150 2200 750';
-  const drawing = (dark) => layers.map(([, svg]) => `<svg viewBox="${view}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${dark ? own(night(svg)) : svg}</svg>`).join('');
+  const drawing = (dark) => layers.map(([, svg], i) => `<svg viewBox="${view}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${dark ? own(night(svg)) : svg}</svg>${i ? '' : greet()}`).join('');
   defsBox.innerHTML = defs + own(nightDefs);
   sheet.insertAdjacentHTML('afterbegin', drawing(false));
 
@@ -67,7 +79,7 @@
     scene = document.createElement('div');
     scene.className = dark ? 'scene night' : 'scene';
     scene.innerHTML = drawing(dark);
-    world.insertBefore(scene, world.querySelector('.hi'));
+    world.append(scene);
     if (width) draw();
     setMotion();
     if (!before) return;
@@ -77,6 +89,16 @@
     fade.onfinish = () => before.remove();
   }
 
+  /* 아래쪽 건물과 길: 움직이지 않으니 이미지로 구워서 가볍게. 낮과 밤을 겹쳐 두고 CSS로 바꿈 */
+  const picture = (x, y, w, h, art, tones) => URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w * 2}" height="${h * 2}"><style>.d{display:none}</style>${tones}${art}</svg>`], { type: 'image/svg+xml' }));
+  const twin = (x, y, w, h, art) => `<img class="day" alt="" src="${picture(x, y, w, h, art, defs)}"><img class="night" alt="" src="${picture(x, y, w, h, night(art), nightDefs)}">`;
+  document.querySelectorAll('.house').forEach((spot) => {
+    const { w, svg } = streetArt.houses[spot.dataset.house];
+    spot.innerHTML = twin(w / 2 - 98, 478, 196, 322, svg);
+  });
+  const strip = document.getElementById('strip');
+  if (strip) strip.innerHTML = twin(0, 616, 2200, 240, streetArt.strip);
+
   let width = 0, height = 0, x = 0, y = 0, goalX = 0, goalY = 0;
   let visible = false, touched = false, frame = 0;
   const move = (el, dx, dy) => { el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`; };
@@ -85,7 +107,7 @@
     const px = calm.matches ? 0 : x / width - .5;
     const py = calm.matches ? 0 : y / height - .5;
     find('.scene, .sheet').forEach((group) => [...group.querySelectorAll('svg')].forEach((svg, i) => move(svg, -px * layers[i][0] * 56, -py * layers[i][0] * 26)));
-    greetings.forEach((el) => move(el, px * 14, py * 8));
+    find('.greet').forEach((el) => move(el, -px * 14, -py * 7));
     move(lens, x, y);
     move(shadow, x, y);
     const half = lens.offsetWidth / 2;
@@ -100,6 +122,8 @@
     const span = Math.min(2880, Math.max(2200, width / height * 750 * 1.05));
     view = `${1100 - span / 2} 150 ${span} 750`;
     find('.world svg, .sheet svg').forEach((svg) => svg.setAttribute('viewBox', view));
+    /* 그림 한 칸이 화면에서 몇 px인지. 인사말이 산 높이에 맞춰 떠오르게 함 */
+    hero.style.setProperty('--u', `${Math.max(width * 1.08 / span, height * 1.03 / 750)}px`);
     if (!touched) { goalX = x = width * .3; goalY = y = height * .66; }
     draw();
   }

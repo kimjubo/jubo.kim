@@ -16,37 +16,6 @@ const dimH=(x,y,w)=>`<g class="d"><path d="M${x} ${y-7}v14M${x+w} ${y-7}v14M${x}
 const dimV=(x,y,h)=>`<g class="d"><path d="M${x-7} ${y}h14M${x-7} ${y+h}h14M${x} ${y}v${h}M${x-3} ${y+8}l3-8l3 8M${x-3} ${y+h-8}l3 8l3-8"/><text transform="translate(${x-6} ${y+h/2}) rotate(-90)" text-anchor="middle">${n(h)*50|0}</text></g>`;
 const axis=(x,y,r)=>`<g class="d"><path stroke-dasharray="14 4 3 4" d="M${x-r*1.3} ${y}h${r*2.6}M${x} ${y-r*1.3}v${r*2.6}"/><text x="${x+r*.75}" y="${y-r*.9}">R${r*50|0}</text></g>`;
 
-/* 창문 */
-const win=(x,y,w,h,o={})=>{const t=o.t||IV,a=o.arch,body=a?`M${x} ${y+h}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y+h}z`:`M${x} ${y}h${w}v${h}h${-w}z`,q=o.q||3;
- let s=a?P(`M${x-q} ${y+h+q}V${y+w/2}a${w/2+q} ${w/2+q} 0 0 1 ${w+q*2} 0V${y+h+q}z`,t):R(x-q,y-q,w+q*2,h+q*2,t);
- s+=P(body,o.lit?'url(#lit)':'url(#gl)');
- if(!o.lit)s+=P(`M${x+w*.12} ${y+h}L${x+w*.72} ${y+(a?w*.3:0)}h${w*.2}L${x+w*.4} ${y+h}z`,'#ffffff55','k');
- if(o.cur)s+=P(`M${x} ${y+(a?w*.4:0)}h${w*.36}q0 ${h*.45} ${-w*.36} ${h*.62}z`,'#fff8ecd9','k')+P(`M${x+w} ${y+(a?w*.4:0)}h${-w*.36}q0 ${h*.45} ${w*.36} ${h*.62}z`,'#fff8ecd9','k');
- s+=shade(a?`M${x} ${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0v5a${w/2} ${w/2} 0 0 0 ${-w} 0z`:`M${x} ${y}h${w}v5h${-w+4}v${h-5}h-4z`,.22);
- s+=L(`M${n(x+w/2)} ${n(y+(a?0:0))}V${n(y+h)}M${n(x)} ${n(y+h*(a?.42:.36))}h${n(w)}`,t,2);
- if(!o.ns)s+=R(x-q-4,y+h+q,w+q*2+8,5,o.sc||t)+shade(`M${x-q-2} ${y+h+q+5}h${w+q*2+4}v3h${-w-q*2-4}z`);
- if(o.box)s+=R(x-3,y+h-6,w+6,10,TEs,1)+[...Array(5)].map((_,i)=>C(x+w*(i+.5)/5,y+h-9-(i%2)*2,w*.13,i%2?'#4c9a78':'#2f7f62')).join('')+[.2,.55,.85].map(i=>C(x+w*i,y+h-13,2.4,[RED,MU,IV][i*3|0],'k')).join('');
- return s};
-const row=(x,y,w,k,ww,h,o={})=>[...Array(k)].map((_,i)=>win(x+w*(i+.5)/k-ww/2,y,ww,h,{...o,lit:rnd()<.16,cur:rnd()<.35,box:o.box&&rnd()<.5})).join('');
-const cornice=(x,y,w,f,fs,h=16)=>{let s=R(x-4,y,w+8,h*.45,f)+R(x-9,y-h*.5,w+18,h*.55,f)+R(x-9,y-h*.5+h*.45,w+18,2,fs,0,'k');for(let i=0;i<w/11-1;i++)s+=R(x+4+i*11,y+h*.45,5,6,fs);return s+shade(`M${x} ${y+h*.45+6}h${w}v7h${-w}z`,.13)};
-const wall=(x,y,w,b,f,fs,sw=.16)=>R(x,y,w,b-y,f)+R(x,y,w,b-y,'url(#face)',0,'k')+P(`M${n(x+w*(1-sw))} ${y}h${n(w*sw)}V${b}h${n(-w*sw)}z`,fs,'k');
-const rail=(x,y,w,c=INK)=>{let d='';for(let i=0;i<=w/6;i++)d+=`M${n(x+i*6)} ${y}v18`;return R(x-3,y+18,w+6,5,IVs)+L(d,c,1.3)+L(`M${x-2} ${y}h${w+4}`,c,2.4)+shade(`M${x-2} ${y+23}h${w+4}v6h${-w-4}z`,.18)};
-const bricks=(x,y,w,h,c)=>{let d='';for(let i=0;i<w*h/520;i++){const X=x+rnd()*(w-14),Y=y+(rnd()*(h/8)|0)*8;d+=`M${n(X)} ${n(Y)}h10`}return`<path class="l k" d="${d}" stroke="${c}" stroke-width="3" fill="none"/>`};
-const awn=(x,y,w,h,c1,c2=IV)=>{const k=Math.round(w/15),q=w/k,e=9;let s='';for(let i=0;i<k;i++){const a=x+i*q,b0=x-e+i*(w+e*2)/k,q2=(w+e*2)/k,c=i%2?c2:c1;s+=P(`M${n(a)} ${y}h${n(q)}L${n(b0+q2)} ${y+h}h${n(-q2)}z`,c)+P(`M${n(b0)} ${y+h}h${n(q2)}v5a${n(q2/2)} ${n(q2/2)} 0 0 1 ${n(-q2)} 0z`,c)+shade(`M${n(b0)} ${y+h}h${n(q2)}v5a${n(q2/2)} ${n(q2/2)} 0 0 1 ${n(-q2)} 0z`,.13)}return s+shade(`M${x} ${y+h+12}h${w}v10h${-w}z`,.2)};
-/* 상점 1층 */
-const shop=(x,b,w,h,o)=>{const y=b-h,dw=Math.min(38,w*.26),dx=o.dl?x+10:x+w-dw-10,gx=o.dl?dx+dw+8:x+10,gw=w-dw-28;
- let s=R(x,y,w,h,o.f)+R(x,y,w,3,'#ffffff44',0,'k');
- s+=R(gx,y+34,gw,h-54,'url(#shopg)')+(o.show?o.show(gx,b-20,gw,h-54):'')+P(`M${n(gx+gw*.1)} ${b-20}L${n(gx+gw*.5)} ${y+34}h${n(gw*.16)}L${n(gx+gw*.26)} ${b-20}z`,'#ffffff3d','k')+L(`M${n(gx)} ${y+34}h${n(gw)}V${b-20}h${n(-gw)}zM${n(gx+gw/2)} ${y+34}V${b-20}`,o.tr||IV,3);
- s+=R(gx,b-17,gw,11,o.p||'#00000022',1)+R(dx,y+34,dw,h-34,o.tr||IV,1)+R(dx+5,y+39,dw-10,h-66,'url(#gl)',1)+P(`M${dx+8} ${b-28}L${dx+dw-10} ${y+42}v14L${dx+15} ${b-28}z`,'#ffffff66','k')+R(o.dl?dx+dw-9:dx+5,b-46,3,14,MUs,1)+R(x-2,b-5,w+4,5,'#8fa09a');
- /* 가게 위 채광창 */
- {const k=Math.round((w-12)/24),q=(w-12)/k;for(let i=0;i<k;i++)s+=R(x+6+i*q+1.5,y+8,q-3,18,i%3==1?'url(#lit)':'url(#gl)',1)+L(`M${n(x+6+i*q+1.5)} ${y+8}h${n(q-3)}v18h${n(-q+3)}z`,o.tr||IV,2)}
- if(o.aw)s+=awn(x+4,y+31,w-8,20,o.aw);
- return s};
-/* 진열창 안 */
-const gallery=(x,b,w,h)=>R(x+8,b-h+10,w*.36,h*.55,IV)+R(x+12,b-h+14,w*.36-8,h*.55-8,BU)+P(`M${n(x+12)} ${n(b-h*.45-6)}l${n(w*.12)} -16l${n(w*.1)} 9l${n(w*.36-8-w*.22)} -6v13z`,TL)+C(x+w*.3,b-h+22,4,MU)+L(`M${n(x+w*.72)} ${b-h+10}L${n(x+w*.58)} ${b}M${n(x+w*.72)} ${b-h+10}L${n(x+w*.88)} ${b}`,WD,2.5)+R(x+w*.58,b-h+16,w*.3,h*.5,IV)+P(`M${n(x+w*.62)} ${n(b-h*.55)}q8-22 16-4t16-6`,'none','l');
-const film=(x,b,w,h)=>[0,1,2].map(i=>R(x+6+i*(w-8)/3,b-h+8,(w-8)/3-6,h-18,[TE,TL,MU][i],1)+C(x+6+i*(w-8)/3+((w-8)/3-6)/2,b-h*.6,7,[IV,MU,DK][i])+R(x+9+i*(w-8)/3,b-22,(w-8)/3-12,3,IV)).join('');
-const vinyl=(x,b,w,h)=>[.22,.5,.78].map((i,j)=>C(x+w*i,b-h*.62,11,DK)+C(x+w*i,b-h*.62,4,[RED,MU,SA][j])).join('')+P(`M${n(x+w*.12)} ${b}v-13h${n(w*.76)}v13z`,WD)+L([...Array(9)].map((_,i)=>`M${n(x+w*(.17+i*.08))} ${b-13}v-9`).join(''),IV,3);
-const tech=(x,b,w,h)=>R(x+w*.1,b-34,w*.42,26,DK,2)+R(x+w*.1+3,b-31,w*.42-6,20,'#8fe0cf',1)+L(`M${n(x+w*.16)} ${b-25}h14M${n(x+w*.16)} ${b-19}h22`,TL,2)+R(x+w*.27,b-8,w*.08,8,DK)+R(x+w*.66,b-38,w*.17,34,DK,4)+R(x+w*.66+2,b-34,w*.17-4,25,MU,1);
 /* 나무: 세 톤의 잎 덩어리 */
 const tree=(x,b,s,p=['#1f6b55','#3d9473','#79bf98'])=>{let o=P('M-6 0q3-40-1-78l-20-26l5-3l18 20l1-30h6l2 34l19-24l5 4l-21 32q-3 34 1 71z','#7c5a45')+shade('M2 0q-2-40 1-74l5-8q-4 40 1 82z',.25);const blob=(k,ex,ey,rx,ry,r0,r1,f)=>{for(let i=0;i<k;i++){const a=i/k*6.283+rnd(),q=Math.sqrt(rnd());o+=C(ex+Math.cos(a)*rx*q,ey+Math.sin(a)*ry*q,rg(r0,r1),f)}};blob(15,0,-128,42,40,15,23,p[0]);blob(12,-8,-137,34,31,11,17,p[1]);blob(9,-17,-149,22,18,6,10,p[2]);return E(x+14*s,b+1,48*s,5*s,SH+'2b','k')+T(x,b,s,o+R(-20,-8,40,8,'#8fa09a',2))};
 const cypress=(x,b,s,f='#2c7d66',g='#1d5f50')=>T(x,b,s,R(-3,-12,6,12,'#7c5a45')+P('M0-150Q26-70 17-20Q0-2-17-20Q-26-70 0-150z',f)+P('M0-150Q26-70 17-20Q8-9 2-9Q14-70 0-150z',g,'k')+L('M-8-34q-5-28 1-52M-1-60q-3-24 2-44M-6-22q2-10-1-20','#6db594',2,'k')+R(-14,-14,28,14,TE,2)+R(-16,-17,32,6,TEs,1));
@@ -74,31 +43,27 @@ const crane=(x,b,y)=>{const c=MU,e=MUs;let d='',a='';for(let i=0;i<(b-y)/22;i++)
 
 /* 건물 */
 const base=800;
-const classic=(x,w,y)=>{let s=wall(x,y,w,base,IV,IVs)+cornice(x,y,w,IV,IVs,22);for(let i=0;i<4;i++){const Y=y+38+i*88;s+=row(x+6,Y,w-12,3,28,52,{t:'#fffaf0',arch:i==0||i==3,box:i==2,sc:IVs});if(i<3)s+=R(x,Y+70,w,5,'#fffaf0')+shade(`M${x} ${Y+75}h${w}v3h${-w}z`)}return s+R(x+18,y-46,44,36,TEs)+R(x+14,y-50,52,7,TE)+R(x+w-44,y-30,22,20,ST)+L(`M${x+w-40} ${y-24}h14M${x+w-40} ${y-18}h14`,'#8fa09a',2)+dimV(x-14,y,base-y)};
-const brick=(x,w,y)=>{let g=`M${x} ${y}v-14h${w*.16}v-18h${w*.16}v-18h${w*.36}v18h${w*.16}v18h${w*.16}v14z`;let s=wall(x,y-1,w,base,TE,TEs)+bricks(x+3,y+4,w*.8,base-y-90,'#c65a3f')+P(g,TE)+L(`M${x-3} ${y-14}h${w*.16+3}v-18h${w*.16}v-18h${w*.36}v18h${w*.16}v18h${w*.16+3}`,IV,5)+C(x+w/2,y-20,12,IV)+C(x+w/2,y-20,9,'#fff')+L(`M${x+w/2} ${y-20}v-6M${x+w/2} ${y-20}h5`,INK,2);
- for(let i=0;i<4;i++)s+=row(x+6,y+18+i*70,w-12,3,24,42,{box:i==1});return s};
-const mansard=(x,w,y)=>{let s=P(`M${x-5} ${y}L${x+12} ${y-58}H${x+w-12}L${x+w+5} ${y}z`,TL)+P(`M${x+w*.8} ${y-58}h${w*.2-12}L${x+w+5} ${y}h-${w*.2}z`,TLs,'k');let t='';for(let j=0;j<5;j++)for(let i=0;i<w/14-2;i++)t+=`M${n(x+14+i*14+(j%2)*7)} ${y-48+j*11}q5 5 10 0`;s+=`<path class="l k" d="${t}" fill="none" stroke="#256864" stroke-width="1.6"/>`;
- s+=[.25,.7].map(i=>P(`M${n(x+w*i-19)} ${y-36}L${n(x+w*i)} ${y-56}L${n(x+w*i+19)} ${y-36}z`,IV)+R(x+w*i-15,y-37,30,34,IV)+win(x+w*i-9,y-32,18,24,{ns:1})).join('')+R(x+w-34,y-84,18,40,TE)+R(x+w-37,y-88,24,6,TEs);
- return s+wall(x,y,w,base,SA,SAs)+cornice(x,y,w,IV,IVs,14)+row(x+4,y+30,w-8,3,24,52,{})+row(x+4,y+110,w-8,3,24,46,{box:1})+rail(x+8,y+144,w-16)};
-const cinema=(x,w,y)=>{let s=wall(x,y,w,base,MU,MUs)+P(`M${x-4} ${y+2}v-12h${w*.2}v-14h${w*.2}v-14h${w*.2+8}v14h${w*.2}v14h${w*.2}v12z`,MU)+L(`M${x-4} ${y-10}h${w*.2}v-14h${w*.2}v-14h${w*.2+8}v14h${w*.2}v14h${w*.2}`,IV,4)+L([.12,.2,.8,.88].map(i=>`M${n(x+w*i)} ${y+8}v52`).join(''),MUs,5)+row(x+w*.24,y+8,w*.52,3,18,42,{arch:1,ns:1});
- const Y=y+66;s+=R(x-10,Y+8,w+20,24,RED,2)+R(x-10,Y+8,w+20,5,IV,1)+R(x-10,Y+27,w+20,5,IV,1);for(let i=0;i<w/11+1;i++)s+=C(x-5+i*11,Y+20,2.2,'#fff2c4','k');
- return s+shade(`M${x} ${Y+32}h${w}v12h${-w}z`,.22)};
-const arcade=(x,w,y)=>wall(x,y,w,base,BL,BLs)+cornice(x,y,w,IV,IVs,16)+row(x+4,y+28,w-8,4,22,54,{arch:1})+rail(x+10,y+70,w-20,TLs);
-const glassy=(x,w,y)=>{let s=R(x,y,w,base-y,TL)+R(x-5,y-9,w+10,11,DK,1);for(let i=0;i<4;i++)for(let j=0;j<2;j++)s+=R(x+6+i*(w-9)/4,y+10+j*42,(w-9)/4-4,37,(i+j*3)%5==2?'url(#lit)':'url(#gl)',1);s+=P(`M${x+w*.15} ${y+90}L${x+w*.5} ${y+8}h${w*.2}L${x+w*.38} ${y+90}z`,'#ffffff44','k');return s+R(x+12,y-24,40,15,ST,1)+L(`M${x+18} ${y-20}h28M${x+18} ${y-15}h28`,'#8fa09a',2)+L(`M${x+w-26} ${y-9}v-44m-10 8h20m-16 8h12`,INK,2.4)};
-const flats=(x,w,y)=>{let s=wall(x,y,w,base,BU,BUs)+R(x-6,y-9,w+12,11,IV)+shade(`M${x} ${y+2}h${w}v6h${-w}z`);for(let i=0;i<3;i++){const Y=y+20+i*66;s+=win(x+12,Y,30,44,{cur:i==1,lit:i==2})+R(x+w*.42,Y-3,w*.46,50,IV)+R(x+w*.42+3,Y,w*.46-6,47,'url(#gl)')+L(`M${n(x+w*.65)} ${Y}v47`,IV,2.5)+rail(x+w*.38,Y+30,w*.54);if(i==0)s+=C(x+w*.82,Y+27,8,'#3d9473')+C(x+w*.87,Y+24,6,'#79bf98')}
- return s+R(x+16,y-42,34,30,WD)+P(`M${x+12} ${y-42}h42l-21-16z`,'#8d5f3b')+L(`M${x+20} ${y-12}v3M${x+46} ${y-12}v3M${x+16} ${y-32}h34M${x+16} ${y-22}h34`,'#8d5f3b',2)};
-const site=(x,w,y)=>{let s='';const f=5,h=(base-y)/f;for(let i=0;i<f;i++){const Y=y+i*h;if(i>1)s+=R(x+6,Y+8,w-12,h-8,i==2?'#e8d9c3':'#dfcfb6')+(i>2?row(x+6,Y+22,w-12,4,24,34,{ns:1}):'');else s+=R(x+6,Y+8,w-12,h-8,'#cfe0da');s+=[.04,.32,.62,.9].map(q=>R(x+w*q,Y+8,9,h-8,'#b7c0ba')).join('')+R(x-4,Y,w+8,9,'#d5dad4')+shade(`M${x} ${Y+9}h${w}v5h${-w}z`,.18)}
- s+=[.06,.12,.35,.64,.7,.93].map(q=>L(`M${n(x+w*q)} ${y}v${-rg(10,20)|0}`,TEs,2)).join('');let d='',e='';for(let i=0;i<=5;i++)d+=`M${n(x-12+i*(w+24)/5)} ${y+h*1.1}V${base}`;for(let i=1;i<f+3;i++){const Y=y+h*1.1+i*46-30;if(Y<base){d+=`M${x-14} ${n(Y)}h${w+28}`;e+=R(x-14,Y,w+28,4,WD)}}
- s+=e+L(d,INK,1.8)+L([0,2,4].map(i=>`M${n(x-12+i*(w+24)/5)} ${base}l${n((w+24)/5)} -46M${n(x-12+(i+1)*(w+24)/5)} ${base-92}l${n(-(w+24)/5)} -46`).join(''),INK,1.4);
- s+=T(x+w*.5,y,.62,'<g></g>'+man(0,0,1,{p:DK,t:MU,h:RED,arm:'M-7-60L-18-50M9-60L22-74'}));
- for(let i=0;i<w/16;i++)s+=R(x-8+i*16,base-38,14,38,i%2?IV:RED);return s+dimV(x+w+26,y,base-y)};
-const tower=(x,w,y)=>{let s=wall(x,y,w,base,BL,BLs)+cornice(x,y,w,IV,IVs,20);for(let i=0;i<5;i++)s+=row(x+6,y+34+i*76,w-12,4,22,48,{box:i==2||i==4,arch:i==0});
- const g=[0,1,2,3,4,5,6].map(i=>C(x+92+i*10,y-20-(i%3)*4,9+(i%2)*2,i%2?'#4c9a78':'#6db594')).join('');
- return R(x+22,y-62,46,40,WD)+P(`M${x+17} ${y-62}h56l-28-22z`,'#8d5f3b')+L(`M${x+22} ${y-50}h46M${x+22} ${y-36}h46`,'#8d5f3b',2)+L(`M${x+28} ${y-22}v14M${x+62} ${y-22}v14M${x+28} ${y-8}l34-14`,INK,2.4)+R(x+w-30,y-44,18,38,TE)+R(x+w-33,y-49,24,7,TEs)+g+rail(x+84,y-30,w-94)+s};
-const office=(x,w,y)=>{let s=wall(x,y,w,base,TL,TLs)+R(x-5,y-8,w+10,10,IV);for(let i=0;i<8;i++){const Y=y+16+i*52;if(Y<base-70)s+=R(x+8,Y,w-16,28,IV)+[...Array(5)].map((_,j)=>R(x+11+j*(w-20)/5,Y+3,(w-20)/5-4,22,(i*3+j)%7==1?'url(#lit)':'url(#gl)')).join('')}return s};
-
+/* 단순한 건물: 벽, 창, 가게 하나씩. draw(x, 너비, 높이) */
+const wall=(x,w,h,f,fs)=>R(x,base-h,w,h,f)+R(x+w*.84,base-h,w*.16,h,fs,0,'k');
+const panes=(x,y,w,cols,rows,ww,hh,gap,o={})=>{let t='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const X=n(x+w*(i+.5)/cols-ww/2),Y=n(y+j*(hh+gap)),f=(i*2+j*3+(o.seed||0))%7==1?'url(#lit)':'url(#gl)';t+=o.arch?`<path d="M${X} ${Y+hh}V${Y+ww/2}a${ww/2} ${ww/2} 0 0 1 ${ww} 0V${Y+hh}z" fill="${f}" stroke="${IV}" stroke-width="3"/>`:`<rect x="${X}" y="${Y}" width="${ww}" height="${hh}" fill="${f}" stroke="${IV}" stroke-width="3"/>`}return t};
+const roof=(x,y,w,f=IV)=>R(x-6,y-6,w+12,12,f);
+const awn=(x,y,w,c)=>[0,1,2,3,4,5,6].map(i=>P(`M${n(x+i*w/7)} ${y}h${n(w/7)}v18a${n(w/14)} ${n(w/14)} 0 0 1 ${n(-w/7)} 0z`,i%2?IV:c)).join('');
+/* 가게 1층: 진열창에는 그 일을 뜻하는 그림 하나 */
+const shop=(x,w,f,icon='',aw='')=>{const y=base-84,gw=w-62;return R(x,y,w,84,f)+R(x+12,y+24,gw,44,'url(#shopg)')+T(x+12+gw/2,y+46,1,icon)+R(x+w-38,y+24,26,60,IV)+(aw?awn(x-4,y-2,w+8,aw):'')};
+const icons={pictures:R(-20,-16,40,32,IV)+P('M-15 11L-4-5L4 4L9-1L15 11z',TL)+C(8,-8,3.5,MU),video:C(0,0,17,RED)+P('M-5-9L10 0L-5 9z',IV),music:C(0,0,17,DK)+C(0,0,6,MU),games:R(-22,-16,44,28,DK,3)+R(-18,-12,36,20,'#8fe0cf')+R(-8,12,16,5,DK),signs:P('M-14-15h28v8h-9v23h-10v-23h-9z',MU)};
+const mansard=(x,w,h)=>{const y=base-h;return R(x+w-36,y-58,18,36,TE)+P(`M${x-6} ${y}L${x+14} ${y-46}H${x+w-14}L${x+w+6} ${y}z`,TL)+panes(x,y-34,w,2,1,20,24,0)+wall(x,w,h,SA,SAs)+roof(x,y,w)+panes(x+4,y+24,w-20,3,1,22,48,0,{seed:3})+shop(x,w,TL,icons.pictures)};
+const cinema=(x,w,h)=>{const y=base-h;return R(x+w*.2,y-14,w*.6,16,MU)+R(x+w*.36,y-26,w*.28,14,MU)+wall(x,w,h,MU,MUs)+panes(x+w*.2,y+8,w*.6,3,1,20,42,0,{arch:1,seed:2})+shop(x,w,'#8a5c1f',icons.video)+R(x-8,y+h-104,w+16,22,RED,2)+[...Array(12)].map((_,i)=>C(x+3+i*(w-6)/11,y+h-93,2.4,'#fff2c4','k')).join('')};
+const arcade=(x,w,h)=>wall(x,w,h,BL,BLs)+roof(x,base-h,w)+panes(x+4,base-h+20,w-20,3,1,26,44,0,{arch:1,seed:1})+shop(x,w,TEs,icons.music,TE);
+const glassy=(x,w,h)=>{const y=base-h;return L(`M${x+w-26} ${y}v-36m-9 7h18`,INK,2.4)+R(x,y,w,h,TL)+R(x-5,y-8,w+10,10,DK)+R(x+18,y-20,36,12,ST)+panes(x+4,y+12,w-8,4,1,30,52,0,{seed:4})+shop(x,w,DK,icons.games)};
+const tower=(x,w,h)=>{const y=base-h,k=Math.floor((h-120)/62);return R(x+24,y-46,40,32,WD)+P(`M${x+18} ${y-46}h52l-26-18z`,'#8d5f3b')+L(`M${x+30} ${y-14}v10M${x+58} ${y-14}v10`,INK,3)+wall(x,w,h,BL,BLs)+roof(x,y,w)+panes(x+4,y+24,w-22,4,k,20,38,24)+shop(x,w,TLs,icons.signs,TE)};
+const site=(x,w,h)=>{const y=base-h,f=5,q=h/f;let t=R(x+6,y,w-12,h,'#dbe6df');for(let i=0;i<f;i++)t+=R(x-4,y+i*q,w+8,9,'#aebbb4');t+=[.03,.33,.63,.93].map(k=>R(x+(w-9)*k,y,9,h,'#aebbb4')).join('')+L([0,1,2,3].map(i=>`M${n(x-12+i*(w+24)/3)} ${n(y+q*1.4)}V${base}`).join('')+[2,3,4].map(i=>`M${x-14} ${n(y+i*q-6)}h${w+28}`).join(''),INK,2);for(let i=0;i<8;i++)t+=R(x-6+i*(w+12)/8,base-34,(w+12)/8,34,i%2?IV:RED);return t+T(x+w*.5,y,.62,man(0,0,1,{p:DK,t:MU,h:RED,arm:'M-7-60L-18-50M9-60L22-74'}))};
+/* 이름 없는 이웃집 */
+const block=(x,w,h,f,fs,cols=3,band=TLs)=>wall(x,w,h,f,fs)+roof(x,base-h,w)+panes(x+4,base-h+24,w-20,cols,Math.floor((h-110)/60),22,36,24,{seed:cols})+shop(x,w,band);
 /* 먼 곳 */
-const far=()=>{let s='<g transform="translate(-190 40) scale(1.62 1)">'+P('M-200 900V560Q-40 470 130 520T420 500T700 560T980 500T1290 470T1800 540V900z','url(#hill1)')+P('M-200 900V620Q60 540 300 600T760 610T1200 570T1800 620V900z','url(#hill2)')+'</g>';let x=-460;while(x<2680){const c=Math.min(1,Math.abs(x-1100)/1100),w=rg(38,78),h=rg(130,190)+c*c*210,y=base-h;s+=R(x,y,w,h,'#a9cfc9')+R(x+w*.74,y,w*.26,h,'#97c1bb',0,'k');const t=rnd();if(t<.3)s+=P(`M${n(x-3)} ${n(y)}l${n(w/2+3)} -20l${n(w/2+3)} 20z`,'#97c1bb');else if(t<.6)s+=R(x+w*.2,y-12,w*.3,12,'#97c1bb')+L(`M${n(x+w*.7)} ${n(y)}v-24`,'#97c1bb',2);let d='';for(let i=0;i<h/22-2;i++)for(let j=0;j<w/15-1;j++)if(rnd()<.8)d+=`M${n(x+8+j*13)} ${n(y+14+i*22)}v8`;s+=`<path class="l" d="${d}" fill="none" stroke="#d3e7e0" stroke-width="5"/>`;x+=w+rg(18,95-c*70)}return s+R(-600,600,3400,260,'url(#mist)',0,'k')};
+const far=()=>{let t=P('M-900 900V500C-760 470-640 400-520 400S-250 490-60 500C90 500 190 372 330 362C470 354 570 540 740 560C880 574 1000 576 1100 577C1240 580 1370 582 1480 552C1600 512 1670 354 1800 347C1940 342 2010 470 2130 482C2260 488 2350 384 2480 380S2800 480 3000 500V900z','url(#hill1)')
+ +P('M330 362C470 354 570 540 740 560L600 680C500 600 450 520 400 500C380 440 350 420 330 362zM1800 347C1940 342 2010 470 2130 482L2060 640C1970 560 1930 500 1880 480C1850 430 1830 400 1800 347zM-520 400C-400 400-250 490-60 500L-160 640C-300 560-440 520-520 400zM2480 380C2620 376 2800 480 3000 500L2900 640C2700 560 2560 480 2480 380z','#8fc3b5','k')
+ +P('M-900 900V610Q-500 540-100 610T500 650T1100 640T1700 650T2300 610T3000 600V900z','url(#hill2)');
+ for(let x=-560;x<2760;){const w=rg(40,76),h=rg(90,150),y=base-h;t+=R(x,y,w,h,'#a9cfc9');let d='';for(let i=0;i<h/26-2;i++)for(let j=0;j<w/18-1;j++)d+=`M${n(x+10+j*16)} ${n(y+14+i*26)}v8`;t+=`<path class="l" d="${d}" fill="none" stroke="#d3e7e0" stroke-width="5"/>`;x+=w+rg(40,110)}return t+R(-900,640,4000,260,'url(#mist)',0,'k')};
 
 const float=(t,d,x,b)=>go('float',`--t:${t}s;--d:-${d}s;--x:${x}px`,b);
 /* 구름 줄: 같은 빠르기로 고르게 띄워서 어느 때든 하늘 양끝이 비지 않음 */
@@ -109,21 +74,25 @@ const sky=C(1560,330,67,'#fff3d3')+axis(1560,330,67)+flow(210,[[300,1.25],[405,.
 const air=flow(150,[[455,.5,.9],[385,.6],[470,.42,.9],[410,.55],[362,.48,.9]])+float(9,2,10,balloon(560,338,.86))+float(7,5,-8,balloon(740,275,.36,MU,TL,MUs,TLs))+float(8,6,9,balloon(2150,345,.5,MU,IV,MUs,IVs))+float(10,3,-9,balloon(48,330,.42,TL,SA,TLs,SAs))+float(6,1,14,plane(1240,330,.55,-6))
  +flock('--t:36s;--d:-5s;--from:2620px;--to:-420px;--rest:1330px',bird(0,286,1,.1)+bird(38,266,.8,.35)+bird(46,304,.85,.5)+bird(84,290,.7,.2)+bird(92,322,.72,.6))
  +flock('--t:47s;--d:-27s;--from:-420px;--to:2620px;--rest:400px',bird(0,372,.62,.3)+bird(-28,358,.5,.05)+bird(-34,384,.52,.45));
-const S=(x,w,o)=>shop(x,base,w,112,o);
 /* 건물 사이: 낮은 산울타리와 흰 울타리 */
 const hedge=(x,w)=>{let o='',p='';for(let i=0;i<=w/13;i++)o+=C(x+i*13,base-24-(i%3)*4,15+(i%2)*3,i%2?'#6fb394':'#5ba486');for(let i=0;i<w/9;i++)p+=P(`M${n(x+i*9)} ${base}v-26l3-4l3 4v26z`,'#fffaf0');return o+R(x-8,base-24,w+16,26,'#4f967a')+p+R(x-2,base-20,w+4,3,IVs)+R(x-2,base-9,w+4,3,IVs)};
-/* 여섯 채: 간판, 그림, 영상, 음악, 앱·웹, 건축 */
-const town=crane(1908,800,288)+hedge(-500,622)+hedge(308,164)+hedge(628,164)+hedge(958,154)+hedge(1286,176)+hedge(1638,154)+hedge(1984,720)
- +tower(130,168,330)+mansard(480,140,560)+cinema(800,150,590)+arcade(1120,158,594)+glassy(1470,160,600)+site(1800,166,430)
- +S(130,168,{f:TLs,aw:TE,show:film})+S(480,140,{f:TL,show:gallery})+S(800,150,{f:'#8a5c1f',show:film})
- +S(1120,158,{f:TEs,dl:1,aw:TE,show:vinyl})+S(1470,160,{f:DK,show:tech})
- +cypress(1012,802,.8)+cypress(1050,802,.62)+cypress(1712,802,.9);
+/* 집과 집 사이는 90. 가운데 여섯 채: 간판, 그림, 영상, 음악, 앱·웹, 건축. 양옆은 이웃집 */
+const lots=[[-642,156,(x,w)=>block(x,w,250,SA,SAs)],[-396,150,(x,w)=>block(x,w,190,IV,IVs,3,TEs)],[-156,140,(x,w)=>block(x,w,280,TE,TEs)],[74,240,(x,w)=>block(x,w,206,BU,BUs,5)],[404,168,(x,w)=>tower(x,w,376)],[662,140,(x,w)=>mansard(x,w,184)],[892,150,(x,w)=>cinema(x,w,166)],[1132,158,(x,w)=>arcade(x,w,166)],[1380,160,(x,w)=>glassy(x,w,164)],[1630,166,(x,w)=>site(x,w,296)],[1886,150,(x,w)=>block(x,w,236,IV,IVs,3,TEs)],[2126,160,(x,w)=>block(x,w,196,SA,SAs)],[2376,150,(x,w)=>block(x,w,300,BU,BUs)],[2616,150,(x,w)=>block(x,w,200,TE,TEs)]];
+const town=crane(1841,800,372)+lots.map(([x,w])=>hedge(x+w+2,86)).join('')+lots.map(([x,w,draw])=>draw(x,w)).join('');
 const pave=R(-600,798,3500,40,'#efe3cd')+L([...Array(76)].map((_,i)=>`M${-590+i*46} 799l-12 37`).join(''),'#dccdb2',1.6)+L('M-600 816H2900','#dccdb2',1.4)+shade('M-600 798h3500v7h-3500z',.14)+R(-600,836,3500,9,'#fbf6ea')+R(-600,845,3500,5,'#b9b19f')+R(-600,850,3500,500,'#5f7f7a')+R(-600,850,3500,7,'#4e6d68',0,'k')+[...Array(36)].map((_,i)=>R(-590+i*98,884,56,6,'#f3ead6',1)).join('');
 const GI=['#c98d2c','#e8b34b','#f7d98b'];
-const near=pave+cypress(-40,834,1.15)+cypress(92,834,.95)+cypress(2172,834,1.2)+cypress(2222,834,.95)+tree(-300,832,.8,GI)+lamp(-130,834,172)+tree(40,832,.95)+tree(388,832,.92)+lamp(452,834,172)+tree(716,832,.7,GI)+man(868,834,.86,{p:TLs,t:IV,arm:'M-7-60L-15-44M9-60L17-50',x:R(13,-52,13,17,TE,1)})+man(908,834,.8,{p:DK,t:RED,h:'#7a4a32'})+lamp(1086,834,172)+man(1236,834,.86,{p:'#8a5c1f',t:TL,arm:'M-7-60L-14-43M9-60L15-66L10-74'})+tree(1368,832,.8)+man(1600,834,.84,{p:DK,t:MU,h:'#7a4a32'})+tree(1716,832,.72,GI)+lamp(1782,834,172)+tree(2080,832,1)+lamp(2240,834,172)+tree(2390,832,.8,GI);
+const near=pave+tree(-201,832,.66,GI)+lamp(29,834,172)+tree(359,832,.72)+cypress(603,834,.8)+cypress(634,834,.6)+tree(847,832,.6,GI)+lamp(1087,834,172)+tree(1335,832,.64)+lamp(1585,834,172)+tree(2081,832,.72,GI)+cypress(2331,834,.9)+lamp(2571,834,172)+tree(-441,832,.7)
+ +man(760,834,.86,{p:TLs,t:IV,arm:'M-7-60L-15-44M9-60L17-50',x:R(13,-52,13,17,TE,1)})+man(798,834,.8,{p:DK,t:RED,h:'#7a4a32'})+man(1236,834,.86,{p:'#8a5c1f',t:TL,arm:'M-7-60L-14-43M9-60L15-66L10-74'})+man(1960,834,.84,{p:DK,t:MU,h:'#7a4a32'});
 /* 도로: 가끔 하나씩 지나감. rest는 움직임을 끈 사람에게 보일 자리 */
 const road=go('drive','--k:drive-bike;--t:46s;--d:-4s;--rest:660px',bike(0,866,.84))+go('drive','--k:drive-left;--t:37s;--d:-26s;--rest:1540px',car(0,872,.92))+go('drive','--k:drive-right;--t:33s;--d:-19s;--rest:1010px',truck(0,890,.92));
- +truck(708,858,.86)+tree(868,832,.7)+man(945,834,.86,{p:'#8a5c1f',t:TL,arm:'M-7-60L-14-43M9-60L15-66L10-74'})+lamp(1000,834,166)+tree(1158,832,.8,GI)+bike(1228,834,.74,TL)+man(1290,834,.88,{p:TLs,t:MU,h:'#7a4a32'})+lamp(1352,834,176)+tree(1512,832,1.04);
 const defs=`<defs><linearGradient id="gl" x2=".5" y2="1"><stop stop-color="#e3f3f1"/><stop offset="1" stop-color="#8fc0c4"/></linearGradient><linearGradient id="lit" x2="0" y2="1"><stop stop-color="#ffe9b0"/><stop offset="1" stop-color="#f6c566"/></linearGradient><linearGradient id="shopg" x2="0" y2="1"><stop stop-color="#5c8f8c"/><stop offset="1" stop-color="#cfe3d9"/></linearGradient><linearGradient id="face" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#7a3f2c" stop-opacity=".1"/></linearGradient><linearGradient id="hill1" x2="0" y2="1"><stop stop-color="#b9dbd3"/><stop offset="1" stop-color="#e6ecd9"/></linearGradient><linearGradient id="hill2" x2="0" y2="1"><stop stop-color="#9fcdc1"/><stop offset="1" stop-color="#dfe9d6"/></linearGradient><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fbeeda" stop-opacity="0"/><stop offset="1" stop-color="#fbeeda" stop-opacity=".85"/></linearGradient></defs>`;
-return{defs,layers:[[.15,sky],[.32,far()],[.6,air],[.95,town],[1.45,near],[1.6,road]]};
+/* 포트폴리오 칸마다 세울 건물. 히어로와 같은 집을 낮은 층으로 */
+const lot=(draw,w,h)=>({w,svg:draw(0,w,h)});
+const houses={pictures:lot(mansard,140,200),video:lot(cinema,150,190),games:lot(glassy,160,190),signs:lot(tower,168,250),architecture:lot(site,166,240),music:lot(arcade,158,190)};
+/* 페이지 끝: 우체통이 있는 조용한 길 */
+const post=E(6,1,22,4,SH+'33','k')+R(-3,-34,6,34,INK)+P('M-17-34V-66a17 17 0 0 1 34 0v32z',RED)+P('M7-34V-81q10 4 10 15v32z','#c43d22','k')+R(-10,-64,20,4,INK,1)+R(-9,-54,18,11,IV,1)+L('M-9-54l9 6l9-6','#8fa09a',1.4);
+const bench=E(0,1,44,4,SH+'2b','k')+L('M-30 0V-22M30 0V-22M-30-22V-46M30-22V-46',INK,4)+R(-40,-26,80,6,WD,1)+R(-40,-40,80,6,WD,1)+R(-40,-50,80,6,WD,1);
+const strip=hedge(-300,2800)+R(-600,798,3500,40,'#efe3cd')+shade('M-600 798h3500v7h-3500z',.14)+R(-600,836,3500,20,'#fbf6ea')
+ +tree(90,832,.95)+cypress(196,832,1)+cypress(246,832,.76)+lamp(420,834,172)+tree(640,832,.7,GI)+T(800,834,1,bench)+tree(980,832,.86)+lamp(1180,834,172)+T(1330,834,1.15,post)+man(1392,834,.9,{p:TLs,t:MU,h:'#7a4a32',arm:'M-7-60L-22-56M9-60L14-43'})+cypress(1540,832,.9)+tree(1680,832,.74,GI)+lamp(1880,834,172)+tree(2060,832,1);
+return{defs,houses,strip,layers:[[.15,sky],[.32,far()],[.6,air],[.95,town],[1.45,near],[1.6,road]]};
 })();
