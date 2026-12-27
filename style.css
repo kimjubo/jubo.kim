@@ -56,7 +56,7 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .menu div { position: absolute; top: 100%; left: -1rem; min-width: 11rem; padding: .5rem 0; background: var(--ink); color: var(--on); }
 .menu div a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; text-decoration: none; }
 .menu div a:hover { text-decoration: underline; }
-.hero { --d: clamp(240px, 31vw, 460px); position: relative; height: calc(100vh - 62px); height: calc(100svh - 62px); min-height: 500px; max-height: 1100px; overflow: hidden; isolation: isolate; touch-action: pan-y; background: linear-gradient(#b5dfdf, #dcefe3 42%, #fdeed7 72%); }
+.hero { --d: clamp(190px, 24vw, 360px); position: relative; height: max(calc((100vh - 62px) * .6), 27vw); height: max(calc((100svh - 62px) * .6), 27vw); min-height: 330px; max-height: 760px; overflow: hidden; isolation: isolate; touch-action: pan-y; background: linear-gradient(#b5dfdf, #dcefe3 42%, #fdeed7 72%); }
 .dark .hero { background: linear-gradient(#081d2b, #12384a 45%, #2d5a60 75%); }
 .hero svg { position: absolute; left: -4%; top: -3%; width: 108%; height: 103%; overflow: visible; will-change: transform; pointer-events: none; }
 .hero .defs { width: 0; height: 0; }
@@ -64,7 +64,7 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .hero .wh { stroke: #12463a; stroke-width: 4; }
 .hero .sp { stroke: #b9c4be; stroke-width: 1.4; }
 .world { position: absolute; inset: 0; }
-.hi { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-top: .1em; font-weight: 900; font-size: clamp(56px, 11.5vw, 176px); line-height: 1; letter-spacing: -.05em; white-space: nowrap; will-change: transform; pointer-events: none; }
+.hi { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-top: .1em; font-weight: 900; font-size: clamp(56px, 7.4vw, 150px); line-height: 1; letter-spacing: -.05em; white-space: nowrap; will-change: transform; pointer-events: none; }
 .dark .hi { color: #fff0cf; }
 .hero .actions { position: absolute; z-index: 3; inset: auto 0 1.5rem; justify-content: flex-end; pointer-events: none; }
 .hero .actions a { pointer-events: auto; }
@@ -80,6 +80,36 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .sheet svg .d * { fill: none; stroke: #ffe27a; }
 .sheet svg .d text { fill: #ffe27a; stroke: none; font-weight: 500; font-size: 13px; letter-spacing: 0; }
 .sheet .hi, .dark .sheet .hi { color: transparent; -webkit-text-stroke: 1.5px #f1fff6; }
+/* 움직이는 것들: 그림 속 자리는 street.js가 정함 */
+.drift { animation: drift var(--t) var(--d) ease-in-out infinite alternate; }
+.float { animation: float var(--t) var(--d) ease-in-out infinite alternate; }
+.flap { animation: flap .62s var(--d) ease-in-out infinite alternate; }
+.sway { animation: sway 4.5s ease-in-out infinite alternate; }
+.spin { animation: spin var(--t) linear infinite; }
+.fly { transform: translateX(var(--rest)); animation: fly var(--t) var(--d) linear infinite; }
+.drive { transform: translateX(var(--rest)); animation: var(--k) var(--t) var(--d) linear infinite; }
+/* 인사말: 0.5초마다 다음 글자가 건반처럼 눌림. 8초에 한 번 되풀이 */
+.key { display: inline-block; transform-origin: 50% 100%; animation: key 8s calc(1s + var(--i) * .5s) infinite; }
+.still .key { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .key { animation: none; } }
+@keyframes key {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  1.6% { transform: translateY(.15em) scaleY(.94); }
+  3.4% { transform: translateY(.15em) scaleY(.94); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  6% { transform: translateY(-.025em); }
+  7.6%, 100% { transform: none; }
+}
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--x)); } }
+@keyframes float { 0% { transform: translate(0, 9px) rotate(-.4deg); } 50% { transform: translate(var(--x), -2px); } 100% { transform: translate(0, -15px) rotate(.4deg); } }
+@keyframes flap { from { transform: scaleY(1.15); } to { transform: scaleY(-.45); } }
+@keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fly { 0% { transform: translate(var(--from), 20px); } 25% { transform: translate(calc(var(--from) * .67 + var(--to) * .33), -8px); } 50% { transform: translate(calc(var(--from) * .33 + var(--to) * .67), 14px); } 75%, 100% { transform: translate(var(--to), -14px); } }
+@keyframes drive-right { 0% { transform: translateX(-660px); } 28%, 100% { transform: translateX(2860px); } }
+@keyframes drive-left { 0% { transform: translateX(2820px); } 22%, 100% { transform: translateX(-640px); } }
+@keyframes drive-bike { 0% { transform: translateX(-560px); } 42%, 100% { transform: translateX(2760px); } }
+.still .hero svg * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hero svg * { animation: none !important; } }
 html:not(.js) .shadow, html:not(.js) .lens { display: none; }
 .actions .text:last-child { padding-right: 0; }
 
@@ -161,7 +191,7 @@ dialog p { margin: .75rem 0; }
 @media (max-width: 30rem) {
   html { scroll-padding-top: 7rem; }
   .bar { justify-content: flex-start; padding-block: .25rem; }
-  .hero { height: calc(100svh - 98px); }
+  .hero { height: calc((100svh - 98px) * .6); }
   .hero .actions { justify-content: center; }
   nav { gap: 0 .8rem; width: 100%; font-size: .95rem; }
   nav .icon { margin-left: auto; width: 36px; }

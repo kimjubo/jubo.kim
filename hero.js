@@ -1,6 +1,6 @@
 'use strict';
 
-/* 첫 화면: street.js의 다섯 겹 그림을 깔고, 커서에 맞춰 겹마다 다르게 움직임.
+/* 첫 화면: street.js의 여섯 겹 그림을 깔고, 커서에 맞춰 겹마다 다르게 움직임.
    같은 그림을 한 벌 더 깔아 CSS로 선만 남긴 것이 커서 그림자 속 도면 */
 {
   const hero = document.getElementById('hero');
@@ -9,6 +9,13 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const [world, shadow, lens, sheet] = ['.world', '.shadow', '.lens', '.sheet'].map((s) => hero.querySelector(s));
   const greetings = find('.hi');
+  /* 글자를 하나씩 나눔. 읽어주는 기기에는 한 낱말로 남김 */
+  find('.hi > span').forEach((word) => {
+    const text = word.textContent;
+    const keys = [...text].map((letter, i) => `<span class="key" style="--i:${i}">${letter}</span>`).join('');
+    word.innerHTML = `<span class="sr">${text}</span><span aria-hidden="true">${keys}</span>`;
+  });
+
   const { defs, layers } = streetArt;
 
   const defsBox = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -32,6 +39,7 @@
   };
   const nightDefs = night(defs).replace(/(id="shopg".*?)#[0-9a-f]{6}(.*?)#[0-9a-f]{6}/, '$1#8a6a3c$2#ffe0a0').replace(/(id="sun".*?)#[0-9a-f]{6}(.*?)#[0-9a-f]{6}/, '$1#fdf6dc$2#e6dcb6');
 
+  let view = '0 150 2200 750';
   let art = [];
   let isDark = null;
   function paint() {
@@ -40,12 +48,13 @@
     isDark = dark;
     find('.world svg, .sheet svg').forEach((svg) => svg.remove());
     defsBox.innerHTML = dark ? nightDefs : defs;
-    const html = (inner) => layers.map(([, svg]) => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner(svg)}</svg>`).join('');
+    const html = (inner) => layers.map(([, svg]) => `<svg viewBox="${view}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${inner(svg)}</svg>`).join('');
     world.insertAdjacentHTML('afterbegin', html(dark ? night : (svg) => svg));
     sheet.insertAdjacentHTML('afterbegin', html((svg) => svg));
     const [front, lines] = [find('.world svg'), find('.sheet svg')];
     art = layers.map(([depth], i) => ({ depth, pair: [front[i], lines[i]] }));
     if (width) draw();
+    setMotion();
   }
 
   let width = 0, height = 0, x = 0, y = 0, goalX = 0, goalY = 0;
@@ -67,6 +76,10 @@
     height = hero.clientHeight;
     sheet.style.width = `${width}px`;
     sheet.style.height = `${height}px`;
+    /* 화면이 납작할수록 거리를 옆으로 더 보여줘서 위가 잘리지 않게 함 */
+    const span = Math.min(2880, Math.max(2200, width / height * 750 * 1.05));
+    view = `${1100 - span / 2} 150 ${span} 750`;
+    find('.world svg, .sheet svg').forEach((svg) => svg.setAttribute('viewBox', view));
     if (!touched) { goalX = x = width * .3; goalY = y = height * .66; }
     draw();
   }
@@ -83,6 +96,12 @@
     draw();
     if (drifting || Math.abs(goalX - x) + Math.abs(goalY - y) > .3) wake();
   }
+  /* 화면 밖이거나 움직임을 끈 사람에게는 멈춤 */
+  function setMotion() {
+    const stop = calm.matches || !visible;
+    page.classList.toggle('still', stop);
+    find('.world svg, .sheet svg').forEach((svg) => (stop ? svg.pauseAnimations() : svg.unpauseAnimations()));
+  }
   function wake() { if (!frame && visible) frame = requestAnimationFrame(step); }
   function follow(event) {
     const box = hero.getBoundingClientRect();
@@ -95,7 +114,8 @@
   hero.addEventListener('pointermove', follow);
   hero.addEventListener('pointerdown', follow);
   new MutationObserver(paint).observe(page, { attributes: true, attributeFilter: ['class'] });
+  calm.addEventListener('change', () => { setMotion(); draw(); });
   new ResizeObserver(resize).observe(hero);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(hero);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; setMotion(); wake(); }).observe(hero);
   paint();
 }
