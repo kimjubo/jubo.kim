@@ -48,13 +48,14 @@ $('theme').addEventListener('click', () => {
   store.set('theme', on ? 'dark' : 'light');
 });
 
-/* 20초마다 5초에 걸쳐 낮과 밤이 바뀜. 버튼을 누르면 이번 방문 동안은 멈춤 */
+/* 20초마다 5초에 걸쳐 낮과 밤이 바뀜. 버튼을 누르면 이번 방문 동안은 멈추고, 양식을 쓰는 중에는 바꾸지 않음 */
 const STAY = 20, FADE = 5;
 let daylight = 0;
 function fadeFor(seconds) { root.style.setProperty('--fade', `${seconds}s`); }
 function nextTheme(wait) {
   daylight = setTimeout(() => {
-    if (document.hidden) { nextTheme(STAY); return; }
+    const writing = document.activeElement.matches('input, select, textarea');
+    if (document.hidden || writing) { nextTheme(STAY); return; }
     fadeFor(FADE);
     setDark(!root.classList.contains('dark'));
     nextTheme(FADE + STAY);
@@ -118,10 +119,22 @@ viewer.addEventListener('click', (event) => {
 
 /* 이메일 주소를 누르면 복사. 복사가 막힌 브라우저에서는 메일 창을 엶 */
 let copied = 0;
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* 아래 옛 방식으로 */ }
+  const box = document.createElement('textarea');
+  box.value = text;
+  box.style.cssText = 'position:fixed;opacity:0';
+  document.body.append(box);
+  box.select();
+  const done = document.execCommand('copy');
+  box.remove();
+  $('copy').focus({ preventScroll: true });
+  return done;
+}
 $('copy').addEventListener('click', async (event) => {
   event.preventDefault();
   const label = $('copy').firstElementChild;
-  try { await navigator.clipboard.writeText(CONTACT_EMAIL); } catch { location.href = $('copy').href; return; }
+  if (!await copyText(CONTACT_EMAIL)) { location.href = $('copy').href; return; }
   label.textContent = root.lang === 'en' ? 'Copied!' : '복사됨!';
   clearTimeout(copied);
   copied = setTimeout(() => { label.textContent = CONTACT_EMAIL; }, 1800);
