@@ -137,27 +137,6 @@ async function copyText(text) {
   return done;
 }
 
-/* 앱·웹 항목마다 공유 주소 복사 버튼. li의 id가 곧 주소이고, 그 폴더의 페이지에 미리보기 정보가 있음 */
-document.querySelectorAll('#games li[id]').forEach((item) => {
-  const button = document.createElement('button');
-  const name = item.querySelector('strong').textContent;
-  const label = (ko, en) => { button.innerHTML = `<span lang="ko">${ko}</span><span lang="en">${en}</span>`; };
-  let timer = 0;
-  button.type = 'button';
-  button.className = 'share';
-  button.setAttribute('aria-describedby', `${item.id}-name`);
-  item.querySelector('strong').id = `${item.id}-name`;
-  label('링크 복사', 'Copy link');
-  button.addEventListener('click', async () => {
-    const address = `https://jubo.kim/${item.id}/`;
-    if (!await copyText(address)) { prompt(name, address); return; }
-    label('복사됨!', 'Copied!');
-    clearTimeout(timer);
-    timer = setTimeout(() => label('링크 복사', 'Copy link'), 1800);
-  });
-  item.append(button);
-});
-
 /* 이메일 주소를 누르면 복사. 복사가 막힌 브라우저에서는 메일 창을 엶 */
 let copied = 0;
 $('copy').addEventListener('click', async (event) => {

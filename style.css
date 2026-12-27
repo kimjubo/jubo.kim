@@ -194,9 +194,6 @@ html:not(.js) #more { display: none; }
 .game img { aspect-ratio: 16 / 9; }
 /* 공유 링크로 들어온 항목 표시 */
 .grid li:target .game img { outline: 4px solid var(--ink); outline-offset: 4px; }
-.share { display: block; min-height: 44px; padding: 0; border: 0; background: none; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; }
-.grid .game + .fill { margin-right: .9rem; }
-.fill + .share { display: inline-block; }
 .grid img { transition: opacity .2s; }
 .grid a:hover img { opacity: .86; }
 .grid span { display: block; }
