@@ -1,18 +1,18 @@
 /* 색은 여기서만 바꾸면 됨 */
 :root {
   --ink: #07573a; --bg: #f2f5f1; --on: #ffffff; --soft: #3b6b57;
-  --tint: #dde7e0; --line: #b9ccc1; --field: #ffffff; --edge: #5d8572; --grid: #07573a1f;
+  --tint: #dde7e0; --line: #b9ccc1; --field: #ffffff; --edge: #5d8572; --grid: #07573a1f; --bar: #daefef;
   color-scheme: light;
 }
 html.dark {
   --ink: #9be0bd; --bg: #0c1f17; --on: #0c1f17; --soft: #83b79d;
-  --tint: #17352a; --line: #2b5141; --field: #122a20; --edge: #5f9179; --grid: #9be0bd1a;
+  --tint: #17352a; --line: #2b5141; --field: #122a20; --edge: #5f9179; --grid: #9be0bd1a; --bar: #1c4a50;
   color-scheme: dark;
 }
 
 /* 기본 */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 4.5rem; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 'Gothic A1', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
 html[lang=ko] body [lang=en], html[lang=en] body [lang=ko]:not(.keep) { display: none; }
 h1, h2, h3, h4, h5, p, ul { margin: 0; }
@@ -44,8 +44,7 @@ main section { padding-top: 5rem; }
 .icon { border: 0; background: none; width: 44px; height: 44px; display: grid; place-items: center; }
 
 /* 첫 화면 */
-.bed { position: relative; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: 1rem; position: absolute; inset: 0 0 auto; z-index: 5; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; max-width: none; padding-block: .5rem; padding-inline: max(1.25rem, calc((100% - 72rem) / 2 + 1.25rem)); position: sticky; top: 0; z-index: 5; background: var(--bar); border-bottom: 1.5px solid var(--ink); }
 .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; min-height: 44px; display: flex; align-items: center; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; font-weight: 500; }
 nav > a, .menu summary { min-height: 44px; display: flex; align-items: center; text-decoration: none; }
@@ -57,7 +56,7 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .menu div { position: absolute; top: 100%; left: -1rem; min-width: 11rem; padding: .5rem 0; background: var(--ink); color: var(--on); }
 .menu div a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; text-decoration: none; }
 .menu div a:hover { text-decoration: underline; }
-.hero { --d: clamp(240px, 31vw, 460px); position: relative; height: 100vh; height: 100svh; min-height: 540px; max-height: 1100px; overflow: hidden; isolation: isolate; touch-action: pan-y; background: linear-gradient(#b5dfdf, #dcefe3 42%, #fdeed7 72%); }
+.hero { --d: clamp(240px, 31vw, 460px); position: relative; height: calc(100vh - 62px); height: calc(100svh - 62px); min-height: 500px; max-height: 1100px; overflow: hidden; isolation: isolate; touch-action: pan-y; background: linear-gradient(#b5dfdf, #dcefe3 42%, #fdeed7 72%); }
 .dark .hero { background: linear-gradient(#081d2b, #12384a 45%, #2d5a60 75%); }
 .hero svg { position: absolute; left: -4%; top: -3%; width: 108%; height: 103%; overflow: visible; will-change: transform; pointer-events: none; }
 .hero .defs { width: 0; height: 0; }
@@ -160,7 +159,9 @@ dialog img { max-height: 78vh; width: auto; margin: auto; }
 dialog p { margin: .75rem 0; }
 
 @media (max-width: 30rem) {
-  .bar { justify-content: flex-start; }
+  html { scroll-padding-top: 7rem; }
+  .bar { justify-content: flex-start; padding-block: .25rem; }
+  .hero { height: calc(100svh - 98px); }
   .hero .actions { justify-content: center; }
   nav { gap: 0 .8rem; width: 100%; font-size: .95rem; }
   nav .icon { margin-left: auto; width: 36px; }
@@ -180,7 +181,7 @@ dialog p { margin: .75rem 0; }
   @page { size: A4; margin: 14mm; }
   :root, html.dark { --ink: #000; --bg: #fff; --soft: #444; --line: #bbb; color-scheme: light; }
   body { font-size: 9.5pt; line-height: 1.5; }
-  .bed, .intro, #work, #contact, footer, .skip, .no-print, dialog { display: none !important; }
+  .bar, .hero, .intro, #work, #contact, footer, .skip, .no-print, dialog { display: none !important; }
   .print-only { display: block; }
   .print-name { font-size: 22pt; font-weight: 700; line-height: 1.3; }
   .wrap { max-width: none; padding: 0; }
