@@ -144,6 +144,7 @@
   function setMotion() {
     const stop = calm.matches || !visible;
     page.classList.toggle('still', stop);
+    page.classList.toggle('calm', calm.matches);
     find('.world svg, .sheet svg').forEach((svg) => (stop ? svg.pauseAnimations() : svg.unpauseAnimations()));
   }
   function wake() { if (!frame && visible) frame = requestAnimationFrame(step); }

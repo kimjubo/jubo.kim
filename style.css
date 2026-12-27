@@ -88,8 +88,16 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 /* 인사말: 하늘과 산 사이. --u는 그림 한 칸의 화면 크기 */
 .greet { position: absolute; inset: 0; color: #07573a; font-weight: 900; font-size: clamp(56px, 7.4vw, 150px); line-height: 1; white-space: nowrap; will-change: transform; pointer-events: none; }
 .night .greet { color: #fff0cf; }
-.hi { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 410 - .5em); text-align: center; letter-spacing: -.05em; animation: rise 2.8s .3s cubic-bezier(.16, .8, .3, 1) both; }
-.greet b { position: absolute; left: var(--p); bottom: calc(var(--u) * 250); font: inherit; opacity: 0; animation: drift var(--t) var(--d) linear infinite; }
+.hi { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 410 - .5em); text-align: center; letter-spacing: -.05em; }
+.greet b { position: absolute; left: var(--p); bottom: calc(var(--u) * 250); font: inherit; opacity: 0; }
+/* 기본은 산 위에 떠 있는 모습. 떠오르는 동작은 움직임을 허용한 기기에서만 더함 */
+@media (prefers-reduced-motion: no-preference) {
+  .hi { animation: rise 2.8s .3s cubic-bezier(.16, .8, .3, 1) both; }
+  .greet b { animation: drift var(--t) var(--d) linear infinite; }
+}
+.calm .greet * { animation: none; }
+/* 멈춘 화면에서는 앞쪽 작은 구름이 글자를 계속 가리므로 뺌 */
+.calm .hero svg:nth-of-type(3) .flow { display: none; }
 @keyframes rise { from { transform: translateY(calc(var(--u) * 100 + .7em)); } to { transform: none; } }
 @keyframes drift {
   0% { opacity: .6; transform: translate(calc(var(--p) * -1), 0); }
@@ -132,7 +140,6 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 @keyframes drive-left { 0% { transform: translateX(2820px); } 22%, 100% { transform: translateX(-640px); } }
 @keyframes drive-bike { 0% { transform: translateX(-560px); } 42%, 100% { transform: translateX(2760px); } }
 .still .hero svg *, .still .greet * { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .hi { animation: none; } .greet b { animation: none; opacity: .6; transform: translate(calc(var(--p) * -1), calc(var(--u) * -330)); } .greet b:nth-of-type(even) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero svg * { animation: none !important; } }
 html:not(.js) .shadow, html:not(.js) .lens { display: none; }
 .actions .text:last-child { padding-right: 0; }
