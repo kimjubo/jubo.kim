@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주보노트 내려받기 | 김주보</title>
+<meta name="description" content="노트 앱을 처음 쓰는 사람을 위한 윈도우 노트 앱. 글은 모두 내 컴퓨터에 남습니다.">
+<link rel="canonical" href="https://jubo.kim/jubonote/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="김주보 Joobo Kim">
+<meta property="og:title" content="주보노트 (Jubonote)">
+<meta property="og:description" content="노트 앱을 처음 쓰는 사람을 위한 윈도우 노트 앱. 글은 모두 내 컴퓨터에 남습니다.">
+<meta property="og:url" content="https://jubo.kim/jubonote/">
+<meta property="og:image" content="https://jubo.kim/jubonote/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&amp;display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f2f5f1, #0c1f17); --ink: light-dark(#07573a, #9be0bd); --body: light-dark(#1b3a2d, #d5e8dd); --tint: light-dark(#dde7e0, #17352a); --line: light-dark(#b9ccc1, #2b5141); --on: light-dark(#fff, #0c1f17); }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 1.0625rem/1.7 'Gothic A1', 'Malgun Gothic', 'Yu Gothic UI', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+html[lang=ja] body { font-family: 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif; word-break: normal; }
+html[lang=ko] :is([lang=en], [lang=ja]):not(.keep), html[lang=en] :is([lang=ko], [lang=ja]):not(.keep), html[lang=ja] :is([lang=ko], [lang=en]):not(.keep) { display: none; }
+h1, h2, h3, p, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -.03em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; }
+h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+a { color: inherit; text-underline-offset: 4px; }
+img { display: block; width: 100%; height: auto; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+/* 첫 화면은 앱의 밤 그림에 맞춰 늘 어둡다 */
+.top { background: #101512; color: #dde6e1; padding-bottom: 0; overflow: hidden; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem clamp(.1rem, 2vw, 1rem); padding-block: .8rem; }
+.bar > a { font-weight: 700; text-decoration: none; margin-right: auto; padding-block: .6rem; }
+.bar button { white-space: nowrap; flex: none; font: inherit; font-size: .95rem; color: inherit; background: none; border: 0; min-height: 44px; padding: 0 .5rem; cursor: pointer; }
+.bar button[aria-pressed=true] { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 3rem; padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+h1 { font-size: clamp(2.8rem, 8vw, 5.2rem); font-weight: 900; color: #62cba2; }
+.lead p { max-width: 34rem; margin-top: .8rem; font-size: 1.15rem; }
+.get { display: grid; gap: .5rem; justify-items: start; }
+.fill { display: inline-flex; align-items: center; min-height: 56px; padding: 0 1.8rem; background: #62cba2; color: #0c2219; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.fill:hover { background: #86dcbb; }
+.get small { font-size: .9rem; color: #a5b5ad; }
+.shot { border: 1px solid #475550; border-bottom: 0; }
+section { padding-block: clamp(3rem, 7vw, 6rem); }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: 1.8rem; }
+.steps li { border-top: 3px solid var(--ink); padding-top: 1rem; }
+.why { background: var(--tint); }
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; align-items: center; }
+.pair + .pair { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.pair p { margin-top: .9rem; max-width: 36rem; }
+.pair img { border: 1px solid var(--line); }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 1.8rem; }
+dt { font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+dd { margin-top: .3rem; }
+code { font-family: Consolas, monospace; font-size: .85em; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-block: 1.6rem 3rem; font-size: .95rem; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+@media (max-width: 760px) { .lead, .pair, .steps, dl { grid-template-columns: minmax(0, 1fr); } .top .wrap.pic { padding-right: 0; } .shot { width: 620px; max-width: none; border-right: 0; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <header class="wrap bar">
+    <a href="/"><span lang="ko">김주보</span><span lang="en">Joobo Kim</span><span lang="ja">Joobo Kim</span></a>
+    <button type="button" data-l="ko" lang="ko" class="keep">한국어</button><button type="button" data-l="en" lang="en" class="keep">English</button><button type="button" data-l="ja" lang="ja" class="keep">日本語</button>
+  </header>
+  <main class="wrap lead">
+    <div>
+      <h1><span lang="ko">주보노트</span><span lang="en">Jubonote</span><span lang="ja">Jubonote</span></h1>
+      <p lang="ko">노트 앱을 처음 쓰는 사람을 위해 만들었습니다. 메모, 할 일, 사진을 한곳에 모으고, 글은 모두 내 컴퓨터에 남습니다.</p>
+      <p lang="en">A notes app for people who have never used one. Notes, to-dos and photos live in one place, and everything you write stays on your computer.</p>
+      <p lang="ja">ノートアプリを初めて使う人のために作りました。メモ、やること、写真を1か所にまとめ、書いた文はすべて自分のパソコンに残ります。</p>
+    </div>
+    <div class="get">
+      <a class="fill" href="JubonoteSetup.exe"><span lang="ko">윈도우용 내려받기</span><span lang="en">Download for Windows</span><span lang="ja">Windows用をダウンロード</span></a>
+      <small><span lang="ko">버전 0.1.0 · 5.3MB · 윈도우 10, 11 (64비트)</span><span lang="en">Version 0.1.0 · 5.3 MB · Windows 10 and 11 (64-bit)</span><span lang="ja">バージョン 0.1.0 · 5.3MB · Windows 10、11（64ビット）</span></small>
+    </div>
+  </main>
+  <div class="wrap pic"><img class="shot" data-shot="home" src="ko-home.webp" width="1920" height="1200" alt=""></div>
+</div>
+
+<section class="wrap" id="start">
+  <h2><span lang="ko">처음 여는 법</span><span lang="en">Opening it the first time</span><span lang="ja">初めて開くとき</span></h2>
+  <ol class="steps">
+    <li><h3><span lang="ko">파일을 두 번 누르기</span><span lang="en">Double-click the file</span><span lang="ja">ファイルをダブルクリック</span></h3>
+      <p lang="ko">엣지가 "일반적으로 다운로드되지 않습니다"라며 멈추면 파일 옆 점 세 개(…)를 누르고 <b>유지</b>, <b>더 보기</b>, <b>그래도 계속</b>을 차례로 누르세요. 그다음 <code>JubonoteSetup.exe</code>를 두 번 누르고 안내를 따르세요. 관리자 권한은 필요 없습니다.</p><p lang="en">If Edge says the file "isn't commonly downloaded", click the three dots (…) next to it, then <b>Keep</b>, <b>Show more</b> and <b>Keep anyway</b>. Then double-click <code>JubonoteSetup.exe</code> and follow the steps. You do not need administrator rights.</p><p lang="ja">Edgeに「一般的にダウンロードされていません」と出たら、ファイルの横の「…」を押し、<b>保存</b>、<b>詳細表示</b>、<b>保持する</b> の順に選んでください。そのあと <code>JubonoteSetup.exe</code> をダブルクリックして、案内どおりに進めてください。管理者の権限は要りません。</p></li>
+    <li><h3><span lang="ko">파란 창이 뜨면</span><span lang="en">If a blue window appears</span><span lang="ja">青い警告が出たら</span></h3>
+      <p lang="ko">아직 서명을 넣지 않은 새 앱이라 윈도우가 막을 수 있습니다. <b>추가 정보</b>를 누르고 <b>실행</b>을 누르면 열립니다.</p><p lang="en">Jubonote is new and not yet code-signed, so Windows may stop it. Click <b>More info</b>, then <b>Run anyway</b>.</p><p lang="ja">まだ署名のない新しいアプリなので、Windowsが止めることがあります。<b>詳細情報</b> を押し、<b>実行</b> を押すと開きます。</p></li>
+    <li><h3><span lang="ko">글모음 만들기</span><span lang="en">Create a notebook</span><span lang="ja">ノート箱を作る</span></h3>
+      <p lang="ko">이름을 짓고 둘 곳을 고르면 끝입니다. 따라 하며 배우는 사용법이 함께 들어갑니다.</p><p lang="en">Give it a name, choose where to keep it, and you are ready. A step-by-step guide comes with it.</p><p lang="ja">名前と置く場所を決めれば準備完了です。順番に試せる使い方も入っています。</p></li>
+  </ol>
+</section>
+
+<section class="why"><div class="wrap">
+  <div class="pair">
+    <div><h2><span lang="ko">단추만 눌러도 꾸며집니다</span><span lang="en">Click a button to format</span><span lang="ja">ボタンだけで整います</span></h2>
+      <p lang="ko">제목, 할 일, 표, 사진을 단추로 넣습니다. 저장은 저절로 되고, 예전에 쓴 글로 되돌릴 수도 있습니다.</p><p lang="en">Add headings, tasks, tables and photos with buttons. Everything saves by itself, and you can go back to earlier versions.</p><p lang="ja">見出し、やること、表、写真をボタンで入れます。保存は自動で、以前の版にも戻せます。</p></div>
+    <img data-shot="note" src="ko-note.webp" width="1920" height="1200" loading="lazy" alt="">
+  </div>
+  <div class="pair">
+    <div><h2><span lang="ko">할 일이 달력에 모입니다</span><span lang="en">Your tasks on a calendar</span><span lang="ja">やることがカレンダーに集まります</span></h2>
+      <p lang="ko">어느 노트에 적든 끝낼 날을 붙이면 달력에 나옵니다. 앱이 켜져 있으면 정한 시각에 알려 줍니다.</p><p lang="en">Give a task a due date in any note and it shows up here. While the app is open, it can remind you at a set time.</p><p lang="ja">どのノートに書いても、期限を付ければカレンダーに出ます。アプリを開いていれば、決めた時刻に知らせます。</p></div>
+    <img data-shot="cal" src="ko-cal.webp" width="1920" height="1200" loading="lazy" alt="">
+  </div>
+</div></section>
+
+<section class="wrap">
+  <h2><span lang="ko">쓰기 전에 알아 둘 것</span><span lang="en">Good to know</span><span lang="ja">使う前に</span></h2>
+  <dl>
+    <div><dt><span lang="ko">글은 어디에 저장되나요?</span><span lang="en">Where are my notes?</span><span lang="ja">ノートはどこに保存されますか？</span></dt>
+      <dd><span lang="ko">고른 폴더에 글 파일로 저장됩니다. 메모장으로도 열리고, 앱을 지워도 남습니다.</span><span lang="en">In the folder you chose, as plain text files. Notepad can open them, and they stay if you remove the app.</span><span lang="ja">選んだフォルダーにテキストファイルとして保存されます。メモ帳でも開け、アプリを消しても残ります。</span></dd></div>
+    <div id="privacy"><dt><span lang="ko">인터넷으로 나가는 것이 있나요?</span><span lang="en">Is anything sent online?</span><span lang="ja">インターネットに送られるものは？</span></dt>
+      <dd><span lang="ko">노트 글은 노트 도우미를 쓸 때만 나갑니다. 질문, 바로 앞의 대화, 지금 열어 둔 노트(길면 일부)가 만든 사람의 서버를 거쳐 AI 서버(Cloudflare)로 갑니다. "다른 노트도 찾아보기"를 켜면 관련된 다른 노트의 일부도 갑니다. 처음 쓸 때 먼저 물어봅니다. 노트에 인터넷 사진을 넣으면 그 주소에서 불러옵니다. 하루 한 번 이 사이트에서 새 버전이 있는지 확인하며, 노트는 보내지 않습니다.</span><span lang="en">Your writing is sent only when you use the note helper: your question, the last few messages and the note you have open (or part of it, if it is long) go through the maker's server to an AI server (Cloudflare). If you turn on "Look in other notes too", parts of related notes go as well. It asks you before the first time. Web images in a note load from their own address. Once a day the app checks this site for a new version, without sending any notes.</span><span lang="ja">ノートの文が送られるのは、お手伝いを使ったときだけです。質問、直前のやりとり、いま開いているノート（長いときは一部）が、作者のサーバーを通ってAIサーバー（Cloudflare）に送られます。「ほかのノートも探す」をオンにすると、関係するほかのノートの一部も送られます。初めて使うときに確認します。ノートに入れたネット上の写真は、元のサイトから読み込みます。1日に1回、このサイトで新しいバージョンを確認しますが、ノートは送りません。</span></dd></div>
+    <div><dt><span lang="ko">새 버전은 어떻게 받나요?</span><span lang="en">How do I update?</span><span lang="ja">新しいバージョンにするには？</span></dt>
+      <dd><span lang="ko">앱이 하루 한 번 새 버전을 확인하고 물어봅니다. 누르면 받아서 설치하고 다시 열립니다. 노트와 설정은 그대로입니다.</span><span lang="en">The app checks once a day and asks you. If you agree, it downloads, installs and reopens. Your notes and settings stay.</span><span lang="ja">アプリが1日に1回確認して、聞きます。押すとダウンロードとインストールをして、もう一度開きます。ノートと設定はそのままです。</span></dd></div>
+    <div><dt><span lang="ko">받은 파일이 맞는지 확인하려면</span><span lang="en">Checking the file</span><span lang="ja">ファイルを確かめるには</span></dt>
+      <dd>SHA-256 <code>65cc917d55c1f5837d645a5f60549854986a30967e90cc1e0042f6b0431af1af</code></dd></div>
+  </dl>
+</section>
+
+<footer class="wrap">
+  <a href="/"><span lang="ko">김주보 홈페이지</span><span lang="en">Joobo Kim’s homepage</span><span lang="ja">Joobo Kimのホームページ</span></a>
+  <a href="licenses.txt"><span lang="ko">쓰인 오픈소스</span><span lang="en">Open source notices</span><span lang="ja">使われているオープンソース</span></a>
+</footer>
+<script>
+{
+  const alt = { home: { ko: "열린 노트가 없을 때 나오는 시작 화면. 노트들이 점과 선으로 이어져 있다", en: "The start screen, with notes joined as dots and lines", ja: "開いたノートがないときの最初の画面。ノートが点と線でつながっている" }, note: { ko: "여행 노트를 쓰는 화면. 위에 꾸미기 단추가 있다", en: "Writing a trip note, with formatting buttons above", ja: "旅行のノートを書く画面。上に書式ボタンがある" }, cal: { ko: "할 일이 날짜마다 보이는 달력", en: "A calendar with tasks on their dates", ja: "やることが日付ごとに出るカレンダー" } };
+  const set = (l) => {
+    document.documentElement.lang = l;
+    document.title = { ko: "주보노트 내려받기 | 김주보", en: "Download Jubonote | Joobo Kim", ja: "Jubonote ダウンロード | Joobo Kim" }[l];
+    for (const b of document.querySelectorAll("[data-l]")) b.setAttribute("aria-pressed", b.dataset.l === l);
+    for (const i of document.querySelectorAll("[data-shot]")) { i.src = `${l}-${i.dataset.shot}.webp`; i.alt = alt[i.dataset.shot][l]; }
+  };
+  const ok = (l) => ["ko", "en", "ja"].includes(l);
+  let l = new URLSearchParams(location.search).get("lang");
+  try { l ||= localStorage.getItem("jubonote-lang"); } catch {}
+  l ||= navigator.language.slice(0, 2);
+  set(ok(l) ? l : "en");
+  for (const b of document.querySelectorAll("[data-l]")) b.onclick = () => { set(b.dataset.l); try { localStorage.setItem("jubonote-lang", b.dataset.l); } catch {} };
+}
+</script>
+</body>
+</html>
