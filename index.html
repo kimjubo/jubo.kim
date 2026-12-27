@@ -15,8 +15,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307573a'/%3E%3Cpath d='M9 9h14M16 9v14' stroke='%23f2f5f1' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="street.js" defer></script>
+<script src="hero.js" defer></script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -44,22 +46,13 @@
     </nav>
   </header>
 
-  <section class="wrap hero">
-    <h1 class="sr"><span lang="ko">김주보</span><span lang="en">Joobo Kim</span></h1>
-    <svg id="cut" viewBox="17 0 955 350" aria-hidden="true">
-      <rect x="17" width="955" height="350" fill="transparent" stroke="none"/>
-      <g class="ghost"><path d="M40 50H150Q150 130 50 172"/><path d="M235 35V165"/><path d="M70 222H235V312H70Z"/><path d="M375 50H585"/><path d="M480 50Q470 125 375 162"/><path d="M482 80Q500 130 585 162"/><path d="M350 218H610"/><path d="M480 218V318"/><path d="M730 40V172H900V40"/><path d="M730 106H900"/><path d="M815 172V262"/><path d="M685 290H945"/></g>
-      <g class="solid"><path d="M40 50H150Q150 130 50 172"/><path d="M235 35V165"/><path d="M70 222H235V312H70Z"/><path d="M375 50H585"/><path d="M480 50Q470 125 375 162"/><path d="M482 80Q500 130 585 162"/><path d="M350 218H610"/><path d="M480 218V318"/><path d="M730 40V172H900V40"/><path d="M730 106H900"/><path d="M815 172V262"/><path d="M685 290H945"/></g>
-      <g class="center"><path d="M40 50H150Q150 130 50 172"/><path d="M235 35V165"/><path d="M70 222H235V312H70Z"/><path d="M375 50H585"/><path d="M480 50Q470 125 375 162"/><path d="M482 80Q500 130 585 162"/><path d="M350 218H610"/><path d="M480 218V318"/><path d="M730 40V172H900V40"/><path d="M730 106H900"/><path d="M815 172V262"/><path d="M685 290H945"/></g>
-      <path id="mine" d=""/>
-      <g id="tool" transform="translate(945 290)"><circle r="31"/><path d="M-42 0H42M0 -42V42"/></g>
-    </svg>
-    <div class="lead">
-      <div class="actions">
-        <a class="fill" href="#work"><span lang="ko">작업 보기</span><span lang="en">See the work</span></a>
-        <a class="line" href="#contact"><span lang="ko">의뢰하기</span><span lang="en">Start a project</span></a>
-        <button type="button" id="again" class="text"><span lang="ko">다시 깎기</span><span lang="en">Cut again</span></button>
-      </div>
+  <section class="hero" id="hero">
+    <div class="world"><h1 class="hi"><span lang="ko">안녕하세요</span><span lang="en">Hello</span></h1></div>
+    <div class="shadow"></div>
+    <div class="lens" aria-hidden="true"><div class="sheet"><div class="hi"><span lang="ko">안녕하세요</span><span lang="en">Hello</span></div></div></div>
+    <div class="wrap actions">
+      <a class="fill" href="#work"><span lang="ko">작업 보기</span><span lang="en">See the work</span></a>
+      <a class="line" href="#contact"><span lang="ko">의뢰하기</span><span lang="en">Start a project</span></a>
     </div>
   </section>
 </div>

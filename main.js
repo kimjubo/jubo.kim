@@ -6,7 +6,6 @@ const CONTACT_EMAIL = 'hi@jubo.kim';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const store = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* 저장 불가 환경 */ } },
@@ -101,59 +100,6 @@ viewer.addEventListener('click', (event) => {
   if (event.target === viewer || event.target.closest('button')) viewer.close();
 });
 
-/* 첫 화면: 공구가 이름을 획 순서대로 깎음 */
-const svg = $('cut');
-const tool = $('tool');
-const strokes = [...svg.querySelectorAll('.solid path')];
-const lengths = strokes.map((path) => path.getTotalLength());
-const totalLength = lengths.reduce((sum, length) => sum + length, 0);
-const CUT_MS = 7500;
-let frame = 0;
-
-function finishCut() {
-  strokes.forEach((path) => path.removeAttribute('style'));
-  tool.setAttribute('transform', 'translate(945 290)');
-}
-function cut() {
-  cancelAnimationFrame(frame);
-  if (reduced.matches) { finishCut(); return; }
-  let start = 0;
-  const step = (now) => {
-    start ||= now;
-    const progress = (now - start) / CUT_MS;
-    if (progress >= 1 || reduced.matches) { finishCut(); return; }
-    let left = progress * totalLength;
-    let point = null;
-    strokes.forEach((path, i) => {
-      const done = Math.max(0, Math.min(lengths[i], left));
-      left -= lengths[i];
-      path.style.visibility = done > 0 ? 'visible' : 'hidden';
-      path.style.strokeDasharray = `${done} ${lengths[i] + 60}`;
-      if (done > 0) point = path.getPointAtLength(done);
-    });
-    if (point) tool.setAttribute('transform', `translate(${point.x} ${point.y})`);
-    frame = requestAnimationFrame(step);
-  };
-  frame = requestAnimationFrame(step);
-}
-
-/* 방문자가 직접 선 긋기 */
-const mine = $('mine');
-let line = '';
-let drawing = false;
-function spot(event) {
-  const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
-  return `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-}
-svg.addEventListener('pointerdown', (event) => { drawing = true; line += `M${spot(event)}`; });
-svg.addEventListener('pointermove', (event) => {
-  if (!drawing) return;
-  line += `L${spot(event)}`;
-  mine.setAttribute('d', line);
-});
-['pointerup', 'pointerleave', 'pointercancel'].forEach((type) => svg.addEventListener(type, () => { drawing = false; }));
-$('again').addEventListener('click', () => { line = ''; mine.setAttribute('d', ''); cut(); });
-
 /* 연락 양식 */
 const MESSAGES = {
   ko: {
@@ -217,4 +163,3 @@ const asked = new URLSearchParams(location.search).get('lang') || store.get('lan
 setLang(asked === 'en' ? 'en' : 'ko');
 setDark(store.get('theme') === 'dark');
 openFromHash();
-cut();
