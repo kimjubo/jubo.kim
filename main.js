@@ -116,6 +116,17 @@ viewer.addEventListener('click', (event) => {
   if (event.target === viewer || event.target.closest('button')) viewer.close();
 });
 
+/* 이메일 주소를 누르면 복사. 복사가 막힌 브라우저에서는 메일 창을 엶 */
+let copied = 0;
+$('copy').addEventListener('click', async (event) => {
+  event.preventDefault();
+  const label = $('copy').firstElementChild;
+  try { await navigator.clipboard.writeText(CONTACT_EMAIL); } catch { location.href = $('copy').href; return; }
+  label.textContent = root.lang === 'en' ? 'Copied!' : '복사됨!';
+  clearTimeout(copied);
+  copied = setTimeout(() => { label.textContent = CONTACT_EMAIL; }, 1800);
+});
+
 /* 연락 양식 */
 const MESSAGES = {
   ko: {

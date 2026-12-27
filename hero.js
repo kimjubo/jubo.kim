@@ -24,7 +24,7 @@
   hero.prepend(defsBox);
 
   /* 밤: 등불과 창문 빛만 남기고 나머지 색을 푸른 어둠으로 내림 */
-  const GLOW = /^#(fff0c2|ffe9b0|f6c566|fff2c4|ee5535)$/i;
+  const GLOW = /^#(fff0c2|ffe9b0|f6c566|fff2c4|ee5535|fff3d3)$/i;
   const nightColor = (all, rgb, alpha = '') => {
     if (GLOW.test(all)) return all;
     const [r, g, b] = [0, 2, 4].map((i) => parseInt(rgb.slice(i, i + 2), 16));
@@ -38,7 +38,7 @@
       .replace(/#([0-9a-f]{6})([0-9a-f]{2})?\b/gi, nightColor);
   };
   const own = (svg) => svg.replace(/id="(\w+)"/g, 'id="$1-night"').replace(/url\(#(\w+)\)/g, 'url(#$1-night)');
-  const nightDefs = night(defs).replace(/(id="shopg".*?)#[0-9a-f]{6}(.*?)#[0-9a-f]{6}/, '$1#8a6a3c$2#ffe0a0').replace(/(id="sun".*?)#[0-9a-f]{6}(.*?)#[0-9a-f]{6}/, '$1#fdf6dc$2#e6dcb6');
+  const nightDefs = night(defs).replace(/(id="shopg".*?)#[0-9a-f]{6}(.*?)#[0-9a-f]{6}/, '$1#8a6a3c$2#ffe0a0');
 
   let view = '0 150 2200 750';
   const drawing = (dark) => layers.map(([, svg]) => `<svg viewBox="${view}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${dark ? own(night(svg)) : svg}</svg>`).join('');
