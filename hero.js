@@ -37,24 +37,44 @@
       .replace(/url\(#gl\)/g, (all) => (glass++ % 5 < 2 ? 'url(#lit)' : all))
       .replace(/#([0-9a-f]{6})([0-9a-f]{2})?\b/gi, nightColor);
   };
+  const own = (svg) => svg.replace(/id="(\w+)"/g, 'id="$1-night"').replace(/url\(#(\w+)\)/g, 'url(#$1-night)');
   const nightDefs = night(defs).replace(/(id="shopg".*?)#[0-9a-f]{6}(.*?)#[0-9a-f]{6}/, '$1#8a6a3c$2#ffe0a0').replace(/(id="sun".*?)#[0-9a-f]{6}(.*?)#[0-9a-f]{6}/, '$1#fdf6dc$2#e6dcb6');
 
   let view = '0 150 2200 750';
-  let art = [];
-  let isDark = null;
+  const drawing = (dark) => layers.map(([, svg]) => `<svg viewBox="${view}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${dark ? own(night(svg)) : svg}</svg>`).join('');
+  defsBox.innerHTML = defs + own(nightDefs);
+  sheet.insertAdjacentHTML('afterbegin', drawing(false));
+
+  /* 새 그림이 움직임을 이어받게 해서, 겹쳐 녹는 동안 자동차와 새가 둘로 보이지 않음 */
+  function inherit(from, to) {
+    const moving = (group) => group.getAnimations({ subtree: true }).filter((motion) => motion.id !== 'fade');
+    const old = moving(from);
+    moving(to).forEach((motion, i) => { 
+      if (!old[i]) return;
+      if (old[i].startTime === null) motion.currentTime = old[i].currentTime;
+      else motion.startTime = old[i].startTime;
+     });
+    const oldSvg = from.querySelectorAll('svg');
+    to.querySelectorAll('svg').forEach((svg, i) => svg.setCurrentTime(oldSvg[i].getCurrentTime()));
+  }
+
+  let scene = null;
   function paint() {
     const dark = page.classList.contains('dark');
-    if (dark === isDark) return;
-    isDark = dark;
-    find('.world svg, .sheet svg').forEach((svg) => svg.remove());
-    defsBox.innerHTML = dark ? nightDefs : defs;
-    const html = (inner) => layers.map(([, svg]) => `<svg viewBox="${view}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${inner(svg)}</svg>`).join('');
-    world.insertAdjacentHTML('afterbegin', html(dark ? night : (svg) => svg));
-    sheet.insertAdjacentHTML('afterbegin', html((svg) => svg));
-    const [front, lines] = [find('.world svg'), find('.sheet svg')];
-    art = layers.map(([depth], i) => ({ depth, pair: [front[i], lines[i]] }));
+    if (scene && scene.classList.contains('night') === dark) return;
+    find('.scene').forEach((el) => { if (el !== scene) el.remove(); });
+    const before = scene;
+    scene = document.createElement('div');
+    scene.className = dark ? 'scene night' : 'scene';
+    scene.innerHTML = drawing(dark);
+    world.insertBefore(scene, world.querySelector('.hi'));
     if (width) draw();
     setMotion();
+    if (!before) return;
+    inherit(before, scene);
+    const seconds = parseFloat(getComputedStyle(page).getPropertyValue('--fade')) || 0;
+    const fade = scene.animate([{ opacity: 0 }, { opacity: 1 }], { duration: seconds * 1000, easing: 'ease-in-out', id: 'fade' });
+    fade.onfinish = () => before.remove();
   }
 
   let width = 0, height = 0, x = 0, y = 0, goalX = 0, goalY = 0;
@@ -64,7 +84,7 @@
   function draw() {
     const px = calm.matches ? 0 : x / width - .5;
     const py = calm.matches ? 0 : y / height - .5;
-    art.forEach(({ depth, pair }) => pair.forEach((svg) => move(svg, -px * depth * 56, -py * depth * 26)));
+    find('.scene, .sheet').forEach((group) => [...group.querySelectorAll('svg')].forEach((svg, i) => move(svg, -px * layers[i][0] * 56, -py * layers[i][0] * 26)));
     greetings.forEach((el) => move(el, px * 14, py * 8));
     move(lens, x, y);
     move(shadow, x, y);

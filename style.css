@@ -1,14 +1,29 @@
 /* 색은 여기서만 바꾸면 됨 */
 :root {
   --ink: #07573a; --bg: #f2f5f1; --on: #ffffff; --soft: #3b6b57;
-  --tint: #dde7e0; --line: #b9ccc1; --field: #ffffff; --edge: #5d8572; --grid: #07573a1f; --bar: #daefef;
+  --tint: #dde7e0; --line: #b9ccc1; --field: #ffffff; --edge: #5d8572; --grid: #07573a1f; --bar: #daefef; --hello: #07573a;
+  --fade: 0s;
   color-scheme: light;
 }
 html.dark {
   --ink: #9be0bd; --bg: #0c1f17; --on: #0c1f17; --soft: #83b79d;
-  --tint: #17352a; --line: #2b5141; --field: #122a20; --edge: #5f9179; --grid: #9be0bd1a; --bar: #1c4a50;
+  --tint: #17352a; --line: #2b5141; --field: #122a20; --edge: #5f9179; --grid: #9be0bd1a; --bar: #1c4a50; --hello: #fff0cf;
   color-scheme: dark;
 }
+
+/* 낮과 밤이 바뀔 때 색이 서서히 섞임. 시간(--fade)은 main.js가 정함 */
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --on { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --field { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --edge { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --grid { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --bar { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+@property --hello { syntax: '<color>'; inherits: true; initial-value: #07573a; }
+html { transition: --ink var(--fade) steps(60), --bg var(--fade) steps(60), --on var(--fade) steps(60), --soft var(--fade) steps(60), --tint var(--fade) steps(60), --line var(--fade) steps(60), --field var(--fade) steps(60), --edge var(--fade) steps(60), --grid var(--fade) steps(60), --bar var(--fade) steps(60), --hello var(--fade) steps(60); }
 
 /* 기본 */
 * { box-sizing: border-box; }
@@ -56,16 +71,18 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .menu div { position: absolute; top: 100%; left: -1rem; min-width: 11rem; padding: .5rem 0; background: var(--ink); color: var(--on); }
 .menu div a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; text-decoration: none; }
 .menu div a:hover { text-decoration: underline; }
-.hero { --d: clamp(190px, 24vw, 360px); position: relative; height: max(calc((100vh - 62px) * .6), 27vw); height: max(calc((100svh - 62px) * .6), 27vw); min-height: 330px; max-height: 760px; overflow: hidden; isolation: isolate; touch-action: pan-y; background: linear-gradient(#b5dfdf, #dcefe3 42%, #fdeed7 72%); }
-.dark .hero { background: linear-gradient(#081d2b, #12384a 45%, #2d5a60 75%); }
+.hero { --d: clamp(190px, 24vw, 360px); position: relative; height: max(calc((100vh - 62px) * .6), 27vw); height: max(calc((100svh - 62px) * .6), 27vw); min-height: 330px; max-height: 760px; overflow: hidden; isolation: isolate; touch-action: pan-y; }
+.scene { position: absolute; inset: 0; background: linear-gradient(#b5dfdf, #dcefe3 42%, #fdeed7 72%); }
+.scene.night { background: linear-gradient(#081d2b, #12384a 45%, #2d5a60 75%); }
 .hero svg { position: absolute; left: -4%; top: -3%; width: 108%; height: 103%; overflow: visible; will-change: transform; pointer-events: none; }
 .hero .defs { width: 0; height: 0; }
 .hero text { font-family: 'Gothic A1', 'Malgun Gothic', sans-serif; font-weight: 900; letter-spacing: -.03em; }
 .hero .wh { stroke: #12463a; stroke-width: 4; }
 .hero .sp { stroke: #b9c4be; stroke-width: 1.4; }
+/* 색이 섞이는 동안 그림 속 도형 수천 개를 다시 계산하지 않게 여기서 끊음 */
+.scene, .sheet { color: #000; --ink: #000; --bg: #000; --on: #000; --soft: #000; --tint: #000; --line: #000; --field: #000; --edge: #000; --grid: #000; --bar: #000; --hello: #000; color-scheme: light; --fade: 0s; }
 .world { position: absolute; inset: 0; }
-.hi { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-top: .1em; font-weight: 900; font-size: clamp(56px, 7.4vw, 150px); line-height: 1; letter-spacing: -.05em; white-space: nowrap; will-change: transform; pointer-events: none; }
-.dark .hi { color: #fff0cf; }
+.hi { color: var(--hello); position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-top: .1em; font-weight: 900; font-size: clamp(56px, 7.4vw, 150px); line-height: 1; letter-spacing: -.05em; white-space: nowrap; will-change: transform; pointer-events: none; }
 .hero .actions { position: absolute; z-index: 3; inset: auto 0 1.5rem; justify-content: flex-end; pointer-events: none; }
 .hero .actions a { pointer-events: auto; }
 /* 커서 그림자: 옅은 그늘 위에 도면 선만 얹음(검정은 screen에서 사라짐) */
@@ -79,7 +96,7 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .sheet svg .k, .world svg .d { display: none; }
 .sheet svg .d * { fill: none; stroke: #ffe27a; }
 .sheet svg .d text { fill: #ffe27a; stroke: none; font-weight: 500; font-size: 13px; letter-spacing: 0; }
-.sheet .hi, .dark .sheet .hi { color: transparent; -webkit-text-stroke: 1.5px #f1fff6; }
+.sheet .hi { color: transparent; -webkit-text-stroke: 1.5px #f1fff6; }
 /* 움직이는 것들: 그림 속 자리는 street.js가 정함 */
 .drift { animation: drift var(--t) var(--d) ease-in-out infinite alternate; }
 .float { animation: float var(--t) var(--d) ease-in-out infinite alternate; }
@@ -208,6 +225,7 @@ dialog p { margin: .75rem 0; }
 
 /* 출력과 PDF: 이력서만 나옴 */
 @media print {
+  html { transition: none; }
   @page { size: A4; margin: 14mm; }
   :root, html.dark { --ink: #000; --bg: #fff; --soft: #444; --line: #bbb; color-scheme: light; }
   body { font-size: 9.5pt; line-height: 1.5; }

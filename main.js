@@ -41,10 +41,26 @@ function setDark(on) {
   document.querySelector('meta[name=theme-color]').content = on ? '#0c1f17' : '#f2f5f1';
 }
 $('theme').addEventListener('click', () => {
+  clearTimeout(daylight);
+  fadeFor(.4);
   const on = !root.classList.contains('dark');
   setDark(on);
   store.set('theme', on ? 'dark' : 'light');
 });
+
+/* 20초마다 5초에 걸쳐 낮과 밤이 바뀜. 버튼을 누르면 이번 방문 동안은 멈춤 */
+const STAY = 20, FADE = 5;
+let daylight = 0;
+function fadeFor(seconds) { root.style.setProperty('--fade', `${seconds}s`); }
+function nextTheme(wait) {
+  daylight = setTimeout(() => {
+    if (document.hidden) { nextTheme(STAY); return; }
+    fadeFor(FADE);
+    setDark(!root.classList.contains('dark'));
+    nextTheme(FADE + STAY);
+  }, wait * 1000);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) nextTheme(STAY);
 
 /* 이력서 */
 function labelMore() {
