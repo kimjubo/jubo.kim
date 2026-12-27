@@ -106,15 +106,15 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .fly { transform: translateX(var(--rest)); animation: fly var(--t) var(--d) linear infinite; }
 .drive { transform: translateX(var(--rest)); animation: var(--k) var(--t) var(--d) linear infinite; }
 /* 인사말: 0.5초마다 다음 글자가 건반처럼 눌림. 8초에 한 번 되풀이 */
-.key { display: inline-block; transform-origin: 50% 100%; animation: key 8s calc(1s + var(--i) * .5s) infinite; }
+.key { display: inline-block; transform-origin: 50% 100%; animation: key 8s calc(1s + var(--i) * .125s) infinite; }
 .still .key { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .key { animation: none; } }
 @keyframes key {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  1.6% { transform: translateY(.15em) scaleY(.94); }
-  3.4% { transform: translateY(.15em) scaleY(.94); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  6% { transform: translateY(-.025em); }
-  7.6%, 100% { transform: none; }
+  .4% { transform: translateY(.15em) scaleY(.94); }
+  .85% { transform: translateY(.15em) scaleY(.94); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  1.5% { transform: translateY(-.025em); }
+  1.9%, 100% { transform: none; }
 }
 @keyframes flow { from { transform: translateX(-800px); } to { transform: translateX(3000px); } }
 @keyframes float { 0% { transform: translate(0, 9px) rotate(-.4deg); } 50% { transform: translate(var(--x), -2px); } 100% { transform: translate(0, -15px) rotate(.4deg); } }
@@ -167,6 +167,11 @@ html:not(.js) #more { display: none; }
 .grid img { width: 100%; background: var(--tint); object-fit: cover; }
 .shot img { aspect-ratio: 4 / 3; }
 .game img { aspect-ratio: 16 / 9; }
+/* 공유 링크로 들어온 항목 표시 */
+.grid li:target .game img { outline: 4px solid var(--ink); outline-offset: 4px; }
+.share { display: block; min-height: 44px; padding: 0; border: 0; background: none; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; }
+.grid .game + .fill { margin-right: .9rem; }
+.fill + .share { display: inline-block; }
 .grid span { display: block; }
 .grid a > span { padding-top: .5rem; line-height: 1.45; }
 .grid a:hover > span { text-decoration: underline; }

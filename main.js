@@ -85,11 +85,16 @@ addEventListener('afterprint', () => closedCerts.forEach((item) => { item.open =
 const menu = document.querySelector('.menu');
 function openFromHash() {
   const target = location.hash.length > 1 && $(location.hash.slice(1));
-  if (target && target.matches('.fold > details')) {
-    target.open = true;
-    target.scrollIntoView();
-  }
+  const fold = target && target.closest('.fold > details');
+  if (!fold) return;
+  fold.open = true;
+  target.scrollIntoView({ block: target === fold ? 'start' : 'center' });
 }
+/* 칸을 펼치면 주소창도 그 칸의 주소로 바뀜 */
+document.querySelectorAll('.fold > details > summary').forEach((summary) => summary.addEventListener('click', () => {
+  const fold = summary.parentElement;
+  if (!fold.open) history.replaceState(null, '', `#${fold.id}`);
+}));
 menu.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link) return;
@@ -117,10 +122,10 @@ viewer.addEventListener('click', (event) => {
   if (event.target === viewer || event.target.closest('button')) viewer.close();
 });
 
-/* 이메일 주소를 누르면 복사. 복사가 막힌 브라우저에서는 메일 창을 엶 */
-let copied = 0;
+/* 복사 */
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* 아래 옛 방식으로 */ }
+  const before = document.activeElement;
   const box = document.createElement('textarea');
   box.value = text;
   box.style.cssText = 'position:fixed;opacity:0';
@@ -128,9 +133,33 @@ async function copyText(text) {
   box.select();
   const done = document.execCommand('copy');
   box.remove();
-  $('copy').focus({ preventScroll: true });
+  before.focus({ preventScroll: true });
   return done;
 }
+
+/* 앱·웹 항목마다 공유 주소 복사 버튼. 항목 주소는 li의 id */
+document.querySelectorAll('#games li[id]').forEach((item) => {
+  const button = document.createElement('button');
+  const name = item.querySelector('strong').textContent;
+  const label = (ko, en) => { button.innerHTML = `<span lang="ko">${ko}</span><span lang="en">${en}</span>`; };
+  let timer = 0;
+  button.type = 'button';
+  button.className = 'share';
+  button.setAttribute('aria-describedby', `${item.id}-name`);
+  item.querySelector('strong').id = `${item.id}-name`;
+  label('링크 복사', 'Copy link');
+  button.addEventListener('click', async () => {
+    const address = `https://jubo.kim/#${item.id}`;
+    if (!await copyText(address)) { prompt(name, address); return; }
+    label('복사됨!', 'Copied!');
+    clearTimeout(timer);
+    timer = setTimeout(() => label('링크 복사', 'Copy link'), 1800);
+  });
+  item.append(button);
+});
+
+/* 이메일 주소를 누르면 복사. 복사가 막힌 브라우저에서는 메일 창을 엶 */
+let copied = 0;
 $('copy').addEventListener('click', async (event) => {
   event.preventDefault();
   const label = $('copy').firstElementChild;
