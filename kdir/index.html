@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&amp;display=swap">
 <style>
-/* 색은 KDIR 화면에서 가져왔다: 파랑 0000aa, 고른 줄 00aaaa, 테두리 aaaaaa */
-:root { color-scheme: light dark; --bg: light-dark(#f3f4f8, #0a0b14); --ink: light-dark(#0000aa, #a8b3ff); --body: light-dark(#1f2130, #d8dae6); --line: light-dark(#bfc2d4, #34374f); }
+/* 색은 KDIR 화면에서 가져왔다: 바탕 남색 16263c, 고른 칸 파랑 3b8cff */
+:root { color-scheme: light dark; --bg: light-dark(#f3f4f8, #0a0b14); --ink: light-dark(#1a55b0, #8fbaff); --body: light-dark(#1f2130, #d8dae6); --line: light-dark(#bfc2d4, #34374f); }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--body); font: 1.0625rem/1.7 'Gothic A1', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
 html[lang=ko] [lang=en]:not(.keep), html[lang=en] [lang=ko]:not(.keep) { display: none; }
@@ -45,8 +45,8 @@ code { font-family: Consolas, monospace; font-size: .9em; white-space: nowrap; }
 .lead { position: relative; z-index: 1; padding-block: 1.5rem 0; }
 h1 svg { display: block; width: 210px; height: 160px; fill: #fff; }
 .lead > p { margin-top: 1.4rem; font-size: 1.15rem; max-width: 32rem; text-wrap: pretty; }
-.lead .fill { display: inline-flex; align-items: center; min-height: 56px; margin-top: 1.4rem; padding: 0 1.8rem; background: #00aaaa; color: #000; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-.lead .fill:hover { background: #55ffff; }
+.lead .fill { display: inline-flex; align-items: center; min-height: 56px; margin-top: 1.4rem; padding: 0 1.8rem; background: #3b8cff; color: #000; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.lead .fill:hover { background: #7db4ff; }
 .lead small { display: block; margin-top: .6rem; font-size: .9rem; line-height: 1.55; color: #b3bdb8; text-wrap: pretty; }
 .photo { width: 150%; max-width: none; margin: -.5rem 0 0 -32%; mask-image: linear-gradient(transparent, #000 14%); }
 @media (min-width: 600px) { .photo { width: 112%; margin-left: -6%; } }
@@ -62,13 +62,13 @@ section { padding-block: clamp(3rem, 7vw, 6rem); }
 .steps li { border-top: 3px solid var(--ink); padding-top: 1rem; }
 .steps p + p { margin-top: .8rem; }
 .steps img { margin-top: 1rem; border: 1px solid var(--line); }
-/* KDIR 화면과 같은 파랑 */
-.why { background: #0000aa; color: #fff; }
+/* KDIR 화면과 같은 남색 */
+.why { background: #16263c; color: #fff; }
 .why h2 { color: #fff; }
 .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; align-items: center; }
 .pair + .pair { margin-top: clamp(2.5rem, 6vw, 5rem); }
 .pair p { margin-top: .9rem; max-width: 36rem; }
-.pair img { border: 1px solid #aaa; }
+.pair img { border: 1px solid #51657e; }
 dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 1.8rem; }
 dt { font-weight: 700; font-size: 1.15rem; color: var(--ink); }
 dd { margin-top: .3rem; }
@@ -85,10 +85,10 @@ footer p { flex-basis: 100%; margin-top: .6rem; font-size: .9rem; }
   </header>
   <main class="wrap lead">
     <h1><svg viewBox="0 0 21 16" role="img" aria-label="KDIR" shape-rendering="crispEdges"><path d="M0 0h1v16h-1zM1 6h1v4h-1zM2 4h1v2h-1zM2 10h1v2h-1zM3 0h1v4h-1zM3 12h1v4h-1zM6 0h1v16h-1zM7 0h1v4h-1zM7 12h1v4h-1zM8 0h1v4h-1zM8 12h1v4h-1zM9 2h1v12h-1zM12 0h1v4h-1zM12 12h1v4h-1zM13 0h1v16h-1zM14 0h1v4h-1zM14 12h1v4h-1zM17 0h1v16h-1zM18 0h1v4h-1zM18 10h1v2h-1zM19 0h1v4h-1zM19 10h1v2h-1zM20 2h1v8h-1zM20 12h1v4h-1z"/></svg></h1>
-    <p lang="ko">윈도우가 없는 옛 노트북을 위한 파일 탐색기입니다. CD나 USB로 켜서 파일을 찾고 복사하세요. 인터넷이 되면 제미나이에게 물어볼 수도 있습니다.</p>
-    <p lang="en">A file browser for old laptops with no Windows on them. Start it from a CD or USB stick, then find and copy your files. Once online, you can ask Gemini too.</p>
+    <p lang="ko">윈도우가 없는 옛 노트북을 위한 파일 탐색기입니다. CD나 USB로 켜서 파일을 찾고 복사하세요. 사진과 문서를 미리 보고, 인터넷이 되면 웹 페이지도 볼 수 있습니다.</p>
+    <p lang="en">A file browser for old laptops with no Windows on them. Start it from a CD or USB stick, then find and copy your files. You can preview photos and documents, and open web pages once online.</p>
     <a class="fill" href="kdir.iso" download><span lang="ko">KDIR 내려받기</span><span lang="en">Download KDIR</span></a>
-    <small><span lang="ko">버전 0.7 · 7.3MB · ISO 파일</span><span lang="en">Version 0.7 · 7.3 MB · ISO file</span></small>
+    <small><span lang="ko">버전 0.9 · 7.3MB · ISO 파일</span><span lang="en">Version 0.9 · 7.3 MB · ISO file</span></small>
     <small><span lang="ko">내려받으면 무선 랜 펌웨어 <a href="firmware-license.txt">사용권</a>에 동의하는 것으로 봅니다.</span><span lang="en">By downloading, you accept the wireless firmware <a href="firmware-license.txt">license</a>.</span></small>
   </main>
   <img class="photo" src="laptop.webp" srcset="laptop-s.webp 1400w, laptop.webp 2752w" sizes="(min-width: 1100px) 90rem, (min-width: 600px) 112vw, 150vw" width="2752" height="1536" fetchpriority="high" alt="">
@@ -112,7 +112,7 @@ footer p { flex-basis: 100%; margin-top: .6rem; font-size: .9rem; }
 <section class="why"><div class="wrap">
   <div class="pair">
     <div><h2><span lang="ko">고르면 바로 보입니다</span><span lang="en">See it before you copy it</span></h2>
-      <p lang="ko">왼쪽에서 파일을 고르면 오른쪽에 사진이나 글이 나옵니다. <kbd>C</kbd>로 복사하고 <kbd>V</kbd>로 붙여 USB 메모리에 옮겨 담으세요. 마우스로 눌러도 됩니다.</p><p lang="en">Pick a file on the left and the photo or text shows on the right. Press <kbd>C</kbd> to copy and <kbd>V</kbd> to paste it onto a USB stick. A mouse works too.</p></div>
+      <p lang="ko">왼쪽에서 파일을 고르면 오른쪽에 사진이나 글이 나옵니다. 한글, 워드, 엑셀, 파워포인트, PDF 문서도 글을 볼 수 있습니다. 원래 글꼴과 배치는 나오지 않습니다. <kbd>C</kbd>로 복사하고 <kbd>V</kbd>로 붙여 USB 메모리에 옮겨 담으세요. 마우스로 눌러도 됩니다.</p><p lang="en">Pick a file on the left and the photo or text shows on the right. That includes the text of Word, Excel, PowerPoint, Hangul (HWP) and PDF files, without their original fonts and layout. Press <kbd>C</kbd> to copy and <kbd>V</kbd> to paste it onto a USB stick. A mouse works too.</p></div>
     <img data-alt="files" src="files.webp" width="1024" height="768" loading="lazy" alt="">
   </div>
   <div class="pair">
@@ -121,9 +121,9 @@ footer p { flex-basis: 100%; margin-top: .6rem; font-size: .9rem; }
     <img data-alt="menu" src="menu.webp" width="1024" height="768" loading="lazy" alt="">
   </div>
   <div class="pair">
-    <div><h2><span lang="ko">막히면 제미나이에게</span><span lang="en">Stuck? Ask Gemini</span></h2>
-      <p lang="ko">인터넷에 연결하고 구글의 무료 API 키를 넣으면 궁금한 것을 글로 묻고 답을 받습니다. 키를 만드는 법은 화면에서 차례로 알려 줍니다. 글자만 보여 주는 웹 브라우저도 있습니다.</p><p lang="en">Go online and enter a free Google API key, and you can type a question and read the answer. KDIR shows you step by step how to get the key. There is a text-only web browser too.</p></div>
-    <img data-alt="ai" src="ai.webp" width="1024" height="768" loading="lazy" alt="">
+    <div><h2><span lang="ko">작은 웹 브라우저도 있습니다</span><span lang="en">A small web browser too</span></h2>
+      <p lang="ko"><kbd>W</kbd>를 누르고 주소나 검색어를 넣으세요. 글과 사진이 있는 페이지를 볼 수 있습니다. 자바스크립트와 동영상은 되지 않아서, 네이버처럼 제대로 나오지 않는 사이트도 있습니다.</p><p lang="en">Press <kbd>W</kbd> and type an address or a search. You can read pages with text and pictures. JavaScript and video do not work, so some sites will not show properly.</p></div>
+    <img data-alt="web" src="web.webp" width="1024" height="768" loading="lazy" alt="">
   </div>
 </div></section>
 
@@ -137,13 +137,13 @@ footer p { flex-basis: 100%; margin-top: .6rem; font-size: .9rem; }
     <div><dt><span lang="ko">와이파이도 되나요?</span><span lang="en">Does Wi-Fi work?</span></dt>
       <dd><span lang="ko">유선 랜이 가장 확실합니다. 와이파이는 옛 PRO/Wireless, 아테로스, 랄링크, 리얼텍 카드 일부를 넣었지만 실제 카드로는 아직 시험하지 못했습니다. 안드로이드폰 USB 테더링도 마찬가지입니다. 브로드컴 카드, WPA3만 받는 공유기, 아이디를 넣는 회사 와이파이는 안 됩니다.</span><span lang="en">A network cable is the safest choice. Some older PRO/Wireless, Atheros, Ralink and Realtek cards are supported, but not yet tested on real hardware. The same goes for USB tethering from an Android phone. Broadcom cards, WPA3-only routers and company Wi-Fi with a user name do not work.</span></dd></div>
     <div id="privacy"><dt><span lang="ko">인터넷으로 나가는 것이 있나요?</span><span lang="en">Is anything sent online?</span></dt>
-      <dd><span lang="ko">제미나이에게 쓴 질문은 구글로, 웹 검색어는 DuckDuckGo로 갑니다. 파일 이름이나 내용은 보내지 않습니다. 시계를 맞추려고 시간 서버(pool.ntp.org)에 접속합니다. API 키나 와이파이 암호를 디스크에 저장하면 <code>kdir</code> 폴더에 누구나 열 수 있는 글로 남습니다.</span><span lang="en">Questions you type go to Google, and web searches go to DuckDuckGo. File names and contents are never sent. KDIR also contacts a time server (pool.ntp.org) to set the clock. If you save your API key or Wi-Fi password to a disk, it stays in a <code>kdir</code> folder as plain text anyone can open.</span></dd></div>
+      <dd><span lang="ko">웹 검색어는 DuckDuckGo로 가고, 웹 브라우저는 직접 연 사이트에 접속합니다. 파일 이름이나 내용은 보내지 않습니다. 시계를 맞추려고 시간 서버(pool.ntp.org)에 접속합니다. 와이파이 암호를 디스크에 저장하면 <code>kdir</code> 폴더에 누구나 열 수 있는 글로 남습니다.</span><span lang="en">Web searches go to DuckDuckGo, and the browser connects to the sites you open. File names and contents are never sent. KDIR also contacts a time server (pool.ntp.org) to set the clock. If you save your Wi-Fi password to a disk, it stays in a <code>kdir</code> folder as plain text anyone can open.</span></dd></div>
     <div><dt><span lang="ko">어떻게 끄나요?</span><span lang="en">How do I turn it off?</span></dt>
       <dd><span lang="ko"><kbd>Q</kbd>를 누르고, 검은 화면이 나오면 <kbd>2</kbd>와 <kbd>Enter</kbd>를 누르세요. 복사하는 도중에 전원을 끄면 파일이 상할 수 있습니다.</span><span lang="en">Press <kbd>Q</kbd>, then <kbd>2</kbd> and <kbd>Enter</kbd> on the black screen. Cutting the power while copying can damage files.</span></dd></div>
     <div lang="en"><dt>Is it in English?</dt>
       <dd>Not yet. The start-up menu has English, but everything after it is in Korean.</dd></div>
     <div><dt><span lang="ko">받은 파일이 맞는지 확인하려면</span><span lang="en">Checking the file</span></dt>
-      <dd>SHA-256 <code class="sum">f3dffabf7e50f0c94bcbb247666984e6<wbr>12e68120c37be1673e41e376457b78c8</code></dd></div>
+      <dd>SHA-256 <code class="sum">0b81737e55be5772b80af2c23c4afa23<wbr>db7ec19254f2eb37b2419e6231fd9e30</code></dd></div>
   </dl>
 </section>
 
@@ -160,8 +160,8 @@ footer p { flex-basis: 100%; margin-top: .6rem; font-size: .9rem; }
     laptop: { ko: "어두운 방의 옛 노트북에 KDIR이 켜져 있고, 옆에 CD가 놓여 있다", en: "KDIR running on an old laptop in a dark room, with a CD beside it" },
     boot: { ko: "부팅 선택 화면. 1은 일반 시작, 2는 낮은 해상도", en: "The boot menu: 1 for a normal start, 2 for low resolution" },
     files: { ko: "왼쪽은 파일 목록, 오른쪽은 고른 고양이 사진 미리보기", en: "A file list on the left and a preview of the chosen cat photo on the right" },
-    menu: { ko: "파일 탐색, 드라이브, 제미나이, 인터넷, 정렬, 숨김 파일, API 키, 도움말, 종료가 있는 아홉 칸 메뉴", en: "The nine-square menu: files, drives, Gemini, internet, sort, hidden files, API key, help and quit" },
-    ai: { ko: "제미나이 연결 도우미. 인터넷은 연결됨, API 키는 아직 없음", en: "The Gemini setup helper: internet connected, API key not set yet" },
+    menu: { ko: "파일 탐색, 드라이브, 인터넷, 와이파이, 정렬, 숨김 파일, 도움말, 프로그램 정보, 종료가 있는 아홉 칸 메뉴", en: "The nine-square menu: files, drives, internet, Wi-Fi, sort, hidden files, help, about and quit" },
+    web: { ko: "KDIR 웹 브라우저로 연 한국어 위키백과 첫 화면", en: "The Korean Wikipedia front page open in the KDIR web browser" },
   };
   const set = (l) => {
     document.documentElement.lang = l;
