@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDIR 내려받기 | 김주보</title>
+<meta name="description" content="윈도우가 없는 옛 노트북을 CD나 USB로 켜서 파일을 찾고 복사하는 파일 탐색기.">
+<link rel="canonical" href="https://jubo.kim/kdir/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="김주보 Joobo Kim">
+<meta property="og:title" content="KDIR">
+<meta property="og:description" content="윈도우가 없는 옛 노트북을 CD나 USB로 켜서 파일을 찾고 복사하는 파일 탐색기.">
+<meta property="og:url" content="https://jubo.kim/kdir/">
+<meta property="og:image" content="https://jubo.kim/kdir/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&amp;display=swap">
+<style>
+/* 색은 KDIR 화면에서 가져왔다: 파랑 0000aa, 고른 줄 00aaaa, 테두리 aaaaaa */
+:root { color-scheme: light dark; --bg: light-dark(#f3f4f8, #0a0b14); --ink: light-dark(#0000aa, #a8b3ff); --body: light-dark(#1f2130, #d8dae6); --line: light-dark(#bfc2d4, #34374f); }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 1.0625rem/1.7 'Gothic A1', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+html[lang=ko] [lang=en]:not(.keep), html[lang=en] [lang=ko]:not(.keep) { display: none; }
+h1, h2, h3, p, ol, dl, dd { margin: 0; }
+h2, h3 { color: var(--ink); line-height: 1.2; letter-spacing: -.03em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; }
+h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+a { color: inherit; text-underline-offset: 4px; }
+img { display: block; width: 100%; height: auto; }
+kbd { font: inherit; font-size: .9em; font-weight: 700; padding: .05em .4em; border: 1px solid currentColor; white-space: nowrap; }
+code { font-family: Consolas, monospace; font-size: .9em; white-space: nowrap; }
+.sum { white-space: normal; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+/* 첫 화면: 어두운 방에 켜 둔 노트북 */
+.top { position: relative; background: #040806; color: #dfe4e1; overflow: hidden; }
+.bar { position: relative; z-index: 1; display: flex; align-items: center; gap: 1rem; padding-block: .8rem; }
+.bar > a { font-weight: 700; text-decoration: none; margin-right: auto; padding-block: .6rem; }
+.bar button { white-space: nowrap; font: inherit; font-size: .95rem; color: inherit; background: none; border: 0; min-height: 44px; padding: 0 .5rem; cursor: pointer; }
+.bar button[aria-pressed=true] { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.lead { position: relative; z-index: 1; padding-block: 1.5rem 0; }
+h1 svg { display: block; width: 210px; height: 160px; fill: #fff; }
+.lead > p { margin-top: 1.4rem; font-size: 1.15rem; max-width: 32rem; text-wrap: pretty; }
+.lead .fill { display: inline-flex; align-items: center; min-height: 56px; margin-top: 1.4rem; padding: 0 1.8rem; background: #00aaaa; color: #000; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.lead .fill:hover { background: #55ffff; }
+.lead small { display: block; margin-top: .6rem; font-size: .9rem; line-height: 1.55; color: #b3bdb8; text-wrap: pretty; }
+.photo { width: 150%; max-width: none; margin: -.5rem 0 0 -32%; mask-image: linear-gradient(transparent, #000 14%); }
+@media (min-width: 600px) { .photo { width: 112%; margin-left: -6%; } }
+@media (min-width: 1100px) {
+  .top { --h: clamp(40rem, 54vw, 50rem); height: var(--h); }
+  .photo { position: absolute; top: 0; left: calc(max(0px, 50% - 36rem) + 1.25rem - var(--h) * .455); width: auto; height: var(--h); margin: 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 88%, transparent); }
+  .lead { padding-top: 1.25rem; padding-left: calc(var(--h) * .8475 + 4rem); }
+  h1 svg { width: 168px; height: 128px; }
+}
+@media (min-width: 1360px) { h1 svg { width: 252px; height: 192px; } }
+section { padding-block: clamp(3rem, 7vw, 6rem); }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; margin-top: 1.8rem; }
+.steps li { border-top: 3px solid var(--ink); padding-top: 1rem; }
+.steps p + p { margin-top: .8rem; }
+.steps img { margin-top: 1rem; border: 1px solid var(--line); }
+/* KDIR 화면과 같은 파랑 */
+.why { background: #0000aa; color: #fff; }
+.why h2 { color: #fff; }
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; align-items: center; }
+.pair + .pair { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.pair p { margin-top: .9rem; max-width: 36rem; }
+.pair img { border: 1px solid #aaa; }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 1.8rem; }
+dt { font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+dd { margin-top: .3rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.6rem 3rem; font-size: .95rem; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+footer p { flex-basis: 100%; margin-top: .6rem; font-size: .9rem; }
+@media (max-width: 760px) { .pair, .steps, dl { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="top">
+  <header class="wrap bar">
+    <a href="/"><span lang="ko">김주보</span><span lang="en">Joobo Kim</span></a>
+    <button type="button" data-l="ko" lang="ko" class="keep">한국어</button><button type="button" data-l="en" lang="en" class="keep">English</button>
+  </header>
+  <main class="wrap lead">
+    <h1><svg viewBox="0 0 21 16" role="img" aria-label="KDIR" shape-rendering="crispEdges"><path d="M0 0h1v16h-1zM1 6h1v4h-1zM2 4h1v2h-1zM2 10h1v2h-1zM3 0h1v4h-1zM3 12h1v4h-1zM6 0h1v16h-1zM7 0h1v4h-1zM7 12h1v4h-1zM8 0h1v4h-1zM8 12h1v4h-1zM9 2h1v12h-1zM12 0h1v4h-1zM12 12h1v4h-1zM13 0h1v16h-1zM14 0h1v4h-1zM14 12h1v4h-1zM17 0h1v16h-1zM18 0h1v4h-1zM18 10h1v2h-1zM19 0h1v4h-1zM19 10h1v2h-1zM20 2h1v8h-1zM20 12h1v4h-1z"/></svg></h1>
+    <p lang="ko">윈도우가 없는 옛 노트북을 위한 파일 탐색기입니다. CD나 USB로 켜서 파일을 찾고 복사하세요. 인터넷이 되면 제미나이에게 물어볼 수도 있습니다.</p>
+    <p lang="en">A file browser for old laptops with no Windows on them. Start it from a CD or USB stick, then find and copy your files. Once online, you can ask Gemini too.</p>
+    <a class="fill" href="kdir.iso" download><span lang="ko">KDIR 내려받기</span><span lang="en">Download KDIR</span></a>
+    <small><span lang="ko">버전 0.7 · 7.3MB · ISO 파일</span><span lang="en">Version 0.7 · 7.3 MB · ISO file</span></small>
+    <small><span lang="ko">내려받으면 무선 랜 펌웨어 <a href="firmware-license.txt">사용권</a>에 동의하는 것으로 봅니다.</span><span lang="en">By downloading, you accept the wireless firmware <a href="firmware-license.txt">license</a>.</span></small>
+  </main>
+  <img class="photo" src="laptop.webp" srcset="laptop-s.webp 1400w, laptop.webp 2752w" sizes="(min-width: 1100px) 90rem, (min-width: 600px) 112vw, 150vw" width="2752" height="1536" fetchpriority="high" alt="">
+</div>
+
+<section class="wrap" id="start">
+  <h2><span lang="ko">켜는 법</span><span lang="en">Starting it</span></h2>
+  <ol class="steps">
+    <li><h3><span lang="ko">1. USB나 CD에 담기</span><span lang="en">1. Put it on a USB stick or CD</span></h3>
+      <p lang="ko">다른 컴퓨터에서 합니다. <a href="https://rufus.ie/ko/">Rufus</a>에서 USB와 <code>kdir.iso</code>를 고르고 시작을 누르세요. 쓰는 방식을 물으면 <b>DD 이미지 모드로 쓰기</b>를 고르세요. USB에 있던 파일은 모두 지워집니다.</p><p lang="en">Do this on another computer. In <a href="https://rufus.ie/en/">Rufus</a>, pick your USB stick and <code>kdir.iso</code>, then press Start. When it asks how to write, choose <b>Write in DD Image mode</b>. Everything on the stick is erased.</p>
+      <p lang="ko">CD는 <code>kdir.iso</code>를 오른쪽 단추로 누르고 <b>디스크 이미지 굽기</b>를 고르세요. 윈도우 11에서는 <b>추가 옵션 표시</b>를 먼저 누릅니다.</p><p lang="en">For a CD, right-click <code>kdir.iso</code> and choose <b>Burn disc image</b>. On Windows 11, click <b>Show more options</b> first.</p></li>
+    <li><h3><span lang="ko">2. 옛 노트북에 꽂고 켜기</span><span lang="en">2. Start the old laptop from it</span></h3>
+      <p lang="ko">켜자마자 <kbd>F12</kbd>를 여러 번 누르면 무엇으로 켤지 고르는 메뉴가 나옵니다. 노트북에 따라 <kbd>F10</kbd>, <kbd>F9</kbd>, <kbd>Esc</kbd>이기도 합니다. 거기서 USB나 CD를 고르세요.</p><p lang="en">As soon as you switch it on, tap <kbd>F12</kbd> a few times to choose what to start from. Some laptops use <kbd>F10</kbd>, <kbd>F9</kbd> or <kbd>Esc</kbd>. Pick the USB stick or CD.</p>
+      <p lang="ko">USB로 켜지지 않는 아주 오래된 노트북은 CD로 하세요.</p><p lang="en">If a very old laptop cannot start from USB, use a CD.</p></li>
+    <li><h3><span lang="ko">3. 10초 기다리기</span><span lang="en">3. Wait 10 seconds</span></h3>
+      <p lang="ko">이 화면이 나오면 그대로 두세요. 화면이 까맣거나 깨지면 다시 켜서 <kbd>2</kbd>와 <kbd>Enter</kbd>를 누르세요. 다 켜지면 USB나 CD를 빼도 됩니다.</p><p lang="en">When this menu appears, leave it alone. If the screen goes black or looks broken, restart, then press <kbd>2</kbd> and <kbd>Enter</kbd>. Once KDIR is running, you can take the USB stick or CD out.</p>
+      <img data-alt="boot" src="boot.webp" width="416" height="198" loading="lazy" alt=""></li>
+  </ol>
+</section>
+
+<section class="why"><div class="wrap">
+  <div class="pair">
+    <div><h2><span lang="ko">고르면 바로 보입니다</span><span lang="en">See it before you copy it</span></h2>
+      <p lang="ko">왼쪽에서 파일을 고르면 오른쪽에 사진이나 글이 나옵니다. <kbd>C</kbd>로 복사하고 <kbd>V</kbd>로 붙여 USB 메모리에 옮겨 담으세요. 마우스로 눌러도 됩니다.</p><p lang="en">Pick a file on the left and the photo or text shows on the right. Press <kbd>C</kbd> to copy and <kbd>V</kbd> to paste it onto a USB stick. A mouse works too.</p></div>
+    <img data-alt="files" src="files.webp" width="1024" height="768" loading="lazy" alt="">
+  </div>
+  <div class="pair">
+    <div><h2><span lang="ko">번호만 눌러도 됩니다</span><span lang="en">Just press a number</span></h2>
+      <p lang="ko"><kbd>M</kbd>을 누르면 옛날 휴대폰처럼 아홉 칸 메뉴가 열립니다. 원하는 칸의 번호를 누르세요.</p><p lang="en">Press <kbd>M</kbd> for a nine-square menu like the one on an old mobile phone, then press the number you want.</p></div>
+    <img data-alt="menu" src="menu.webp" width="1024" height="768" loading="lazy" alt="">
+  </div>
+  <div class="pair">
+    <div><h2><span lang="ko">막히면 제미나이에게</span><span lang="en">Stuck? Ask Gemini</span></h2>
+      <p lang="ko">인터넷에 연결하고 구글의 무료 API 키를 넣으면 궁금한 것을 글로 묻고 답을 받습니다. 키를 만드는 법은 화면에서 차례로 알려 줍니다. 글자만 보여 주는 웹 브라우저도 있습니다.</p><p lang="en">Go online and enter a free Google API key, and you can type a question and read the answer. KDIR shows you step by step how to get the key. There is a text-only web browser too.</p></div>
+    <img data-alt="ai" src="ai.webp" width="1024" height="768" loading="lazy" alt="">
+  </div>
+</div></section>
+
+<section class="wrap">
+  <h2><span lang="ko">쓰기 전에 알아 둘 것</span><span lang="en">Good to know</span></h2>
+  <dl>
+    <div><dt><span lang="ko">어떤 컴퓨터에서 켜지나요?</span><span lang="en">Which computers can run it?</span></dt>
+      <dd><span lang="ko">펜티엄 3, 메모리 256MB부터 됩니다. 옛 방식(BIOS)으로 켜지는 PC용이라 UEFI만 있는 요즘 컴퓨터에서는 켜지지 않습니다. 옛 노트북 다섯 대를 흉내 낸 가상 컴퓨터에서 시험했습니다. 실제 노트북에서 안 켜지면 <a href="mailto:hi@jubo.kim">hi@jubo.kim</a>으로 기종을 알려 주세요.</span><span lang="en">A Pentium III with 256 MB of memory or better. It needs a PC that starts in the old BIOS mode, so newer computers with only UEFI cannot run it. It was tested on virtual machines set up like five old laptops. If it does not start on your real one, please tell me the model at <a href="mailto:hi@jubo.kim">hi@jubo.kim</a>.</span></dd></div>
+    <div><dt><span lang="ko">디스크에 있던 파일은 괜찮나요?</span><span lang="en">Are the files on the disk safe?</span></dt>
+      <dd><span lang="ko">하드디스크에 설치하지 않고 메모리에서만 돕니다. 복사하거나 옮길 때 같은 이름이 있어도 덮어쓰지 않습니다. 지운 파일은 그 디스크의 <code>.Trash-0</code> 폴더로 갑니다. 최대 절전으로 꺼진 윈도우 디스크는 보기만 됩니다.</span><span lang="en">KDIR runs in memory and installs nothing on the hard disk. Copying or moving never overwrites a file with the same name. Deleted files go to the <code>.Trash-0</code> folder on the same disk. If Windows was left hibernating, its disk opens as read-only.</span></dd></div>
+    <div><dt><span lang="ko">와이파이도 되나요?</span><span lang="en">Does Wi-Fi work?</span></dt>
+      <dd><span lang="ko">유선 랜이 가장 확실합니다. 와이파이는 옛 PRO/Wireless, 아테로스, 랄링크, 리얼텍 카드 일부를 넣었지만 실제 카드로는 아직 시험하지 못했습니다. 안드로이드폰 USB 테더링도 마찬가지입니다. 브로드컴 카드, WPA3만 받는 공유기, 아이디를 넣는 회사 와이파이는 안 됩니다.</span><span lang="en">A network cable is the safest choice. Some older PRO/Wireless, Atheros, Ralink and Realtek cards are supported, but not yet tested on real hardware. The same goes for USB tethering from an Android phone. Broadcom cards, WPA3-only routers and company Wi-Fi with a user name do not work.</span></dd></div>
+    <div id="privacy"><dt><span lang="ko">인터넷으로 나가는 것이 있나요?</span><span lang="en">Is anything sent online?</span></dt>
+      <dd><span lang="ko">제미나이에게 쓴 질문은 구글로, 웹 검색어는 DuckDuckGo로 갑니다. 파일 이름이나 내용은 보내지 않습니다. 시계를 맞추려고 시간 서버(pool.ntp.org)에 접속합니다. API 키나 와이파이 암호를 디스크에 저장하면 <code>kdir</code> 폴더에 누구나 열 수 있는 글로 남습니다.</span><span lang="en">Questions you type go to Google, and web searches go to DuckDuckGo. File names and contents are never sent. KDIR also contacts a time server (pool.ntp.org) to set the clock. If you save your API key or Wi-Fi password to a disk, it stays in a <code>kdir</code> folder as plain text anyone can open.</span></dd></div>
+    <div><dt><span lang="ko">어떻게 끄나요?</span><span lang="en">How do I turn it off?</span></dt>
+      <dd><span lang="ko"><kbd>Q</kbd>를 누르고, 검은 화면이 나오면 <kbd>2</kbd>와 <kbd>Enter</kbd>를 누르세요. 복사하는 도중에 전원을 끄면 파일이 상할 수 있습니다.</span><span lang="en">Press <kbd>Q</kbd>, then <kbd>2</kbd> and <kbd>Enter</kbd> on the black screen. Cutting the power while copying can damage files.</span></dd></div>
+    <div lang="en"><dt>Is it in English?</dt>
+      <dd>Not yet. The start-up menu has English, but everything after it is in Korean.</dd></div>
+    <div><dt><span lang="ko">받은 파일이 맞는지 확인하려면</span><span lang="en">Checking the file</span></dt>
+      <dd>SHA-256 <code class="sum">f3dffabf7e50f0c94bcbb247666984e6<wbr>12e68120c37be1673e41e376457b78c8</code></dd></div>
+  </dl>
+</section>
+
+<footer class="wrap">
+  <a href="/"><span lang="ko">김주보 홈페이지</span><span lang="en">Joobo Kim’s homepage</span></a>
+  <a href="licenses.txt"><span lang="ko">쓰인 오픈소스</span><span lang="en">Open source notices</span></a>
+  <a href="firmware-license.txt"><span lang="ko">무선 랜 펌웨어 사용권</span><span lang="en">Wireless firmware license</span></a>
+  <a href="kdir-source.zip"><span lang="ko">부팅 이미지 소스 안내</span><span lang="en">Boot image sources</span></a>
+  <p><span lang="ko">노트북과 고양이 사진은 AI로 만들었습니다. KDIR 화면은 실제 화면입니다.</span><span lang="en">The laptop and cat photos were made with AI. The KDIR screens are real.</span></p>
+</footer>
+<script>
+{
+  const alt = {
+    laptop: { ko: "어두운 방의 옛 노트북에 KDIR이 켜져 있고, 옆에 CD가 놓여 있다", en: "KDIR running on an old laptop in a dark room, with a CD beside it" },
+    boot: { ko: "부팅 선택 화면. 1은 일반 시작, 2는 낮은 해상도", en: "The boot menu: 1 for a normal start, 2 for low resolution" },
+    files: { ko: "왼쪽은 파일 목록, 오른쪽은 고른 고양이 사진 미리보기", en: "A file list on the left and a preview of the chosen cat photo on the right" },
+    menu: { ko: "파일 탐색, 드라이브, 제미나이, 인터넷, 정렬, 숨김 파일, API 키, 도움말, 종료가 있는 아홉 칸 메뉴", en: "The nine-square menu: files, drives, Gemini, internet, sort, hidden files, API key, help and quit" },
+    ai: { ko: "제미나이 연결 도우미. 인터넷은 연결됨, API 키는 아직 없음", en: "The Gemini setup helper: internet connected, API key not set yet" },
+  };
+  const set = (l) => {
+    document.documentElement.lang = l;
+    document.title = { ko: "KDIR 내려받기 | 김주보", en: "Download KDIR | Joobo Kim" }[l];
+    for (const b of document.querySelectorAll("[data-l]")) b.setAttribute("aria-pressed", b.dataset.l === l);
+    document.querySelector(".photo").alt = alt.laptop[l];
+    for (const i of document.querySelectorAll("[data-alt]")) i.alt = alt[i.dataset.alt][l];
+  };
+  // 주소의 ?lang=en, 홈페이지에서 고른 말, 브라우저 언어 순
+  let l = new URLSearchParams(location.search).get("lang");
+  try { l ||= localStorage.getItem("lang"); } catch {}
+  l ||= navigator.language.slice(0, 2);
+  set(l === "ko" ? "ko" : "en");
+  for (const b of document.querySelectorAll("[data-l]")) b.onclick = () => { set(b.dataset.l); try { localStorage.setItem("lang", b.dataset.l); } catch {} };
+}
+</script>
+</body>
+</html>
