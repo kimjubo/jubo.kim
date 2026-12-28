@@ -84,6 +84,7 @@ addEventListener('afterprint', () => closedCerts.forEach((item) => { item.open =
 /* 포트폴리오 메뉴: 고른 분류를 펼치고 이동 */
 const menu = document.querySelector('.menu');
 function openFromHash() {
+  if (location.hash === '#games') history.replaceState(null, '', '#apps'); // 전에 공유한 주소
   const target = location.hash.length > 1 && $(location.hash.slice(1));
   const fold = target && target.closest('.fold > details');
   if (!fold) return;
