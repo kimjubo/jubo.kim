@@ -219,3 +219,17 @@ const asked = new URLSearchParams(location.search).get('lang') || store.get('lan
 setLang(asked === 'en' ? 'en' : 'ko');
 setDark(store.get('theme') === 'dark');
 openFromHash();
+
+/* 게임 썸네일은 Jubo Games 페이지를 따라감. 그쪽 그림이 바뀌면 여기도 바뀌고, 못 읽으면 index.html에 적힌 그림을 그대로 씀 */
+const GAMES = 'https://kimjubo.github.io/jubo-tools/games/';
+fetch(GAMES).then((answer) => (answer.ok ? answer.text() : '')).then((html) => {
+  const full = (address) => new URL(address, GAMES).href;
+  new DOMParser().parseFromString(html, 'text/html').querySelectorAll('a.cover[href]').forEach((cover) => {
+    const image = cover.querySelector('img[src]');
+    const mine = image && [...document.querySelectorAll('#apps a.game')].find((game) => game.href === full(cover.getAttribute('href')));
+    if (!mine) return;
+    const src = full(image.getAttribute('src'));
+    const shown = mine.querySelector('img');
+    if (shown.src !== src) shown.src = src;
+  });
+}).catch(() => {});
