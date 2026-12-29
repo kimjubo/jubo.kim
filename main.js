@@ -84,13 +84,14 @@ addEventListener('afterprint', () => closedCerts.forEach((item) => { item.open =
 
 /* 포트폴리오 메뉴: 고른 분류를 펼치고 이동 */
 const menu = document.querySelector('.menu');
-function openFromHash() {
+function openFromHash(event) {
+  const behavior = event ? 'auto' : 'instant'; // 처음 열 때 부드럽게 내려가면 도중에 끊겨서 바로 감
   const target = location.hash.length > 1 && $(location.hash.slice(1));
   const fold = target && target.closest('.fold > details');
   if (!fold) return;
-  if (fold.hidden) { $('work').scrollIntoView(); return; } // 자료 준비 중이라 숨긴 칸
+  if (fold.hidden) { $('work').scrollIntoView({ behavior }); return; } // 자료 준비 중이라 숨긴 칸
   fold.open = true;
-  target.scrollIntoView({ block: target === fold ? 'start' : 'center' });
+  target.scrollIntoView({ behavior, block: target === fold ? 'start' : 'center' });
 }
 /* 칸을 펼치면 주소창도 그 칸의 주소로 바뀜 */
 document.querySelectorAll('.fold > details > summary').forEach((summary) => summary.addEventListener('click', () => {
@@ -101,7 +102,7 @@ menu.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link) return;
   menu.open = false;
-  if (link.hash === location.hash) openFromHash();
+  if (link.hash === location.hash) openFromHash(event);
 });
 document.addEventListener('click', (event) => { if (!menu.contains(event.target)) menu.open = false; });
 document.addEventListener('keydown', (event) => {
@@ -218,6 +219,10 @@ const asked = new URLSearchParams(location.search).get('lang') || store.get('lan
 setLang(asked === 'en' ? 'en' : 'ko');
 setDark(store.get('theme') === 'dark');
 openFromHash();
+/* 글꼴과 그림이 다 온 뒤 한 번 더 맞춤. 그 전에 손을 댔으면 그대로 둠 */
+let touched = false;
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((name) => addEventListener(name, () => { touched = true; }, { once: true, passive: true }));
+addEventListener('load', () => setTimeout(() => { if (!touched) openFromHash(); }));
 
 /* 게임 썸네일은 Jubo Games 페이지를 따라감. 그쪽 그림이 바뀌면 여기도 바뀌고, 못 읽으면 index.html에 적힌 그림을 그대로 씀 */
 const GAMES = 'https://kimjubo.github.io/jubo-tools/games/';
