@@ -72,7 +72,7 @@ const flow=(t,list)=>list.map(([y,z,o],i)=>{const q=(i+.35)/list.length;return g
 const bird=(x,y,s,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="flap" style="--d:-${d}s">`+P('M-17-6Q-8-11 0-1Q8-11 17-6Q8-6 2 4Q0 7-2 4Q-8-6-17-6z',INK)+'</g></g>';
 const flock=(css,b)=>go('fly',css,b);
 const sky=C(1560,330,67,'#fff3d3')+axis(1560,330,67)+flow(210,[[300,1.25],[405,.8,.85],[262,.95],[350,1.4],[250,.7,.9],[318,1.15],[420,.85,.85],[275,1.3]]);
-const air=flow(150,[[455,.5,.9],[385,.6],[470,.42,.9],[410,.55],[362,.48,.9]])+float(9,2,10,balloon(560,338,.86))+float(7,5,-8,balloon(740,275,.36,MU,TL,MUs,TLs))+float(8,6,9,balloon(2150,345,.5,MU,IV,MUs,IVs))+float(10,3,-9,balloon(48,330,.42,TL,SA,TLs,SAs))+float(6,1,14,plane(1240,330,.55,-6))
+const air=flow(150,[[300,.5,.9],[345,.6],[270,.42,.9],[330,.55],[290,.48,.9]])+float(9,2,10,balloon(560,338,.86))+float(7,5,-8,balloon(740,275,.36,MU,TL,MUs,TLs))+float(8,6,9,balloon(2150,345,.5,MU,IV,MUs,IVs))+float(10,3,-9,balloon(48,330,.42,TL,SA,TLs,SAs))+float(6,1,14,plane(1240,330,.55,-6))
  +flock('--t:36s;--d:-5s;--from:2620px;--to:-420px;--rest:1330px',bird(0,286,1,.1)+bird(38,266,.8,.35)+bird(46,304,.85,.5)+bird(84,290,.7,.2)+bird(92,322,.72,.6))
  +flock('--t:47s;--d:-27s;--from:-420px;--to:2620px;--rest:400px',bird(0,372,.62,.3)+bird(-28,358,.5,.05)+bird(-34,384,.52,.45));
 /* 건물 사이: 낮은 산울타리와 흰 울타리 */

@@ -29,6 +29,7 @@ html { transition: --ink var(--fade) steps(60), --bg var(--fade) steps(60), --on
 
 /* 기본 */
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-padding-top: 4.5rem; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 'Gothic A1', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
 html[lang=ko] body [lang=en], html[lang=en] body [lang=ko]:not(.keep) { display: none; }
@@ -100,7 +101,10 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .calm .hero svg:nth-of-type(3) .flow { display: none; }
 @keyframes rise { from { transform: translateY(calc(var(--u) * 100 + .7em)); } to { transform: none; } }
 @keyframes drift {
-  0% { opacity: .6; transform: translate(calc(var(--p) * -1), 0); }
+  /* 소개 한 줄을 지난 다음에 나타남 */
+  0%, 13% { opacity: 0; }
+  0% { transform: translate(calc(var(--p) * -1), 0); }
+  17% { opacity: .6; }
   14% { transform: translate(calc(var(--p) * -1 + 12px), calc(var(--u) * -130)); }
   28% { transform: translate(calc(var(--p) * -1 - 10px), calc(var(--u) * -260)); }
   36% { opacity: .6; }
@@ -108,9 +112,15 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 }
 .hero .actions { position: absolute; z-index: 3; inset: auto 0 1.5rem; justify-content: flex-end; pointer-events: none; }
 .hero .actions a { pointer-events: auto; }
+/* 인사말 아래 소개 한 줄. 색은 본문이 아니라 첫 화면의 낮밤을 따름 */
+.who { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--u) * 410 - .5 * clamp(56px, 7.4vw, 150px) - 1.8em); padding-inline: 1rem; text-align: center; color: #07573a; font-size: clamp(1.05rem, 1.6vw, 1.75rem); font-weight: 700; line-height: 1.35; letter-spacing: -.02em; pointer-events: none; transition: color var(--fade) ease-in-out; }
+.night .who { color: #fff0cf; }
 /* 커서 그림자: 옅은 그늘 위에 도면 선만 얹음(검정은 screen에서 사라짐) */
 .shadow, .lens { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); will-change: transform; pointer-events: none; }
 .shadow { background: radial-gradient(closest-side, #07573a 68%, transparent); opacity: .46; }
+.shadow, .lens { transition: opacity .4s; }
+/* 손대기 전에는 인사말을 가리지 않게 숨김 */
+.hero:not(.touched) :is(.shadow, .lens) { opacity: 0; }
 .lens { overflow: hidden; mix-blend-mode: screen; -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); }
 .sheet { position: absolute; left: 0; top: 0; background: #000; will-change: transform; }
 .sheet::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#ffffff1f 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, #ffffff1f 1px, transparent 1px) 0 0 / 28px 28px; }
@@ -192,6 +202,16 @@ html:not(.js) #more { display: none; }
 .grid img { width: 100%; background: var(--tint); object-fit: cover; }
 .shot img { aspect-ratio: 4 / 3; }
 .game img { aspect-ratio: 16 / 9; }
+/* 대표작: 하나는 가로로 꽉 차게, 셋은 그 아래 나란히 */
+.best { grid-template-columns: repeat(6, 1fr); padding-top: 2.5rem; }
+.best li { grid-column: span 2; }
+.best li:first-child { grid-column: 1 / -1; }
+.best img { aspect-ratio: 11 / 7; }
+.best li:first-child img { aspect-ratio: 1600 / 776; }
+@media (max-width: 40rem) {
+  .best li { grid-column: span 3; }
+  .best li:nth-child(2) { grid-column: 1 / -1; }
+}
 /* 공유 링크로 들어온 항목 표시 */
 .grid li:target .game img { outline: 4px solid var(--ink); outline-offset: 4px; }
 .grid img { transition: opacity .2s; }
@@ -225,7 +245,7 @@ legend { padding: 0; margin-bottom: .4rem; }
 #status { flex: 1 1 14rem; font-weight: 500; }
 
 footer { background: var(--road); color: #e8f3ec; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1.25rem; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1.25rem; }
 footer a { display: inline-block; padding: .35rem 0; text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 footer :focus-visible { outline-color: #e8f3ec; }
@@ -236,14 +256,17 @@ dialog img { max-height: 78vh; width: auto; margin: auto; }
 dialog p { margin: .75rem 0; }
 
 @media (max-width: 30rem) {
-  html { scroll-padding-top: 7rem; }
-  .bar { justify-content: flex-start; padding-block: .25rem; }
-  .hero { height: calc((100svh - 98px) * .72); }
+  .bar { gap: 0 .5rem; padding-block: .25rem; }
+  .logo { font-size: 1.15rem; }
+  .who { font-size: clamp(.85rem, 4.3vw, 1.05rem); white-space: nowrap; }
+  nav .wide { display: none; }
+  .hero { height: calc((100svh - 54px) * .72); }
   .hero .actions { justify-content: center; }
-  nav { gap: 0 .8rem; width: 100%; font-size: .95rem; }
-  nav .icon { margin-left: auto; width: 36px; }
-  nav .line { padding-inline: .6rem; }
-  .grid { grid-template-columns: 1fr 1fr; gap: 1.25rem .75rem; }
+  nav { gap: 0 .5rem; font-size: .9rem; }
+  nav .icon { width: 36px; }
+  nav .line { padding-inline: .45rem; }
+  .grid:not(.best) { grid-template-columns: 1fr 1fr; }
+  .grid { gap: 1.25rem .75rem; }
   .grid a > span { font-size: .9rem; }
 }
 @media (max-width: 40rem) {
@@ -289,3 +312,5 @@ dialog p { margin: .75rem 0; }
   .certs ul { columns: 2; column-gap: 8mm; padding: 0; }
   .certs li { break-inside: avoid; padding: .7mm 0; }
 }
+/* 아주 좁은 휴대폰에서는 위쪽 막대가 두 줄이 됨 */
+@media (max-width: 23rem) { html { scroll-padding-top: 7rem; } }

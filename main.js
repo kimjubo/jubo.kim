@@ -37,6 +37,7 @@ $('lang').addEventListener('click', () => {
 /* 어두운 화면 */
 function setDark(on) {
   root.classList.toggle('dark', on);
+  $('hero').classList.toggle('night', on);
   $('theme').setAttribute('aria-pressed', on);
   document.querySelector('meta[name=theme-color]').content = on ? '#0c1f17' : '#f2f5f1';
 }
@@ -48,16 +49,16 @@ $('theme').addEventListener('click', () => {
   store.set('theme', on ? 'dark' : 'light');
 });
 
-/* 20초마다 5초에 걸쳐 낮과 밤이 바뀜. 버튼을 누르면 이번 방문 동안은 멈추고, 양식을 쓰는 중에는 바꾸지 않음 */
+/* 첫 화면 그림만 20초마다 5초에 걸쳐 낮과 밤이 바뀜. 본문은 버튼을 눌러야 바뀜.
+   버튼을 누르면 이번 방문 동안은 멈추고, 어두운 화면을 고른 사람에게는 밤으로 둠 */
 const STAY = 20, FADE = 5;
 let daylight = 0;
 function fadeFor(seconds) { root.style.setProperty('--fade', `${seconds}s`); }
 function nextTheme(wait) {
   daylight = setTimeout(() => {
-    const writing = document.activeElement.matches('input, select, textarea');
-    if (document.hidden || writing) { nextTheme(STAY); return; }
+    if (document.hidden || root.classList.contains('dark')) { nextTheme(STAY); return; }
     fadeFor(FADE);
-    setDark(!root.classList.contains('dark'));
+    $('hero').classList.toggle('night');
     nextTheme(FADE + STAY);
   }, wait * 1000);
 }
@@ -88,6 +89,7 @@ function openFromHash() {
   const target = location.hash.length > 1 && $(location.hash.slice(1));
   const fold = target && target.closest('.fold > details');
   if (!fold) return;
+  if (fold.hidden) { $('work').scrollIntoView(); return; } // 자료 준비 중이라 숨긴 칸
   fold.open = true;
   target.scrollIntoView({ block: target === fold ? 'start' : 'center' });
 }

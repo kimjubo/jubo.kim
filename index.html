@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=1227c">
-<script src="street.js?v=1229a" defer></script>
-<script src="hero.js?v=1227c" defer></script>
-<script src="main.js?v=1228a" defer></script>
+<link rel="stylesheet" href="style.css?v=1229b">
+<script src="street.js?v=1229b" defer></script>
+<script src="hero.js?v=1229b" defer></script>
+<script src="main.js?v=1229b" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#about"><span lang="ko">본문으로 건너뛰기</span><span lang="en">Skip to content</span></a>
@@ -30,7 +30,7 @@
 <header class="wrap bar">
   <a class="logo" href="#top"><span lang="ko">김주보</span><span lang="en">Joobo Kim</span></a>
   <nav aria-label="주 메뉴">
-    <a href="#about"><span lang="ko">소개</span><span lang="en">About</span></a>
+    <a class="wide" href="#about"><span lang="ko">소개</span><span lang="en">About</span></a>
     <details class="menu">
       <summary><span lang="ko">포트폴리오</span><span lang="en">Portfolio</span></summary>
       <div>
@@ -38,9 +38,9 @@
           <a href="#web"><span lang="ko">웹 디자인</span><span lang="en">Web design</span></a>
           <a href="#pictures"><span lang="ko">그림</span><span lang="en">Pictures</span></a>
           <a href="#video"><span lang="ko">영상</span><span lang="en">Video</span></a>
-          <a href="#signs"><span lang="ko">간판제작</span><span lang="en">Signs</span></a>
-          <a href="#architecture"><span lang="ko">건축</span><span lang="en">Architecture</span></a>
-          <a href="#music"><span lang="ko">음악</span><span lang="en">Music</span></a>
+          <a href="#signs" hidden><span lang="ko">간판제작</span><span lang="en">Signs</span></a>
+          <a href="#architecture" hidden><span lang="ko">건축</span><span lang="en">Architecture</span></a>
+          <a href="#music" hidden><span lang="ko">음악</span><span lang="en">Music</span></a>
       </div>
     </details>
     <a href="#contact"><span lang="ko">연락하기</span><span lang="en">Contact</span></a>
@@ -53,6 +53,7 @@
   <div class="world"><h1 class="sr"><span lang="ko">안녕하세요?</span><span lang="en">Hello</span></h1></div>
   <div class="shadow"></div>
   <div class="lens" aria-hidden="true"><div class="sheet"></div></div>
+  <p class="who"><span lang="ko">그림, 영상, 간판을 만드는 김주보입니다.</span><span lang="en">Joobo Kim makes pictures, videos and signs.</span></p>
   <div class="wrap actions">
     <a class="fill" href="#work"><span lang="ko">작업 보기</span><span lang="en">See the work</span></a>
     <a class="line" href="#contact"><span lang="ko">의뢰하기</span><span lang="en">Start a project</span></a>
@@ -69,6 +70,16 @@
 
   <section id="work" class="wrap">
     <h2><span lang="ko">포트폴리오</span><span lang="en">Portfolio</span></h2>
+    <ul class="grid best">
+      <li><a class="shot" href="https://kimjubo.github.io/jubo-tools/tools/portfolio/assets/slide-20.webp"><img src="best/empire.webp" alt="" width="1600" height="776" loading="lazy">
+        <span><span lang="ko">제국과 왕국, 게임 메인 일러스트</span><span lang="en">Empire and Kingdoms, main game illustration</span></span></a></li>
+      <li><a class="shot" href="https://kimjubo.github.io/jubo-tools/tools/portfolio/assets/slide-10.webp"><img src="best/submarine.webp" alt="" width="1100" height="700" loading="lazy">
+        <span><span lang="ko">Orangesprocket 스팀펑크 일러스트: 잠수정</span><span lang="en">Orangesprocket steampunk illustration: submarine</span></span></a></li>
+      <li><a class="shot" href="https://kimjubo.github.io/jubo-tools/tools/portfolio/assets/slide-03.webp"><img src="best/bread.webp" alt="" width="1100" height="699" loading="lazy">
+        <span><span lang="ko">브레드이발소, 캐릭터 소스 및 장면 편집</span><span lang="en">Bread Barbershop, character assets and scene editing</span></span></a></li>
+      <li><a class="shot" href="https://kimjubo.github.io/jubo-tools/tools/portfolio/assets/slide-42.webp"><img src="best/astronaut.webp" alt="" width="1100" height="700" loading="lazy">
+        <span><span lang="ko">Doodle 드로잉</span><span lang="en">Doodle drawing</span></span></a></li>
+    </ul>
     <div class="fold">
         <details id="apps" name="work" open>
           <summary><i class="house" data-house="games" aria-hidden="true"></i><span lang="ko">앱</span><span lang="en">Apps</span></summary>
@@ -167,15 +178,15 @@
           <p class="links"><a href="https://www.youtube.com/channel/UCDtYzUxA1mJwEnZXLxCkp3g"><span lang="ko">하늘그네 유튜브 채널</span><span lang="en">SkySwing on YouTube</span></a>
           <a href="https://docs.google.com/presentation/d/1q1xuxjuLV2_f1vMxl2vSpOtYxfI-D3rfFukRiZ2JWzM/preview"><span lang="ko">움직이는 원본 보기 (구글 슬라이드)</span><span lang="en">Watch the moving originals (Google Slides)</span></a></p>
         </details>
-        <details id="signs" name="work">
+        <details id="signs" name="work" hidden>
           <summary><i class="house" data-house="signs" aria-hidden="true"></i><span lang="ko">간판제작</span><span lang="en">Signs</span></summary>
           <p class="soon"><span lang="ko">자료 준비 중입니다.</span><span lang="en">Coming soon.</span></p>
         </details>
-        <details id="architecture" name="work">
+        <details id="architecture" name="work" hidden>
           <summary><i class="house" data-house="architecture" aria-hidden="true"></i><span lang="ko">건축</span><span lang="en">Architecture</span></summary>
           <p class="soon"><span lang="ko">자료 준비 중입니다.</span><span lang="en">Coming soon.</span></p>
         </details>
-        <details id="music" name="work">
+        <details id="music" name="work" hidden>
           <summary><i class="house" data-house="music" aria-hidden="true"></i><span lang="ko">음악</span><span lang="en">Music</span></summary>
           <p class="soon"><span lang="ko">자료 준비 중입니다.</span><span lang="en">Coming soon.</span></p>
         </details>

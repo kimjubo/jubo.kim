@@ -72,7 +72,7 @@
 
   let scene = null;
   function paint() {
-    const dark = page.classList.contains('dark');
+    const dark = hero.classList.contains('night');
     if (scene && scene.classList.contains('night') === dark) return;
     find('.scene').forEach((el) => { if (el !== scene) el.remove(); });
     const before = scene;
@@ -124,21 +124,16 @@
     find('.world svg, .sheet svg').forEach((svg) => svg.setAttribute('viewBox', view));
     /* 그림 한 칸이 화면에서 몇 px인지. 인사말이 산 높이에 맞춰 떠오르게 함 */
     hero.style.setProperty('--u', `${Math.max(width * 1.08 / span, height * 1.03 / 750)}px`);
-    if (!touched) { goalX = x = width * .3; goalY = y = height * .66; }
+    if (!touched) { goalX = x = width / 2; goalY = y = height / 2; }
     draw();
   }
-  function step(now) {
+  function step() {
     frame = 0;
-    const drifting = !touched && !calm.matches;
-    if (drifting) {
-      goalX = width * (.5 + .34 * Math.cos(now / 2600 + 2.4));
-      goalY = height * (.6 + .2 * Math.sin(now / 1900));
-    }
-    const pull = calm.matches ? 1 : touched ? .16 : .04;
+    const pull = calm.matches ? 1 : .16;
     x += (goalX - x) * pull;
     y += (goalY - y) * pull;
     draw();
-    if (drifting || Math.abs(goalX - x) + Math.abs(goalY - y) > .3) wake();
+    if (Math.abs(goalX - x) + Math.abs(goalY - y) > .3) wake();
   }
   /* 화면 밖이거나 움직임을 끈 사람에게는 멈춤 */
   function setMotion() {
@@ -152,13 +147,15 @@
     const box = hero.getBoundingClientRect();
     goalX = event.clientX - box.left;
     goalY = event.clientY - box.top;
+    /* 처음에는 커서가 있는 자리에서 바로 나타남 */
+    if (!touched) { x = goalX; y = goalY; hero.classList.add('touched'); draw(); }
     touched = true;
     wake();
   }
 
   hero.addEventListener('pointermove', follow);
   hero.addEventListener('pointerdown', follow);
-  new MutationObserver(paint).observe(page, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(paint).observe(hero, { attributes: true, attributeFilter: ['class'] });
   calm.addEventListener('change', () => { setMotion(); draw(); });
   new ResizeObserver(resize).observe(hero);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; setMotion(); wake(); }).observe(hero);
