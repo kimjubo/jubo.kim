@@ -75,7 +75,8 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .menu div { position: absolute; top: 100%; left: -1rem; min-width: 11rem; padding: .5rem 0; background: var(--ink); color: var(--on); }
 .menu div a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; text-decoration: none; }
 .menu div a:hover { text-decoration: underline; }
-.hero { --d: clamp(190px, 24vw, 360px); position: relative; height: max(calc((100vh - 62px) * .72), 32.4vw); height: max(calc((100svh - 62px) * .72), 32.4vw); min-height: 396px; max-height: 912px; overflow: hidden; isolation: isolate; touch-action: pan-y; }
+/* --b: 인사말 바닥. 납작한 창에서도 아래 소개 줄이 건물 지붕에 닿지 않는 높이 */
+.hero { --g: clamp(56px, 7.4vw, 150px); --w: clamp(1.05rem, 1.6vw, 1.75rem); --b: max(calc(var(--u) * 410 - .5 * var(--g)), calc(var(--u) * 302 + 1.8 * var(--w))); --d: clamp(190px, 24vw, 360px); position: relative; height: max(calc((100vh - 62px) * .72), 32.4vw); height: max(calc((100svh - 62px) * .72), 32.4vw); min-height: 396px; max-height: 912px; overflow: hidden; isolation: isolate; touch-action: pan-y; }
 .scene { position: absolute; inset: 0; background: linear-gradient(#b5dfdf, #dcefe3 42%, #fdeed7 72%); }
 .scene.night { background: linear-gradient(#081d2b, #12384a 45%, #2d5a60 75%); }
 .hero svg { position: absolute; left: -4%; top: -3%; width: 108%; height: 103%; overflow: visible; will-change: transform; pointer-events: none; }
@@ -87,9 +88,9 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .scene, .sheet { --fade: 0s; color: #000; --ink: #000; --bg: #000; --on: #000; --soft: #000; --tint: #000; --line: #000; --field: #000; --edge: #000; --grid: #000; --bar: #000; --hello: #000; --sky: #000; --road: #000; color-scheme: light; }
 .world { position: absolute; inset: 0; }
 /* 인사말: 하늘과 산 사이. --u는 그림 한 칸의 화면 크기 */
-.greet { position: absolute; inset: 0; color: #07573a; font-weight: 900; font-size: clamp(56px, 7.4vw, 150px); line-height: 1; white-space: nowrap; will-change: transform; pointer-events: none; }
+.greet { position: absolute; inset: 0; color: #07573a; font-weight: 900; font-size: var(--g); line-height: 1; white-space: nowrap; will-change: transform; pointer-events: none; }
 .night .greet { color: #fff0cf; }
-.hi { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 410 - .5em); text-align: center; letter-spacing: -.05em; }
+.hi { position: absolute; left: 0; right: 0; bottom: var(--b); text-align: center; letter-spacing: -.05em; }
 .greet b { position: absolute; left: var(--p); bottom: calc(var(--u) * 250); font: inherit; opacity: 0; }
 /* 기본은 산 위에 떠 있는 모습. 떠오르는 동작은 움직임을 허용한 기기에서만 더함 */
 @media (prefers-reduced-motion: no-preference) {
@@ -113,8 +114,14 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .hero .actions { position: absolute; z-index: 3; inset: auto 0 1.5rem; justify-content: flex-end; pointer-events: none; }
 .hero .actions a { pointer-events: auto; }
 /* 인사말 아래 소개 한 줄. 색은 본문이 아니라 첫 화면의 낮밤을 따름 */
-.who { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--u) * 410 - .5 * clamp(56px, 7.4vw, 150px) - 1.8em); padding-inline: 1rem; text-align: center; color: #07573a; font-size: clamp(1.05rem, 1.6vw, 1.75rem); font-weight: 700; line-height: 1.35; letter-spacing: -.02em; pointer-events: none; transition: color var(--fade) ease-in-out; }
+.who { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--b) - 1.8 * var(--w)); padding-inline: 1rem; text-align: center; color: #07573a; font-size: var(--w); font-weight: 700; line-height: 1.35; letter-spacing: -.02em; pointer-events: none; transition: color var(--fade) ease-in-out; }
 .night .who { color: #fff0cf; }
+/* 큰 인사가 다 떠오른 다음에 나타남. 그림이 깔릴 때 함께 출발하고 함께 멈춤 */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero:not(:has(.scene)) .who { opacity: 0; }
+  .hero:has(.scene) .who { animation: appear .8s 2s both; }
+}
+@keyframes appear { from { opacity: 0; } }
 /* 커서 그림자: 옅은 그늘 위에 도면 선만 얹음(검정은 screen에서 사라짐) */
 .shadow, .lens { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); will-change: transform; pointer-events: none; }
 .shadow { background: radial-gradient(closest-side, #07573a 68%, transparent); opacity: .46; }
@@ -149,7 +156,7 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 @keyframes drive-right { 0% { transform: translateX(-660px); } 28%, 100% { transform: translateX(2860px); } }
 @keyframes drive-left { 0% { transform: translateX(2820px); } 22%, 100% { transform: translateX(-640px); } }
 @keyframes drive-bike { 0% { transform: translateX(-560px); } 42%, 100% { transform: translateX(2760px); } }
-.still .hero svg *, .still .greet * { animation-play-state: paused; }
+.still .hero svg *, .still .greet *, .still .hero .who { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .hero svg * { animation: none !important; } }
 html:not(.js) .shadow, html:not(.js) .lens { display: none; }
 .actions .text:last-child { padding-right: 0; }
@@ -258,9 +265,9 @@ dialog p { margin: .75rem 0; }
 @media (max-width: 30rem) {
   .bar { gap: 0 .5rem; padding-block: .25rem; }
   .logo { font-size: 1.15rem; }
-  .who { font-size: clamp(.85rem, 4.3vw, 1.05rem); white-space: nowrap; }
+  .who { white-space: nowrap; }
   nav .wide { display: none; }
-  .hero { height: calc((100svh - 54px) * .72); }
+  .hero { --w: clamp(.85rem, 4.3vw, 1.05rem); height: calc((100svh - 54px) * .72); }
   .hero .actions { justify-content: center; }
   nav { gap: 0 .5rem; font-size: .9rem; }
   nav .icon { width: 36px; }
