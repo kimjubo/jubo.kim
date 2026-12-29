@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="style.css?v=1227c">
-<script src="street.js?v=1227c" defer></script>
+<script src="street.js?v=1229a" defer></script>
 <script src="hero.js?v=1227c" defer></script>
 <script src="main.js?v=1228a" defer></script>
 </head>
@@ -34,9 +34,10 @@
     <details class="menu">
       <summary><span lang="ko">포트폴리오</span><span lang="en">Portfolio</span></summary>
       <div>
+          <a href="#apps"><span lang="ko">앱</span><span lang="en">Apps</span></a>
+          <a href="#web"><span lang="ko">웹 디자인</span><span lang="en">Web design</span></a>
           <a href="#pictures"><span lang="ko">그림</span><span lang="en">Pictures</span></a>
           <a href="#video"><span lang="ko">영상</span><span lang="en">Video</span></a>
-          <a href="#apps"><span lang="ko">앱·웹</span><span lang="en">Apps &amp; web</span></a>
           <a href="#signs"><span lang="ko">간판제작</span><span lang="en">Signs</span></a>
           <a href="#architecture"><span lang="ko">건축</span><span lang="en">Architecture</span></a>
           <a href="#music"><span lang="ko">음악</span><span lang="en">Music</span></a>
@@ -69,7 +70,45 @@
   <section id="work" class="wrap">
     <h2><span lang="ko">포트폴리오</span><span lang="en">Portfolio</span></h2>
     <div class="fold">
-        <details id="pictures" name="work" open>
+        <details id="apps" name="work" open>
+          <summary><i class="house" data-house="games" aria-hidden="true"></i><span lang="ko">앱</span><span lang="en">Apps</span></summary>
+          <ul class="grid">
+            <li id="bangbar"><a class="game" href="https://bangbar.kimjubo-407.workers.dev/"><img src="bangbar.jpg" alt="" width="1600" height="900" loading="lazy">
+              <span><strong lang="ko" class="keep">BangBar</strong><small><span lang="ko">윈도우 바탕화면 AI 검색바</span><span lang="en">AI search bar for the Windows desktop</span></small></span></a>
+              <a class="fill" href="https://get.microsoft.com/installer/download/9N79PJCQ6CJQ" aria-label="BangBar 다운로드 (Microsoft Store)"><span lang="ko">다운로드</span><span lang="en">Download</span></a></li>
+            <li id="jubonote"><a class="game" href="jubonote/"><img src="jubonote/og.jpg" alt="" width="1200" height="630" loading="lazy">
+              <span><strong><span lang="ko">주보노트</span><span lang="en">Jubonote</span></strong><small><span lang="ko">처음 쓰는 사람도 쉬운 윈도우 노트 앱</span><span lang="en">Easy note app for Windows</span></small></span></a>
+              <a class="fill" href="jubonote/JubonoteSetup.exe" aria-label="주보노트 다운로드 (Jubonote)"><span lang="ko">다운로드</span><span lang="en">Download</span></a></li>
+            <li id="kdir"><a class="game" href="kdir/"><img src="kdir/og.jpg" alt="" width="1200" height="630" loading="lazy">
+              <span><strong lang="ko" class="keep">KDIR</strong><small><span lang="ko">윈도우 없는 옛 노트북용 파일 탐색기</span><span lang="en">File browser for old laptops without Windows</span></small></span></a>
+              <a class="fill" href="kdir/" aria-label="KDIR 다운로드"><span lang="ko">다운로드</span><span lang="en">Download</span></a></li>
+            <li id="catholic-map"><a class="game" href="https://kimjubo.github.io/korea-catholic-map/"><img src="og/catholic-map.jpg" alt="" width="1200" height="630" loading="lazy">
+              <span><strong><span lang="ko">한국 천주교 성당 지도</span><span lang="en">Catholic Churches of Korea</span></strong><small><span lang="ko">전국 성당과 공소를 담은 3D 지도</span><span lang="en">3D map of Catholic churches in Korea</span></small></span></a></li>
+            <li id="hell-line1"><a class="game" href="https://kimjubo.github.io/hell-line1/"><img src="og/hell-line1.jpg" alt="" width="1200" height="630" loading="lazy">
+              <span><strong lang="ko" class="keep">지옥철 1호선</strong><small><span lang="ko">3D 밀어내기 카드 게임</span><span lang="en">3D tug-of-war card game</span></small></span></a></li>
+            <li id="zakken"><a class="game" href="https://kimjubo.github.io/zakken/"><img src="zakken.jpg" alt="" width="1080" height="608" loading="lazy">
+              <span><strong lang="ko" class="keep">雜拳 잡권</strong><small><span lang="ko">조립식 3D 격투</span><span lang="en">Build-your-own 3D fighter</span></small></span></a></li>
+            <li id="skyjeans"><a class="game" href="https://kimjubo.github.io/Skyjeans/"><img src="skyjeans.jpg" alt="" width="1600" height="900" loading="lazy">
+              <span><strong lang="ko" class="keep">Skyjeans</strong><small><span lang="ko">무한 플랫폼 오르기</span><span lang="en">Endless platform climber</span></small></span></a></li>
+            <li id="boss"><a class="game" href="https://kimjubo.github.io/jubo-tools/games/Oh_My_Boss/"><img src="og/boss.jpg" alt="" width="1200" height="630" loading="lazy">
+              <span><strong lang="ko" class="keep">사장님, 사장님!</strong><small><span lang="ko">경영 시뮬레이션</span><span lang="en">Business simulation</span></small></span></a></li>
+            <li id="cheolgap"><a class="game" href="https://kimjubo.github.io/cheolgap-jeonseon/3d/"><img src="cheolgap-3d.jpg" alt="" width="1600" height="900" loading="lazy">
+              <span><strong lang="ko" class="keep">철갑 전선 3D</strong><small><span lang="ko">3D 타워 디펜스</span><span lang="en">3D tower defense</span></small></span></a></li>
+            <li id="vs-ai"><a class="game" href="https://kimjubo.github.io/vs-ai/"><img src="https://raw.githubusercontent.com/kimjubo/vs-ai/main/public/art/cover.jpg" alt="" width="800" height="450" loading="lazy">
+              <span><strong lang="ko" class="keep">VS.AI</strong><small><span lang="ko">종스크롤 슈팅</span><span lang="en">Vertical shooter</span></small></span></a></li>
+            <li id="ladder"><a class="game" href="https://kimjubo.github.io/jubo-tools/games/ladder/"><img src="https://raw.githubusercontent.com/kimjubo/laddergame/main/public/og.jpg" alt="" width="800" height="450" loading="lazy">
+              <span><strong lang="ko" class="keep">사다리게임</strong><small><span lang="ko">사다리 타기 도구</span><span lang="en">Ladder game tool</span></small></span></a></li>
+          </ul>
+        </details>
+        <details id="web" name="work">
+          <summary><i class="house" data-house="web" aria-hidden="true"></i><span lang="ko">웹 디자인</span><span lang="en">Web design</span></summary>
+          <ul class="grid">
+            <li id="royalmetal"><a class="game" href="https://www.royalmetal.co.kr/"><img src="og/royalmetal.jpg" alt="" width="1200" height="631" loading="lazy">
+              <span><strong><span lang="ko">로얄금속공업</span><span lang="en">Royal Metal</span></strong><small><span lang="ko">손톱깎이·코털정리기 제조사 홈페이지</span><span lang="en">Website for a nail clipper and trimmer maker</span></small></span></a></li>
+          </ul>
+          <p><a href="https://kimjubo.github.io/jubo-tools/projects/"><span lang="ko">웹 프로젝트 모음</span><span lang="en">Web projects</span></a></p>
+        </details>
+        <details id="pictures" name="work">
           <summary><i class="house" data-house="pictures" aria-hidden="true"></i><span lang="ko">그림</span><span lang="en">Pictures</span></summary>
           <ul class="grid shots">
             <li><a class="shot" href="https://kimjubo.github.io/jubo-tools/tools/portfolio/assets/slide-10.webp">
@@ -117,37 +156,6 @@
           </ul>
           <p class="links"><a href="https://www.youtube.com/channel/UCDtYzUxA1mJwEnZXLxCkp3g"><span lang="ko">하늘그네 유튜브 채널</span><span lang="en">SkySwing on YouTube</span></a>
           <a href="https://docs.google.com/presentation/d/1q1xuxjuLV2_f1vMxl2vSpOtYxfI-D3rfFukRiZ2JWzM/preview"><span lang="ko">움직이는 원본 보기 (구글 슬라이드)</span><span lang="en">Watch the moving originals (Google Slides)</span></a></p>
-        </details>
-        <details id="apps" name="work">
-          <summary><i class="house" data-house="games" aria-hidden="true"></i><span lang="ko">앱·웹</span><span lang="en">Apps &amp; web</span></summary>
-          <ul class="grid">
-            <li id="bangbar"><a class="game" href="https://bangbar.kimjubo-407.workers.dev/"><img src="bangbar.jpg" alt="" width="1600" height="900" loading="lazy">
-              <span><strong lang="ko" class="keep">BangBar</strong><small><span lang="ko">윈도우 바탕화면 AI 검색바</span><span lang="en">AI search bar for the Windows desktop</span></small></span></a>
-              <a class="fill" href="https://get.microsoft.com/installer/download/9N79PJCQ6CJQ" aria-label="BangBar 다운로드 (Microsoft Store)"><span lang="ko">다운로드</span><span lang="en">Download</span></a></li>
-            <li id="jubonote"><a class="game" href="jubonote/"><img src="jubonote/og.jpg" alt="" width="1200" height="630" loading="lazy">
-              <span><strong><span lang="ko">주보노트</span><span lang="en">Jubonote</span></strong><small><span lang="ko">처음 쓰는 사람도 쉬운 윈도우 노트 앱</span><span lang="en">Easy note app for Windows</span></small></span></a>
-              <a class="fill" href="jubonote/JubonoteSetup.exe" aria-label="주보노트 다운로드 (Jubonote)"><span lang="ko">다운로드</span><span lang="en">Download</span></a></li>
-            <li id="kdir"><a class="game" href="kdir/"><img src="kdir/og.jpg" alt="" width="1200" height="630" loading="lazy">
-              <span><strong lang="ko" class="keep">KDIR</strong><small><span lang="ko">윈도우 없는 옛 노트북용 파일 탐색기</span><span lang="en">File browser for old laptops without Windows</span></small></span></a>
-              <a class="fill" href="kdir/" aria-label="KDIR 다운로드"><span lang="ko">다운로드</span><span lang="en">Download</span></a></li>
-            <li id="catholic-map"><a class="game" href="https://kimjubo.github.io/korea-catholic-map/"><img src="og/catholic-map.jpg" alt="" width="1200" height="630" loading="lazy">
-              <span><strong><span lang="ko">한국 천주교 성당 지도</span><span lang="en">Catholic Churches of Korea</span></strong><small><span lang="ko">전국 성당과 공소를 담은 3D 지도</span><span lang="en">3D map of Catholic churches in Korea</span></small></span></a></li>
-            <li id="hell-line1"><a class="game" href="https://kimjubo.github.io/hell-line1/"><img src="og/hell-line1.jpg" alt="" width="1200" height="630" loading="lazy">
-              <span><strong lang="ko" class="keep">지옥철 1호선</strong><small><span lang="ko">3D 밀어내기 카드 게임</span><span lang="en">3D tug-of-war card game</span></small></span></a></li>
-            <li id="zakken"><a class="game" href="https://kimjubo.github.io/zakken/"><img src="zakken.jpg" alt="" width="1080" height="608" loading="lazy">
-              <span><strong lang="ko" class="keep">雜拳 잡권</strong><small><span lang="ko">조립식 3D 격투</span><span lang="en">Build-your-own 3D fighter</span></small></span></a></li>
-            <li id="skyjeans"><a class="game" href="https://kimjubo.github.io/Skyjeans/"><img src="skyjeans.jpg" alt="" width="1600" height="900" loading="lazy">
-              <span><strong lang="ko" class="keep">Skyjeans</strong><small><span lang="ko">무한 플랫폼 오르기</span><span lang="en">Endless platform climber</span></small></span></a></li>
-            <li id="boss"><a class="game" href="https://kimjubo.github.io/jubo-tools/games/Oh_My_Boss/"><img src="og/boss.jpg" alt="" width="1200" height="630" loading="lazy">
-              <span><strong lang="ko" class="keep">사장님, 사장님!</strong><small><span lang="ko">경영 시뮬레이션</span><span lang="en">Business simulation</span></small></span></a></li>
-            <li id="cheolgap"><a class="game" href="https://kimjubo.github.io/cheolgap-jeonseon/3d/"><img src="cheolgap-3d.jpg" alt="" width="1600" height="900" loading="lazy">
-              <span><strong lang="ko" class="keep">철갑 전선 3D</strong><small><span lang="ko">3D 타워 디펜스</span><span lang="en">3D tower defense</span></small></span></a></li>
-            <li id="vs-ai"><a class="game" href="https://kimjubo.github.io/vs-ai/"><img src="https://raw.githubusercontent.com/kimjubo/vs-ai/main/public/art/cover.jpg" alt="" width="800" height="450" loading="lazy">
-              <span><strong lang="ko" class="keep">VS.AI</strong><small><span lang="ko">종스크롤 슈팅</span><span lang="en">Vertical shooter</span></small></span></a></li>
-            <li id="ladder"><a class="game" href="https://kimjubo.github.io/jubo-tools/games/ladder/"><img src="https://raw.githubusercontent.com/kimjubo/laddergame/main/public/og.jpg" alt="" width="800" height="450" loading="lazy">
-              <span><strong lang="ko" class="keep">사다리게임</strong><small><span lang="ko">사다리 타기 도구</span><span lang="en">Ladder game tool</span></small></span></a></li>
-          </ul>
-          <p><a href="https://kimjubo.github.io/jubo-tools/projects/"><span lang="ko">웹 프로젝트 모음</span><span lang="en">Web projects</span></a></p>
         </details>
         <details id="signs" name="work">
           <summary><i class="house" data-house="signs" aria-hidden="true"></i><span lang="ko">간판제작</span><span lang="en">Signs</span></summary>
@@ -348,9 +356,10 @@
       <label><span lang="ko">의뢰 종류 (필수)</span><span lang="en">Type of work (required)</span>
         <select name="kind" required>
               <option value="" data-en="Choose one">선택</option>
+              <option value="앱" data-en="Apps">앱</option>
+              <option value="웹 디자인" data-en="Web design">웹 디자인</option>
               <option value="그림" data-en="Pictures">그림</option>
               <option value="영상" data-en="Video">영상</option>
-              <option value="앱·웹" data-en="Apps &amp; web">앱·웹</option>
               <option value="간판제작" data-en="Signs">간판제작</option>
               <option value="건축" data-en="Architecture">건축</option>
               <option value="음악" data-en="Music">음악</option>
