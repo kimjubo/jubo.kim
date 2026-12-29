@@ -226,8 +226,6 @@ html:not(.js) #more { display: none; }
 .grid span { display: block; }
 .grid a > span { padding-top: .5rem; line-height: 1.45; }
 .grid a:hover > span { text-decoration: underline; }
-.grid .fill { display: inline-flex; margin-top: .6rem; }
-.grid .fill > span { padding: 0; }
 
 /* 연락 양식 */
 #contact { margin-top: clamp(5rem, 9vw, 8rem); background: linear-gradient(var(--bg), var(--sky) 22rem); }
