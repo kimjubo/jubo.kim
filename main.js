@@ -198,6 +198,15 @@ flow.addEventListener('click', (event) => {
   event.stopPropagation();
   if (!dragged) flowTo(index);
 }, true);
+/* 화면에 닿기 전에 그림을 미리 받음. 가운데 그림부터 */
+new IntersectionObserver((entries, watcher) => {
+  if (!entries[0].isIntersecting) return;
+  watcher.disconnect();
+  covers.map((li, index) => [Math.abs(index - FIRST), li]).sort((a, b) => a[0] - b[0]).forEach(([far, li]) => li.querySelectorAll('img').forEach((image) => {
+    if (!far) image.fetchPriority = 'high';
+    image.loading = 'eager';
+  }));
+}, { rootMargin: '1800px 0px' }).observe(flow);
 /* 처음 눈에 들어올 때 한 번 촤르륵 넘어와 멈춤 */
 if (!calm.matches) {
   pos = goal = FIRST - 8;
