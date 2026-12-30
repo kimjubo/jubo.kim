@@ -98,6 +98,8 @@
   });
   const strip = document.getElementById('strip');
   if (strip) strip.innerHTML = twin(0, 616, 2200, 240, streetArt.strip);
+  const path = document.getElementById('path');
+  if (path) path.innerHTML = twin(0, 740, 2200, 96, streetArt.path);
 
   let width = 0, height = 0, x = 0, y = 0, goalX = 0, goalY = 0;
   let visible = false, touched = false, frame = 0;

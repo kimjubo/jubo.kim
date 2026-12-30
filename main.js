@@ -82,22 +82,17 @@ addEventListener('beforeprint', () => {
 });
 addEventListener('afterprint', () => closedCerts.forEach((item) => { item.open = false; }));
 
-/* 포트폴리오 메뉴: 고른 분류를 펼치고 이동 */
+/* 주소의 #이름으로 이동 */
 const menu = document.querySelector('.menu');
 function openFromHash(event) {
-  const behavior = event ? 'auto' : 'instant'; // 처음 열 때 부드럽게 내려가면 도중에 끊겨서 바로 감
   const target = location.hash.length > 1 && $(location.hash.slice(1));
-  const fold = target && target.closest('.fold > details');
-  if (!fold) return;
-  if (fold.hidden) { $('work').scrollIntoView({ behavior }); return; } // 자료 준비 중이라 숨긴 칸
-  fold.open = true;
-  target.scrollIntoView({ behavior, block: target === fold ? 'start' : 'center' });
+  if (!target) return;
+  if (target.closest('[hidden]')) { $('work').scrollIntoView(); return; } // 자료 준비 중이라 숨긴 칸
+  const block = target.closest('.grid') ? 'center' : 'start';
+  // 처음 열 때 부드럽게 내려가면 도중에 끊겨서 바로 감
+  if (!event) target.scrollIntoView({ behavior: 'instant', block });
+  else if (block === 'center') target.scrollIntoView({ block });
 }
-/* 칸을 펼치면 주소창도 그 칸의 주소로 바뀜 */
-document.querySelectorAll('.fold > details > summary').forEach((summary) => summary.addEventListener('click', () => {
-  const fold = summary.parentElement;
-  if (!fold.open) history.replaceState(null, '', `#${fold.id}`);
-}));
 menu.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link) return;
@@ -109,6 +104,109 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
 });
 addEventListener('hashchange', openFromHash);
+
+/* 그림 커버 플로우. 가운데 그림은 정면, 나머지는 62도 돌아서 양옆에 겹쳐 섬 */
+const flow = $('flow');
+const covers = [...flow.children];
+const FIRST = Math.max(0, covers.findIndex((li) => li.querySelector('[src*="empire"]')));
+const SHOWN = 6; // 한쪽에 보이는 장수
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let goal = FIRST, pos = FIRST, frame = 0, clock = 0, shownAt = -1, drag = null, dragged = false;
+covers.forEach((li) => {
+  const [link, image] = [li.firstElementChild, li.querySelector('img')];
+  li.style.setProperty('--r', image.getAttribute('width') / image.getAttribute('height'));
+  const mirror = image.cloneNode();
+  mirror.className = 'mirror';
+  link.append(mirror);
+});
+function place() {
+  covers.forEach((li, index) => {
+    const d = index - pos, far = Math.abs(d), k = Math.max(-1, Math.min(1, d));
+    li.style.visibility = far > SHOWN ? 'hidden' : '';
+    if (far > SHOWN) return;
+    li.style.transform = `translateX(-50%) translateX(calc(var(--c) * ${k * .98 + (d - k) * .27})) translateZ(calc((var(--w) * .44 + var(--c) * .28) * ${-Math.abs(k)})) rotateY(${-62 * k}deg)`;
+    li.style.zIndex = 100 - Math.round(far * 10);
+    li.style.setProperty('--dim', Math.min(.72, far * .14));
+  });
+  const now = Math.round(pos);
+  if (now === shownAt) return;
+  shownAt = now;
+  covers.forEach((li, index) => { li.firstElementChild.tabIndex = index === now ? 0 : -1; });
+  $('cap').innerHTML = `<strong>${covers[now].querySelector('a > span').innerHTML}</strong><small>${now + 1} / ${covers.length}</small>`;
+  $('prev').disabled = now === 0;
+  $('next').disabled = now === covers.length - 1;
+}
+function tick(time) {
+  const step = Math.max(0, Math.min(50, time - clock)); // 화면 시각이 누른 시각보다 이를 때가 있음
+  clock = time;
+  pos += (goal - pos) * (1 - Math.exp(-step / 120));
+  if (Math.abs(goal - pos) < .002) pos = goal;
+  place();
+  frame = pos === goal ? 0 : requestAnimationFrame(tick);
+}
+function flowTo(target) {
+  goal = Math.max(0, Math.min(covers.length - 1, target));
+  if (calm.matches) { pos = goal; place(); return; }
+  if (!frame) { clock = performance.now(); frame = requestAnimationFrame(tick); }
+}
+const turn = (by) => flowTo(Math.round(goal) + by);
+flow.setAttribute('role', 'group');
+$('prev').addEventListener('click', () => turn(-1));
+$('next').addEventListener('click', () => turn(1));
+flow.addEventListener('keydown', (event) => {
+  const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!by) return;
+  event.preventDefault();
+  turn(by);
+  covers[goal].firstElementChild.focus({ preventScroll: true });
+});
+flow.addEventListener('pointerdown', (event) => {
+  if (event.button) return;
+  drag = { x: event.clientX, from: pos, per: covers[0].parentElement.clientWidth * (event.pointerType === 'touch' ? .24 : .12), last: event.clientX, time: event.timeStamp, speed: 0 };
+  dragged = false;
+});
+addEventListener('pointermove', (event) => {
+  if (!drag) return;
+  if (Math.abs(event.clientX - drag.x) > 6) dragged = true;
+  if (!dragged) return;
+  flowTo(drag.from - (event.clientX - drag.x) / drag.per);
+  const span = event.timeStamp - drag.time;
+  if (span > 0) { drag.speed = (event.clientX - drag.last) / span; drag.last = event.clientX; drag.time = event.timeStamp; }
+});
+function drop() {
+  if (!drag) return;
+  const push = Math.max(-4, Math.min(4, drag.speed * 220 / drag.per));
+  drag = null;
+  if (dragged) flowTo(Math.round(goal - push));
+}
+addEventListener('pointerup', drop);
+addEventListener('pointercancel', drop);
+let settle = 0;
+flow.addEventListener('wheel', (event) => {
+  if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  flowTo(goal + event.deltaX / 160);
+  clearTimeout(settle);
+  settle = setTimeout(() => flowTo(Math.round(goal)), 140);
+}, { passive: false });
+/* 옆 그림을 누르면 가운데로 오고, 가운데 그림을 누르면 아래의 크게 보기로 넘어감 */
+flow.addEventListener('click', (event) => {
+  const index = covers.indexOf(event.target.closest('li'));
+  if (index < 0) return;
+  if (!dragged && index === Math.round(pos)) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (!dragged) flowTo(index);
+}, true);
+/* 처음 눈에 들어올 때 한 번 촤르륵 넘어와 멈춤 */
+if (!calm.matches) {
+  pos = goal = FIRST - 8;
+  new IntersectionObserver((entries, watcher) => {
+    if (!entries[0].isIntersecting) return;
+    watcher.disconnect();
+    if (goal === FIRST - 8) flowTo(FIRST);
+  }, { threshold: .5 }).observe(flow);
+}
 
 /* 작품 크게 보기 */
 const viewer = $('viewer');
@@ -218,6 +316,7 @@ if (location.pathname === '/index.html') {
 const asked = new URLSearchParams(location.search).get('lang') || store.get('lang');
 setLang(asked === 'en' ? 'en' : 'ko');
 setDark(store.get('theme') === 'dark');
+place();
 openFromHash();
 /* 글꼴과 그림이 다 온 뒤 한 번 더 맞춤. 그 전에 손을 댔으면 그대로 둠 */
 let touched = false;

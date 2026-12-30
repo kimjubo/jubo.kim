@@ -97,5 +97,7 @@ const post=E(6,1,22,4,SH+'33','k')+R(-3,-34,6,34,INK)+P('M-17-34V-66a17 17 0 0 1
 const bench=E(0,1,44,4,SH+'2b','k')+L('M-30 0V-22M30 0V-22M-30-22V-46M30-22V-46',INK,4)+R(-40,-26,80,6,WD,1)+R(-40,-40,80,6,WD,1)+R(-40,-50,80,6,WD,1);
 const strip=hedge(-300,2800)+R(-600,798,3500,40,'#efe3cd')+shade('M-600 798h3500v7h-3500z',.14)+R(-600,836,3500,20,'#fbf6ea')
  +tree(90,832,.95)+cypress(196,832,1)+cypress(246,832,.76)+lamp(420,834,172)+tree(640,832,.7,GI)+T(800,834,1,bench)+tree(980,832,.86)+lamp(1180,834,172)+T(1330,834,1.15,post)+man(1392,834,.9,{p:TLs,t:MU,h:'#7a4a32',arm:'M-7-60L-22-56M9-60L14-43'})+cypress(1540,832,.9)+tree(1680,832,.74,GI)+lamp(1880,834,172)+tree(2060,832,1);
-return{defs,houses,strip,layers:[[.15,sky],[.32,far()],[.6,air],[.95,town],[1.45,near],[1.6,road]]};
+/* 포트폴리오 집들이 서는 길 */
+const path=hedge(-300,2800)+R(-600,798,3500,120,'#efe3cd')+L([...Array(76)].map((_,i)=>`M${-590+i*46} 799l-12 37`).join(''),'#dccdb2',1.6)+shade('M-600 798h3500v7h-3500z',.14);
+return{defs,houses,strip,path,layers:[[.15,sky],[.32,far()],[.6,air],[.95,town],[1.45,near],[1.6,road]]};
 })();
