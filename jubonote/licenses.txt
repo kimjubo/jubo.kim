@@ -5607,8 +5607,6 @@ written authorization of the copyright holder.
 These packages do not include a license file. Each is used under the license named here.
 
 alloc-stdlib 0.3.0 (BSD-3-Clause) https://github.com/dropbox/rust-alloc-no-stdlib
-include_dir 0.7.4 (MIT) https://github.com/Michael-F-Bryan/include_dir
-include_dir_macros 0.7.4 (MIT) https://github.com/Michael-F-Bryan/include_dir
 selectors 0.41.0 (MPL-2.0) https://github.com/servo/stylo
 webview2-com 0.39.1 (MIT) https://github.com/wravery/webview2-rs
 webview2-com-macros 0.8.1 (MIT) https://github.com/wravery/webview2-rs

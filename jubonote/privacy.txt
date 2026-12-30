@@ -1,0 +1,90 @@
+Jubonote Privacy Policy
+Effective: December 29, 2026
+Developer: Joobo Kim (hi@jubo.kim)
+
+1. In short
+Your notes are saved in a folder you choose on your own computer. There is no account, no advertising and no analytics. Your notes are not sent anywhere unless you use the note helper.
+
+2. What is sent when you use the note helper
+The helper is optional. Before anything is sent for the first time, the app tells you what is sent and asks for your consent.
+- Your question, the last few messages of the chat, and the title and part of the text of the note you have open. The Summarize, Polish, Continue and Find tasks buttons always send the open note or the part you selected. For ordinary questions you can turn off "Read this note".
+- If you turn on "Look in other notes too", the titles and parts of related notes.
+- Your IP address, which every internet connection carries. The server uses it only to limit the number of requests per minute.
+Email addresses, card numbers, and Korean phone and resident registration numbers are masked before sending. Masking can miss things and does not cover names, addresses or passwords, so do not use the helper with notes that contain sensitive information.
+
+3. Why it is sent and who receives it
+- The developer's server, which runs on Cloudflare, passes the text to an AI model on Cloudflare Workers AI to write the answer. Cloudflare, Inc. is a US company, and the text may be processed outside your country.
+- When outside information is needed for an answer, the server may send a search phrase or your question to a web search service (Tavily) or Wikipedia, or a place name to a weather service (Open-Meteo). Your IP address is not passed on to them.
+- If the helper cannot answer, the app opens Google Search with your question. Google receives your question, the app language, your IP address, browser information and cookies, and handles them under its own privacy policy. Your notes are not sent to Google.
+The developer does not sell your information or use it for advertising.
+
+4. How long it is kept
+- The developer does not store your questions, notes or IP address. To answer common short questions quickly, the answer to a short stand-alone question may be kept on Cloudflare for up to 6 hours, next to a one-way hash of the question. It does not record who asked.
+- Cloudflare states that it does not use Workers AI inputs and outputs to train AI models. See https://developers.cloudflare.com/workers-ai/platform/data-usage/
+- The chat is kept only in the app's memory and is gone when you quit the app.
+- Your settings and the cookies of the Google Search view stay on your computer.
+
+5. Security
+Everything the helper sends goes over an encrypted connection (HTTPS). Your notes on your computer are plain text files, so protect your computer and your backups as you would any other document.
+
+6. Your choices and rights
+- You can use the app without the helper.
+- You can withdraw your consent at any time: Settings > About > Withdraw consent for the helper.
+- Your notes are files in your own folder. You can read, copy, change or delete them at any time.
+- The developer keeps no record tied to you, so there is nothing to look up or delete on the server. If you have a question or a request, write to hi@jubo.kim.
+- Removing the app does not delete your notes.
+
+7. Other connections
+If you use the Dictate button, the app starts the voice typing built into Windows. Windows sends what you say to Microsoft to turn it into text, under Microsoft's privacy policy. The app does not record or receive the sound. Pictures you add to a note by web address are loaded from that address. Links open in your own browser. The version from the Microsoft Store is updated by the Store. The version from jubo.kim checks for a new version once a day and sends no notes when it does.
+
+8. Reports by email
+If you report an answer or write to the developer, your mail app sends your email address and what you wrote. They are used only to reply and to fix the problem.
+
+9. Changes
+If this policy changes, the new text and date will be posted here.
+
+
+주보노트 개인정보 처리방침
+시행일: 2026년 12월 29일
+만든 사람: Joobo Kim (hi@jubo.kim)
+
+1. 요약
+노트는 내가 고른 내 컴퓨터의 폴더에 저장됩니다. 가입, 광고, 이용 분석이 없습니다. 노트 도우미를 쓰지 않으면 노트는 어디로도 나가지 않습니다.
+
+2. 도우미를 쓸 때 보내는 것
+도우미는 쓰지 않아도 됩니다. 처음 보내기 전에 무엇이 나가는지 알리고 허락을 받습니다.
+- 질문, 바로 앞의 대화, 열어 둔 노트의 제목과 글 일부. 간추리기, 다듬기, 이어 쓰기, 할 일 뽑기 단추는 늘 열어 둔 노트나 고른 부분을 보냅니다. 그냥 물을 때는 "이 노트 함께 보기"를 끌 수 있습니다.
+- "다른 노트도 찾아보기"를 켜면 관련된 다른 노트의 제목과 일부.
+- 인터넷에 연결할 때 함께 가는 IP 주소. 서버는 1분에 묻는 횟수를 제한하는 데만 씁니다.
+이메일, 카드번호, 한국 전화번호와 주민등록번호는 보내기 전에 가립니다. 빠뜨릴 수 있고 이름, 주소, 비밀번호는 가리지 않으니, 민감한 글이 있는 노트에서는 쓰지 마십시오.
+
+3. 보내는 까닭과 받는 곳
+- Cloudflare에서 도는 만든 사람의 서버가 글을 Cloudflare Workers AI의 AI 모델에 넘겨 답을 만듭니다. Cloudflare, Inc.는 미국 회사이고, 글이 다른 나라에서 처리될 수 있습니다.
+- 답에 바깥 정보가 필요하면 서버가 검색어나 질문을 웹 검색(Tavily)이나 위키백과에, 지역 이름을 날씨 서비스(Open-Meteo)에 보낼 수 있습니다. IP 주소는 넘기지 않습니다.
+- 도우미가 답하지 못하면 앱이 질문으로 구글 검색을 엽니다. 구글은 질문, 앱 언어, IP 주소, 브라우저 정보, 쿠키를 받고 구글의 방침에 따라 다룹니다. 노트는 구글로 보내지 않습니다.
+만든 사람은 정보를 팔거나 광고에 쓰지 않습니다.
+
+4. 보관
+- 만든 사람은 질문, 노트, IP 주소를 저장하지 않습니다. 짧은 단독 질문은 빨리 답하려고 답변만 Cloudflare에 최대 6시간 둘 수 있습니다. 질문은 되돌릴 수 없는 값(해시)으로 바꿔 두며, 누가 물었는지는 남기지 않습니다.
+- Cloudflare는 Workers AI의 입력과 출력을 AI 학습에 쓰지 않는다고 밝히고 있습니다. https://developers.cloudflare.com/workers-ai/platform/data-usage/
+- 대화는 앱의 메모리에만 있고 앱을 끝내면 사라집니다.
+- 설정과 구글 검색 화면의 쿠키는 내 컴퓨터에 남습니다.
+
+5. 보호
+도우미가 보내는 것은 암호화된 연결(HTTPS)로 갑니다. 컴퓨터에 있는 노트는 보통 글 파일이니, 다른 문서처럼 컴퓨터와 백업을 지켜 주십시오.
+
+6. 선택과 권리
+- 도우미 없이도 앱을 쓸 수 있습니다.
+- 허락은 언제든 거둘 수 있습니다. 설정 > 앱 정보 > 도우미에게 보내기 허락 거두기.
+- 노트는 내 폴더의 파일이라 언제든 보고, 복사하고, 고치고, 지울 수 있습니다.
+- 만든 사람에게는 사용자와 이어진 기록이 없어 서버에서 찾거나 지울 것이 없습니다. 궁금한 점이나 요청은 hi@jubo.kim으로 보내 주십시오.
+- 앱을 지워도 노트는 지워지지 않습니다.
+
+7. 그 밖의 연결
+받아쓰기 단추를 누르면 윈도우에 들어 있는 받아쓰기가 켜집니다. 윈도우가 말한 소리를 마이크로소프트로 보내 글로 바꾸며, 마이크로소프트의 방침에 따라 다룹니다. 앱은 소리를 녹음하거나 받지 않습니다. 주소로 넣은 인터넷 사진은 그 주소에서 불러옵니다. 링크는 쓰던 브라우저에서 열립니다. 스토어에서 받은 앱은 스토어가 업데이트합니다. jubo.kim에서 받은 앱은 하루 한 번 새 버전을 확인하며, 이때 노트는 보내지 않습니다.
+
+8. 메일로 알리기
+이상한 답을 알리거나 문의하면 메일 앱이 메일 주소와 적은 글을 보냅니다. 답장과 문제를 고치는 데만 씁니다.
+
+9. 바뀔 때
+방침이 바뀌면 새 글과 날짜를 여기에 올립니다.
