@@ -258,12 +258,15 @@ function pick(item) {
   big.classList.toggle('shot', link.classList.contains('shot')); // 유튜브 영상은 크게 보기 대신 유튜브로 감
   big.querySelector('.words').innerHTML = link.querySelector('span').innerHTML;
 }
+const GO = { apps: ['보러 가기', 'View'], games: ['플레이', 'Play'], web: ['열기', 'Open'] }; // 큰 그림 아래 버튼. 큰 그림 전체가 링크라 버튼도 같은 곳으로 감
 document.querySelectorAll('.room .grid').forEach((list) => {
   const box = document.createElement('div');
   box.className = 'pick-room';
   const big = document.createElement('a');
   big.className = 'feature';
   big.innerHTML = '<img alt="" width="1600" height="900"><span class="words" aria-live="polite"></span>';
+  const go = GO[list.closest('.room').id];
+  if (go) big.insertAdjacentHTML('beforeend', `<span class="fill go"><span lang="ko">${go[0]}</span><span lang="en">${go[1]}</span></span>`);
   list.before(box);
   box.append(big, list);
   list.querySelectorAll('a').forEach((link) => link.setAttribute('role', 'button'));

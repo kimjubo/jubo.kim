@@ -183,12 +183,14 @@ html[lang=en] :is(.sign, #contact h2) { letter-spacing: -.05em; }
 /* 유튜브 썸네일의 위아래 검은 띠를 잘라냄 */
 .trim { clip-path: inset(6%); transform: scale(1.137); }
 .pick-room { --big: clamp(20rem, 70svh * 1.7778 - 29rem, 62%); display: grid; grid-template-columns: var(--big) minmax(0, 1fr); gap: 0 clamp(1.5rem, 2.5vw, 2.75rem); align-items: start; margin-top: clamp(1rem, 2.5svh, 1.75rem); }
-.feature { display: block; text-decoration: none; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; align-items: start; text-decoration: none; }
+.feature img { grid-column: 1 / -1; }
 .feature span { display: block; }
 .feature > span { margin-top: .9rem; }
 .feature strong { font-size: clamp(1.3rem, 1.7vw, 1.75rem); }
 .feature small { margin-top: .15rem; font-size: 1.05rem; }
-.feature:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.feature .go { display: inline-flex; white-space: nowrap; }
+.feature:hover strong, .feature:hover .go { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .room .links, .room .wrap > p { margin-top: 1.25rem; }
 #cap strong { font-size: 1.15rem; letter-spacing: -.02em; }
 
