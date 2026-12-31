@@ -16,11 +16,13 @@ globalThis.bake = async () => {
   /* 집: 가운데에서 바라본 것처럼 자리마다 보는 각도가 다름 */
   const names = ['apps', 'games', 'web', 'pictures', 'video'];
   for (let i = 0; i < 5; i++) {
-    const s = fresh(), name = names[i]; Town.reseed(31 + i * 7); s.add(stage.build((k) => Town.house(k, name)));
+    const s = fresh(), name = names[i]; Town.reseed(31 + i * 7); s.add(stage.build((k) => Town.stall(k, name)));
     caster(s, new THREE.PlaneGeometry(60, 40).rotateX(-Math.PI / 2), 0, 0, 0, .26);
     const lamp = new THREE.PointLight('#ffb765', 0, 24, 1.7); lamp.position.set(0, 3.2, 4.5); s.add(lamp);
-    const cam = new THREE.PerspectiveCamera(17, 680 / 700, 1, 200); cam.position.set((2 - i) * 9.5, 9.5, 56); cam.lookAt(0, 7.75, -2);
-    await shoot(`house-${name}`, s, cam, 680, 700); lamp.intensity = 60; await shoot(`house-${name}-night`, s, cam, 680, 700, 1);
+    const cam = new THREE.PerspectiveCamera(10.9, 760 / 580, 1, 200); cam.position.set((2 - i) * 8, 8.4, 56); cam.lookAt(0, 4.65, -1);
+    /* 낮에도 진열창 안은 환하게 */
+    const shine = new THREE.PointLight('#fff1da', 12, 7, 1.4); shine.position.set(-1, 2.6, 2.2); s.add(shine);
+    await shoot(`house-${name}`, s, cam, 760, 580); s.remove(shine); lamp.intensity = 60; await shoot(`house-${name}-night`, s, cam, 760, 580, 1);
   }
   /* 길: 울타리와 판석, 차도 */
   {

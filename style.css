@@ -124,8 +124,8 @@ main > section#work { padding-bottom: 0; background: linear-gradient(var(--bg) 2
 .street a > span { display: flex; justify-content: center; padding: clamp(.6rem, 1.6vw, 1.4rem) 0 clamp(.9rem, 2.2vw, 1.9rem); color: var(--sign); font-size: clamp(.95rem, 2.4vw, 1.9rem); font-weight: 900; line-height: 1.1; letter-spacing: -.05em; white-space: nowrap; }
 .street a:hover > span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .path { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(5.6rem, 13.5vw, 11rem); overflow: hidden; }
-.house { position: relative; display: block; margin-inline: auto; width: min(100%, 11.5rem); aspect-ratio: 196 / 262; }
-.house img { position: absolute; left: 50%; bottom: 0; width: 152%; max-width: none; height: auto; transform: translateX(-50%); }
+.house { position: relative; display: block; margin-inline: auto; width: min(100%, 11.5rem); aspect-ratio: 1 / 1; }
+.house img { position: absolute; left: 50%; bottom: -4%; width: 158%; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); max-width: none; height: auto; transform: translateX(-50%); }
 .path img, .strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .path img { object-position: 50% 0; }
 .strip { position: relative; height: clamp(150px, 20.77vw, 540px); overflow: hidden; }

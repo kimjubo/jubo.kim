@@ -329,6 +329,37 @@ function house(k, name) {
   if (name === 'video') marquee(k, shops.video.w, 3.2);
 }
 
+/* 포트폴리오 칸의 1층 가게: 넓은 진열창 안에 큰 아이콘 하나. inner는 아이콘이 또렷해지는 안쪽 벽 색 */
+const stalls = {
+  apps: { color: PAL.teal, inner: '#ffe3ae', roof: PAL.ink },
+  games: { color: PAL.terra, inner: '#1f6f74', roof: PAL.ivory, awn: [PAL.red, PAL.ivory] },
+  web: { color: PAL.sage, inner: '#a8442f', roof: PAL.ivory, awn: [PAL.mustard, PAL.ivory] },
+  pictures: { color: PAL.peach, inner: '#1d5f5c', roof: PAL.ivory, awn: [PAL.teal, PAL.ivory] },
+  video: { color: PAL.mustard, inner: '#ffe9c0', roof: PAL.ivory },
+};
+function stall(k, name) {
+  const { color, inner, roof, awn } = stalls[name], w = 8.8, d = 6.5, h = 5.7, deep = 2, low = .5, high = 4.45, doorW = 1.45, gw = 5.9, gx = -w / 2 + .45 + gw / 2, dx = w / 2 - .4 - doorW / 2;
+  k.box(w, h, d - deep, 0, 0, -deep - (d - deep) / 2, color, { r: .06 });
+  k.box(w, h - high, deep + .1, 0, high, -deep / 2 + .05, color, { r: .05 }); k.box(w, low, deep, 0, 0, -deep / 2, shade(color, -.25), { r: .04 });
+  [[-w / 2 + .22, .45], [w / 2 - .2, .4], [gx + gw / 2 + .1, .28]].forEach(([x, t]) => k.box(t, high + .05, deep + .04, x, 0, -deep / 2 + .02, color, { r: .05 }));
+  k.box(w - .3, high, .1, 0, 0, -deep + .06, inner, { r: 0, b: 'room', line: false }); k.box(gw, .06, deep - .1, gx, low, -deep / 2, shade(inner, .2), { r: 0, b: 'room', line: false });
+  [low, high - .1].forEach((y) => k.box(gw + .1, .16, .2, gx, y, -.02, PAL.ivory, { r: .03 })); [-1, 1].forEach((s) => k.box(.14, high - low, .18, gx + s * gw / 2, low, -.02, PAL.ivory, { r: .03 }));
+  const s = { apps: 1.62, games: 1.62, web: 1.5, pictures: 1.5, video: 1.5 }[name];
+  k.at(gx, low + { apps: -.18, games: .55, web: -.35, pictures: -.55, video: -.1 }[name], -.75, 0, goods[name], s);
+  k.box(doorW, 3.7, .12, dx, .12, -.7, shade(color, -.42), { r: .03 }); k.box(doorW - .5, 2.2, .06, dx, 1.2, -.62, '#ffd890', { r: 0, b: 'lit' }); k.ball(.08, dx - .52, 1.7, -.56, PAL.mustard, { detail: 1 });
+  k.box(doorW + .4, .16, 1, dx, 0, .35, PAL.stone, { r: .04 });
+  if (awn) awning(k, w + .1, h - .25, .08, awn, { out: 1.2, drop: .95, n: 13 });
+  if (name === 'video') marquee(k, w - .2, 4.55);
+  if (name === 'apps') [-2, 0, 2].forEach((x) => { k.rod([x, h - .3, .1], [x, h - .15, .9], .04, PAL.ink); k.cyl(.3, .12, .28, x, h - .5, .92, PAL.ink); k.ball(.14, x, h - .5, .92, '#ffe2a0', { b: 'bulb', detail: 1 }); });
+  k.box(w + .6, .34, d + .6, 0, h - .06, -d / 2, roof, { r: .08 }); k.box(w + .3, .4, d + .3, 0, h + .26, -d / 2, shade(roof, -.05), { r: .06 });
+  const y = h + .64;
+  if (name === 'apps') { for (let i = 0; i < 7; i++) { const x = -3.6 + i * 1.2; k.box(1, .45, .8, x, y, -.7, PAL.wood, { r: .05 }); k.ball(rg(.48, .62), x, y + .8, -.7, pick([PAL.leaf, PAL.leaf2, PAL.leaf3]), { detail: 2, rough: .1, b: 'leaf' }); } }
+  if (name === 'games') [[.56, .75], [.36, 1.45], [.16, 2.15]].forEach(([p, t], i) => k.box(w * p, t, 1.5 + i * .24, 0, y - .05, -1, [PAL.sky, shade(PAL.sky, .25), PAL.red][i], { r: .06 }));
+  if (name === 'web') { k.box(1.5, 1, 1.2, -2.3, y, -2, PAL.steel, { r: .06 }); k.cyl(.36, .36, .1, -2.3, y + .5, -1.36, PAL.dark, { axis: 'z' }); k.rod([1.6, y, -2], [1.6, y + 2.2, -2], .05, PAL.ink); [0, .4, .8].forEach((i) => k.rod([.9 + i * .3, y + 2 - i, -2], [2.3 - i * .3, y + 2 - i, -2], .035, PAL.ink)); }
+  if (name === 'pictures') { k.at(0, y - .1, -d / 2, Math.PI / 2, () => k.slab([[-d / 2 - .1, 0], [0, 2.1], [d / 2 + .1, 0]], w + .1, 0, 0, 0, PAL.teal, { bevel: .05 })); for (let i = 1; i < 5; i++) k.box(w + .3, .06, .08, 0, y - .1 + 2.1 * i / 5, .16 - (d / 2 + .1) * i / 5, shade(PAL.teal, -.2), { r: 0 }); k.box(.95, 1.9, .95, 2.5, y + .6, -d * .6, PAL.terra, { r: .05 }); k.box(1.2, .2, 1.2, 2.5, y + 2.45, -d * .6, PAL.ivory, { r: .04 }); }
+  if (name === 'video') [[.6, .7], [.38, 1.3], [.18, 1.85]].forEach(([p, t]) => { k.box(w * p, t, .7, 0, y - .05, -.4, PAL.mustard, { r: .06 }); k.box(w * p + .24, .16, .9, 0, y - .05 + t, -.4, PAL.ivory, { r: .04 }); });
+}
+
 function tree(k, x, z, s = 1, tones = [PAL.leaf3, PAL.leaf, PAL.leaf2], detail = 3) {
   k.at(x, 0, z, rg(0, 6), () => {
     k.cyl(.2, .12, 2.3, 0, 0, 0, PAL.wood, { seg: 8 }); k.rod([0, 1.6, 0], [.75, 2.7, .1], .08, PAL.wood); k.rod([0, 1.8, 0], [-.7, 2.8, -.2], .07, PAL.wood);
@@ -529,5 +560,5 @@ function hills(k) {
 function near(k) {
   tree(k, -22.5, 21, 1.5, [PAL.leaf3, PAL.leaf, PAL.leaf2], 4); lamp(k, 19.4, 21, 1.1); tree(k, 26.5, 21, 1.5, [PAL.leaf3, PAL.leaf, PAL.leaf2], 4); lamp(k, -31, 21, 1.1); hedge(k, -18.5, -13.6, 21, 1.1); fence(k, 13.4, 18.6, 21);
 }
-return { THREE, V3, Kit, PAL, glyphs, word, span, shade, building, house, shops, goods, awning, marquee, tree, cypress, lamp, bench, person, car, truck, tram, bikeFrame, bikeWheel, balloon, cloud, plane, wing, site, mast, jib, hook, groundwork, workshop, signFrame, front, back, greens, folks, hills, near, hedge, fence, reseed: (n) => { seed = n; } };
+return { THREE, V3, Kit, PAL, glyphs, word, span, shade, building, house, stall, shops, goods, awning, marquee, tree, cypress, lamp, bench, person, car, truck, tram, bikeFrame, bikeWheel, balloon, cloud, plane, wing, site, mast, jib, hook, groundwork, workshop, signFrame, front, back, greens, folks, hills, near, hedge, fence, reseed: (n) => { seed = n; } };
 })();
