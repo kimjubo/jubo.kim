@@ -230,6 +230,8 @@
     draw(); await rest();
     hero.querySelector('.world').append(canvas); hero.classList.add('live'); watch.observe(hero);
     hero.town = { draw, renderer, scene, camera, stage, mouse, get now() { return now; }, set now(v) { now = v; }, get ratio() { return ratio; } };
+    /* 첫 화면이 뜬 다음, 아래에 깔리는 도시를 준비 */
+    setTimeout(() => need('city.js').then(() => City.start()).catch((error) => console.warn('배경 도시 없이 보여줌:', error)), 300);
   }
 
   /* 글과 그림이 먼저 뜬 다음에 3D를 불러옴 */

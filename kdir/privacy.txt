@@ -1,0 +1,44 @@
+KDIR Privacy Policy (Windows version from the Microsoft Store)
+Effective: December 31, 2026
+Developer: Joobo Kim (hi@jubo.kim)
+
+1. In short
+KDIR is a file manager. It works with the files on your own computer. There is no account, no advertising and no analytics. KDIR does not send your files, file names or any other personal information to the developer or to anyone else.
+
+2. What KDIR accesses on your computer
+To show folders and previews, KDIR reads file names, sizes, dates and the contents of the file you select. These may include personal information if your files do. They are kept only in the app's memory while it is running and are gone when you quit. KDIR copies, moves, renames or deletes files only when you tell it to. Deleted files go to the Windows Recycle Bin.
+
+3. Connections
+KDIR itself does not connect to the internet. It only asks Windows whether the computer is online, to show that on the screen. If you choose Internet, KDIR opens duckduckgo.com in your default browser. If you choose Wi-Fi, it opens the Windows Wi-Fi settings. Opening a file starts the program that Windows uses for that kind of file. What those programs, sites and services do is covered by their own privacy policies.
+
+4. Storage and security
+KDIR saves no settings, history or log. There is nothing for the developer to look up or delete. Your files stay where you put them, also after you remove the app.
+
+5. Email
+If you write to hi@jubo.kim, your email address and message are used only to reply and to fix the problem.
+
+6. Changes
+If this policy changes, the new text and date will be posted here. The Microsoft Store delivers and updates the app under Microsoft's own privacy policy.
+
+
+KDIR 개인정보 처리방침 (Microsoft Store에서 받는 윈도우용)
+시행일: 2026년 12월 31일
+만든 사람: Joobo Kim (hi@jubo.kim)
+
+1. 요약
+KDIR은 내 컴퓨터에 있는 파일을 다루는 파일 관리자입니다. 가입, 광고, 이용 분석이 없습니다. 파일, 파일 이름, 그 밖의 개인정보를 만든 사람이나 다른 곳으로 보내지 않습니다.
+
+2. 컴퓨터에서 읽는 것
+폴더와 미리보기를 보여 주려고 파일의 이름, 크기, 날짜와 고른 파일의 내용을 읽습니다. 파일에 개인정보가 있으면 그것도 포함될 수 있습니다. 읽은 것은 켜져 있는 동안 메모리에만 있고 끄면 사라집니다. 복사, 이동, 이름 바꾸기, 삭제는 시킬 때만 합니다. 지운 파일은 윈도우 휴지통으로 갑니다.
+
+3. 연결
+KDIR은 스스로 인터넷에 접속하지 않습니다. 화면에 표시하려고 컴퓨터가 온라인인지 윈도우에 묻기만 합니다. 인터넷을 고르면 쓰던 브라우저로 duckduckgo.com을 엽니다. 와이파이를 고르면 윈도우 와이파이 설정을 엽니다. 파일을 열면 윈도우에서 그 파일에 정해 둔 프로그램이 열립니다. 그 프로그램, 사이트, 서비스는 각자의 방침을 따릅니다.
+
+4. 보관과 보호
+설정, 기록, 로그를 저장하지 않습니다. 만든 사람이 찾거나 지울 것이 없습니다. 앱을 지워도 파일은 그 자리에 있습니다.
+
+5. 메일
+hi@jubo.kim으로 문의하시면 메일 주소와 글은 답장과 문제를 고치는 데만 씁니다.
+
+6. 바뀔 때
+방침이 바뀌면 새 글과 날짜를 여기에 올립니다. 앱을 내려받고 업데이트하는 일은 Microsoft Store가 하며, 마이크로소프트의 방침을 따릅니다.

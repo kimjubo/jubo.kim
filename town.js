@@ -15,7 +15,7 @@ const pick = (list) => list[Math.floor(rnd() * list.length)];
 /* 면이 모이는 통: 재질마다 하나 */
 class Bucket {
   constructor() { this.p = []; this.n = []; this.c = []; this.i = []; }
-  add(geo, matrix, color) {
+  add(geo, matrix, color, thin) {
     const at = this.p.length / 3, p = geo.attributes.position, n = geo.attributes.normal, own = geo.attributes.color;
     const nm = new THREE.Matrix3().getNormalMatrix(matrix), v = new V3(), flip = matrix.determinant() < 0;
     for (let i = 0; i < p.count; i++) {
@@ -26,6 +26,8 @@ class Bucket {
     const idx = geo.index ? geo.index.array : null, count = idx ? idx.length : p.count;
     for (let i = 0; i < count; i += 3) {
       const [a, b, c] = idx ? [idx[i], idx[i + 1], idx[i + 2]] : [i, i + 1, i + 2];
+      /* 위에서 비스듬히 볼 모형: 절대 안 보이는 바닥과 뒷면은 뺌 */
+      if (thin) { const y = (this.n[(at + a) * 3 + 1] + this.n[(at + b) * 3 + 1] + this.n[(at + c) * 3 + 1]) / 3, z = (this.n[(at + a) * 3 + 2] + this.n[(at + b) * 3 + 2] + this.n[(at + c) * 3 + 2]) / 3; if (y < -.92 || z < -.92) continue; }
       if (flip) this.i.push(at + a, at + c, at + b); else this.i.push(at + a, at + b, at + c);
     }
   }
@@ -64,7 +66,7 @@ function roundBox(w, h, d, r, seg = 1) {
 }
 
 class Kit {
-  constructor() { this.buckets = {}; this.line = []; this.note = []; this.m = new M4(); this.stack = []; this.color = new THREE.Color(); this.quiet = false; this.glow = []; }
+  constructor() { this.buckets = {}; this.line = []; this.note = []; this.m = new M4(); this.stack = []; this.color = new THREE.Color(); this.quiet = false; this.plain = false; this.glow = []; }
   at(x, y, z, turn, draw, scale = 1) {
     this.stack.push(this.m.clone());
     this.m.multiply(new M4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(Array.isArray(turn) ? new THREE.Euler(...turn) : new THREE.Euler(0, turn, 0)), Array.isArray(scale) ? new V3(...scale) : new V3(scale, scale, scale)));
@@ -74,7 +76,7 @@ class Kit {
   }
   put(geo, color, bucket = 'clay', local) {
     const m = local ? this.m.clone().multiply(local) : this.m;
-    (this.buckets[bucket] ||= new Bucket()).add(geo, m, this.color.set(color));
+    (this.buckets[bucket] ||= new Bucket()).add(geo, m, this.color.set(color), this.plain);
   }
   /* 도면 선: 점을 차례로 이음 */
   path(points, closed = false, list = this.line) {
@@ -84,7 +86,7 @@ class Kit {
   }
   /* 가운데 x·z, 바닥 y */
   box(w, h, d, x, y, z, color, { r = Math.min(.09, w * .2, h * .2, d * .2), b = 'clay', seg = 1, line = true } = {}) {
-    if (Math.min(w, h, d) < .13) r = 0; // 얇은 판은 둥글려도 티가 안 남
+    if (this.plain || Math.min(w, h, d) < .13) r = 0; // 얇은 판은 둥글려도 티가 안 남
     this.put(roundBox(w, h, d, r, seg), color, b, new M4().makeTranslation(x, y + h / 2, z));
     if (!line) return;
     const [x0, x1, y0, y1, z0, z1] = [x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2];
@@ -100,7 +102,7 @@ class Kit {
   }
   /* 원기둥. axis 방향으로 섬 */
   cyl(r0, r1, h, x, y, z, color, { axis = 'y', seg = 16, b = 'clay', line = true, open = false } = {}) {
-    const m = new M4();
+    const m = new M4(); if (this.plain) seg = Math.min(seg, r0 > 1.5 ? 16 : 8);
     if (axis === 'y') m.makeTranslation(x, y + h / 2, z);
     if (axis === 'z') m.makeRotationX(Math.PI / 2).setPosition(x, y, z);
     if (axis === 'x') m.makeRotationZ(Math.PI / 2).setPosition(x, y, z);
@@ -112,12 +114,14 @@ class Kit {
   }
   /* 두 점을 잇는 막대 */
   rod(a, b, r, color, bucket = 'clay', seg = 6) {
+    if (this.plain) seg = 4;
     const p = new V3(...a), q = new V3(...b), dir = q.clone().sub(p), len = dir.length();
     const m = new M4().compose(p.clone().add(q).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), dir.normalize()), new V3(1, 1, 1));
     this.put(new THREE.CylinderGeometry(r, r, len, seg, 1), color, bucket, m);
     this.path([a, b]);
   }
   ball(r, x, y, z, color, { s = [1, 1, 1], b = 'clay', detail = 3, rough = 0, line = false } = {}) {
+    if (this.plain) detail = Math.min(detail, b === 'leaf' && r > 1.2 ? 2 : r > .3 ? 1 : 0);
     if (b === 'bulb') { const g = new V3(x, y, z).applyMatrix4(this.m); this.glow.push(g.x, g.y, g.z, r); }
     const g = new THREE.IcosahedronGeometry(r, detail);
     const p = g.attributes.position, n = g.attributes.normal, v = new V3();
@@ -187,11 +191,14 @@ function pane(k, x, y, z, w, h, { frame = PAL.ivory, arch = false, sill = true, 
     k.slab(outer, .22, x, y, z + .06, frame, { holes: [inner] });
     k.slab(inner.slice().reverse(), .04, x, y, z + .02, tint, { b: glass, line: false });
   } else {
+    if (k.plain) { k.box(w, h, .14, x, y, z + .05, frame, { r: 0, line: false }); k.box(w - t * 2, h - t * 2, .04, x, y + t, z + .12, tint, { r: 0, b: glass, line: false }); z += .1; }
+    else {
     k.box(w - t, h - t, .04, x, y + t / 2, z + .02, tint, { r: 0, b: glass, line: false });
     k.box(w, t, .22, x, y + h - t, z + .06, frame, { r: .02, line: false });
     k.box(w, t, .22, x, y, z + .06, frame, { r: .02, line: false });
     k.box(t, h, .22, x - w / 2 + t / 2, y, z + .06, frame, { r: .02, line: false });
     k.box(t, h, .22, x + w / 2 - t / 2, y, z + .06, frame, { r: .02, line: false });
+    }
     k.path([[x - w / 2, y, z + .17], [x + w / 2, y, z + .17], [x + w / 2, y + h, z + .17], [x - w / 2, y + h, z + .17]], true);
     k.path([[x - w / 2 + t, y + t, z + .04], [x + w / 2 - t, y + t, z + .04], [x + w / 2 - t, y + h - t, z + .04], [x - w / 2 + t, y + h - t, z + .04]], true);
   }

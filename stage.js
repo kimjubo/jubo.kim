@@ -7,7 +7,8 @@ const { Kit, PAL } = Town;
 const C = (v) => new THREE.Color(v);
 const LAYER = 1;
 
-function create(renderer) {
+/* matte: 반사 없는 가벼운 재질. 명암만 쓰는 배경 도시용 */
+function create(renderer, { matte = false } = {}) {
   const time = { night: { value: 0 } };
   const mats = {};
   /* 재질 열 가지가 셰이더 하나를 같이 씀(kind로 구분). 따로 두면 처음 뜨는 데 몇 초씩 더 걸림 */
@@ -36,7 +37,7 @@ function create(renderer) {
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${branch(2)}`);
   };
   Object.entries(KINDS).forEach(([name, [look]], n) => {
-    const m = new THREE.MeshStandardMaterial({ vertexColors: true, ...look });
+    const m = matte ? new THREE.MeshLambertMaterial({ vertexColors: true }) : new THREE.MeshStandardMaterial({ vertexColors: true, ...look });
     m.onBeforeCompile = (s) => weave(s, n); m.customProgramCacheKey = () => 'town'; mats[name] = m;
   });
 
@@ -61,9 +62,10 @@ function create(renderer) {
   });
 
   /* 모은 부품을 그릴 수 있는 덩어리로 */
-  function build(draw, { shadow = true, receive = true, solid = true } = {}) {
+  /* plain: 멀리서 볼 모형. 모서리를 둥글리지 않아 훨씬 가벼움 */
+  function build(draw, { shadow = true, receive = true, solid = true, plain = false } = {}) {
     const k = new Kit(), group = new THREE.Group();
-    draw(k);
+    k.plain = plain; draw(k);
     Object.entries(k.buckets).forEach(([name, bucket]) => {
       const g = bucket.geometry(), mesh = new THREE.Mesh(g, mats[name]);
       mesh.castShadow = shadow && !['bulb', 'cloud', 'far', 'room'].includes(name); mesh.receiveShadow = receive && name !== 'cloud'; group.add(mesh);
