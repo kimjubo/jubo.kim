@@ -98,6 +98,11 @@ footer { position: relative; }
 .city { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; opacity: 0; transition: opacity .9s; }
 .city.on { opacity: 1; }
 
+/* 배경 도면에 닿은 글자: 원 안은 밝은색, 밖은 원래 색 (city.js가 붙였다 뗌) */
+@supports (color: color-mix(in srgb, red, blue)) and ((-webkit-background-clip: text) or (background-clip: text)) {
+  .lit { background: radial-gradient(circle at var(--at), color-mix(in srgb, #f3faf2 var(--on-plan), currentColor) calc(var(--r) - 3px), currentColor calc(var(--r) + 3px)) fixed; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+}
+
 /* 소개·이력서 */
 .intro p { font-size: clamp(1.65rem, 4vw, 3.25rem); font-weight: 700; line-height: 1.42; letter-spacing: -.04em; text-wrap: pretty; }
 .title { margin-bottom: 1.5rem; }

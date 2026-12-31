@@ -68,31 +68,48 @@ City.start = async () => {
   /* ── 벽 위에 얹는 명암과 도면 ── */
   /* 명암은 1.5배로 크게 그려 줄이고(다중 샘플링보다 훨씬 빠름), 도면은 커서 둘레만 그림 */
   const MOST = 28, FINE = 1.5, shot = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }), plan = new THREE.WebGLRenderTarget(4, 4, { samples: 4 });
-  const U = { a: { value: shot.texture }, b: { value: plan.texture }, texel: { value: new THREE.Vector2() }, lens: { value: new THREE.Vector4(0, 0, 1, 0) }, px: { value: 1 }, night: stage.time.night, texts: { value: Array.from({ length: MOST }, () => new THREE.Vector4()) }, pale: { value: new Array(MOST).fill(0) }, count: { value: 0 } };
+  const U = { a: { value: shot.texture }, b: { value: plan.texture }, texel: { value: new THREE.Vector2() }, lens: { value: new THREE.Vector4(0, 0, 1, 0) }, px: { value: 1 }, night: stage.time.night, texts: { value: Array.from({ length: MOST }, () => new THREE.Vector4()) }, count: { value: 0 } };
   const finish = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: U, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.NoBlending, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-    fragmentShader: `varying vec2 v; uniform sampler2D a, b; uniform vec2 texel; uniform vec4 lens, texts[${MOST}]; uniform float px, night, pale[${MOST}]; uniform int count;
+    fragmentShader: `varying vec2 v; uniform sampler2D a, b; uniform vec2 texel; uniform vec4 lens, texts[${MOST}]; uniform float px, night; uniform int count;
       float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
       float tone(vec2 u){ vec3 c = clamp(texture2D(a, u).rgb, 0., 8.) * .82; c = clamp((c * (2.51 * c + .03)) / (c * (2.43 * c + .59) + .14), 0., 1.); return pow(dot(c, vec3(.3,.59,.11)), 1. / 2.2); }
       void main(){
         vec2 f = gl_FragCoord.xy / px; float quiet = 0., shut = 0.;
-        for (int i = 0; i < ${MOST}; i++) { if (i >= count) break; vec4 t = texts[i]; float o = length(max(abs(f - t.xy) - t.zw, 0.)); quiet = max(quiet, 1. - smoothstep(0., 60., o)); shut = max(shut, (1. - smoothstep(4., 44., o)) * mix(1., .5, pale[i])); }
+        for (int i = 0; i < ${MOST}; i++) { if (i >= count) break; vec4 t = texts[i]; float o = length(max(abs(f - t.xy) - t.zw, 0.)); quiet = max(quiet, 1. - smoothstep(0., 60., o)); shut = max(shut, 1. - smoothstep(2., 26., o)); }
         float y = (tone(v + texel * vec2(.25, .75)) + tone(v + texel * vec2(.75, -.25)) + tone(v + texel * vec2(-.25, -.75)) + tone(v + texel * vec2(-.75, .25))) * .25, d = y - mix(.7, .3, night), calm = 1. - .76 * quiet;
         float low = clamp(-d * mix(.62, .9, night), 0., .4) * calm, high = clamp(d * mix(.85, .45, night), 0., .28) * calm;
         vec4 o = vec4(vec3(.02,.17,.2) * low + mix(vec3(1.,.98,.92), vec3(1.,.84,.55), night) * high, low + high);
         o.rgb += (ign(gl_FragCoord.xy) - .5) / 255. * o.a;
-        float k = (1. - smoothstep(.7, 1., distance(gl_FragCoord.xy, lens.xy) / lens.z)) * lens.w * (1. - shut);
-        if (k > .001) { vec2 g1 = abs(fract(f / 28.) - .5), g2 = abs(fract(f / 140.) - .5); float grid = step(.5 - .5 / 28., max(g1.x, g1.y)) * .1 + step(.5 - .5 / 140., max(g2.x, g2.y)) * .13; o = mix(o, vec4(pow(texture2D(b, (gl_FragCoord.xy - lens.xy) / lens.z * .5 + .5).rgb, vec3(1. / 2.2)) + grid, 1.), k); }
+        float k = (1. - smoothstep(.7, 1., distance(gl_FragCoord.xy, lens.xy) / lens.z)) * lens.w;
+        if (k > .001) { vec2 g1 = abs(fract(f / 28.) - .5), g2 = abs(fract(f / 140.) - .5); float grid = step(.5 - .5 / 28., max(g1.x, g1.y)) * .1 + step(.5 - .5 / 140., max(g2.x, g2.y)) * .13; vec3 ground = pow(vec3(.0030, .0595, .0343), vec3(1. / 2.2)), line = pow(texture2D(b, (gl_FragCoord.xy - lens.xy) / lens.z * .5 + .5).rgb, vec3(1. / 2.2)) + grid; o = mix(o, vec4(mix(line, ground, shut * .72), 1.), k); }
         gl_FragColor = o; }`,
   })); finish.frustumCulled = false;
   const lastScene = new THREE.Scene(), lastCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); lastScene.add(finish);
 
   /* 글자 덩어리의 자리. 페이지 기준으로 재 두고 스크롤만큼만 옮김 */
   const TEXT = '#about p, main h2, .sign, .feature > span, .grid a > span, #cap, .more-link a, .links, .room .wrap > p, .career, #more, #resume .cols, #resume .gap, #resume .certs, #resume .title .actions, #contact .contact > div p, #contact form';
-  let texts = [], measured = 0;
+  let texts = [], words = [], measured = 0;
   function measure() {
     measured = performance.now();
-    texts = [...main.querySelectorAll(TEXT)].map((e) => { const r = e.getBoundingClientRect(); if (!r.width || !r.height) return null; const [red, green, blue] = getComputedStyle(e).color.match(/[\d.]+/g).map(Number); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, w: r.width / 2, h: r.height / 2, pale: red * .3 + green * .59 + blue * .11 > 140 ? 1 : 0 }; }).filter(Boolean);
+    texts = [...main.querySelectorAll(TEXT)].map((e) => { const r = e.getBoundingClientRect(); return r.width && r.height ? { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, w: r.width / 2, h: r.height / 2 } : null; }).filter(Boolean);
+    /* 도면 안에서 밝게 뒤집을 어두운 글자. 바탕이 칠해진 버튼과 입력 칸, 길 그림 위 이름은 뺌 */
+    words = [];
+    main.querySelectorAll('p, h2, h3, a, button, summary, strong, small, span, li, dt, dd, div').forEach((e) => {
+      const css = getComputedStyle(e), written = [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || css.textDecorationLine !== 'none'; if (!written || e.closest('.fill, .line, .street, .flow-stage, .pick, .step, form')) return;
+      const r = e.getBoundingClientRect(); if (!r.width || !r.height || !e.checkVisibility?.()) return;
+      const [red, green, blue] = css.color.match(/[\d.]+/g).map(Number); if (red * .3 + green * .59 + blue * .11 < 140) words.push({ e, x: r.left, y: r.top + scrollY, w: r.width, h: r.height });
+    });
+  }
+  /* 도면이 닿은 글자만 커서 자리에서 밝은색으로 칠함(style.css의 .lit) */
+  const lit = main.getElementsByClassName('lit');
+  function invert() {
+    const r = lensSize() / 2 * .82, hit = new Set();
+    if (lens > .01) words.forEach(({ e, x, y, w, h }) => {
+      const left = x - mouse.lx, top = y - scrollY - mouse.ly; if (Math.hypot(Math.max(left, 0, -left - w), Math.max(top, 0, -top - h)) > r) return;
+      hit.add(e); e.classList.add('lit'); e.style.setProperty('--at', `${mouse.lx.toFixed(1)}px ${mouse.ly.toFixed(1)}px`); e.style.setProperty('--r', `${r.toFixed(1)}px`); e.style.setProperty('--on-plan', `${(lens * 100).toFixed(0)}%`);
+    });
+    [...lit].forEach((e) => { if (!hit.has(e)) { e.classList.remove('lit'); ['--at', '--r', '--on-plan'].forEach((name) => e.style.removeProperty(name)); } });
   }
 
   /* ── 카메라와 그리기 ── */
@@ -112,7 +129,7 @@ City.start = async () => {
     const sx = 0, sz = Math.round(z / 14) * 14; if (sun.target.position.z !== sz || shadows) { sun.target.position.set(sx, 0, sz); sun.position.set(sx - 66, 92, sz + 26); sun.target.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; shadows = false; }
     camera.layers.set(0); const seen = Math.max(0, Math.min(height, Math.ceil(height - main.getBoundingClientRect().top))); shot.scissorTest = true; shot.scissor.set(0, 0, shot.width, Math.ceil(seen * ratio * FINE)); // 첫 화면에 가려진 윗부분은 건너뜀
     renderer.setRenderTarget(shot); renderer.setClearColor('#8a8f86', 1); renderer.clear(); renderer.render(scene, camera);
-    let n = 0; texts.forEach((t) => { const y = t.y - scrollY; if (n < MOST && y + t.h > -60 && y - t.h < height + 60) { U.texts.value[n].set(t.x, height - y, t.w, t.h); U.pale.value[n++] = t.pale; } }); U.count.value = n;
+    let n = 0; texts.forEach((t) => { const y = t.y - scrollY; if (n < MOST && y + t.h > -60 && y - t.h < height + 60) { U.texts.value[n++].set(t.x, height - y, t.w, t.h); } }); U.count.value = n;
     if (lens > .01) {
       const r = lensSize() / 2 * ratio, lx = mouse.lx * ratio, ly = (height - mouse.ly) * ratio; U.lens.value.set(lx, ly, r, lens);
       camera.setViewOffset(width * ratio, height * ratio, lx - r, height * ratio - ly - r, r * 2, r * 2); camera.layers.set(Stage.LAYER); renderer.setRenderTarget(plan); renderer.setClearColor('#0a4534', 1); renderer.clear(); renderer.render(scene, camera); camera.clearViewOffset();
@@ -128,7 +145,7 @@ City.start = async () => {
     const goal = root.classList.contains('dark') ? 1 : 0, fade = parseFloat(getComputedStyle(root).getPropertyValue('--fade')) || 0;
     if (night !== goal) { night = fade ? Math.max(0, Math.min(1, night + Math.sign(goal - night) * pass / fade)) : goal; stage.setNight(night, scene); }
     if (performance.now() - measured > 700) measure();
-    draw();
+    draw(); invert();
     if (raw && raw < 200 && ++seen > 8) { slow = slow * .93 + raw * .07; if (seen > 60 && slow > 26 && ratio > .8) { ratio = Math.max(.8, ratio * .85); seen = 0; slow = 0; resize(true); } }
     if (at !== scrollY || night !== goal || mouse.x !== mouse.gx || mouse.y !== mouse.gy || mouse.lx !== mouse.tx || mouse.ly !== mouse.ty || lens !== (over ? 1 : 0)) wake(); else clock = 0;
   }
@@ -144,6 +161,7 @@ City.start = async () => {
     mouse.tx = event.clientX; mouse.ty = event.clientY; mouse.gx = event.clientX / width * 2 - 1; mouse.gy = event.clientY / height * 2 - 1;
     const inside = main.contains(event.target); if (inside && !over && lens < .05) { mouse.lx = mouse.tx; mouse.ly = mouse.ty; } over = inside; wake();
   }, { passive: true });
+  main.addEventListener('click', () => { measured = 0; wake(); });
   root.addEventListener('pointerleave', () => { over = false; wake(); });
   new ResizeObserver(() => resize()).observe(canvas); new ResizeObserver(() => { measured = 0; wake(); }).observe(main);
   new MutationObserver(() => { measured = 0; wake(); }).observe(root, { attributes: true, attributeFilter: ['class', 'lang'] });
