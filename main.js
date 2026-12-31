@@ -107,7 +107,7 @@ document.addEventListener('keydown', (event) => {
 });
 addEventListener('hashchange', openFromHash);
 
-/* 그림 커버 플로우. 가운데 그림은 정면, 나머지는 62도 돌아서 양옆에 겹쳐 섬 */
+/* 그림 커버 플로우. 가운데 그림은 정면, 나머지는 절반 높이로 62도 돌아서 양옆에 겹쳐 섬 */
 const flow = $('flow');
 const covers = [...flow.children];
 const FIRST = Math.max(0, covers.findIndex((li) => li.querySelector('[src*="empire"]')));
@@ -121,12 +121,37 @@ covers.forEach((li) => {
   mirror.className = 'mirror';
   link.append(mirror);
 });
+/* 그림마다 가운데로 왔을 때의 자리를 미리 계산해 두고, 넘어가는 동안은 두 자리 사이를 이음 */
+const [COS, SIN] = [Math.cos(62 * Math.PI / 180), Math.sin(62 * Math.PI / 180)];
+let seats = [];
+function measure() {
+  const sizes = covers.map((li) => [li.offsetWidth, li.offsetHeight]);
+  const tall = Math.max(...sizes.map((size) => size[1])), side = tall / 2; // 옆 그림의 높이는 모두 같음
+  const depth = tall * 2.1; // style.css의 perspective와 같은 값
+  seats = covers.map((_, now) => {
+    const seat = [];
+    seat[now] = { x: 0, z: 0, scale: 1 };
+    const gap = sizes[now][0] / 2 + side * .14;
+    [-1, 1].forEach((way) => {
+      let edge = 0; // 바깥쪽 모서리. 바로 안쪽 그림보다 한 칸씩 더 나가서 모두 같은 폭으로 보임
+      for (let index = now + way; covers[index]; index += way) {
+        const [w, h] = sizes[index], scale = side / h, width = w * scale;
+        edge = Math.max(edge + side * .42, gap * (1 + width * SIN / depth) + width * COS);
+        seat[index] = { x: way * (edge - width * COS / 2), z: -width * SIN / 2, scale };
+      }
+    });
+    return seat;
+  });
+}
 function place() {
+  const low = Math.floor(pos), high = Math.ceil(pos), part = pos - low;
   covers.forEach((li, index) => {
     const d = index - pos, far = Math.abs(d), k = Math.max(-1, Math.min(1, d));
     li.style.visibility = far > SHOWN ? 'hidden' : '';
     if (far > SHOWN) return;
-    li.style.transform = `translateX(-50%) translateX(calc(var(--c) * ${k * .98 + (d - k) * .27})) translateZ(calc((var(--w) * .44 + var(--c) * .28) * ${-Math.abs(k)})) rotateY(${-62 * k}deg)`;
+    const [from, to] = [seats[low][index], seats[high][index]];
+    const mix = (key) => from[key] + (to[key] - from[key]) * part;
+    li.style.transform = `translateX(-50%) translate3d(${mix('x')}px, 0, ${mix('z')}px) rotateY(${-62 * k}deg) scale(${mix('scale')})`;
     li.style.zIndex = 100 - Math.round(far * 10);
     li.style.setProperty('--dim', Math.min(.72, far * .14));
   });
@@ -151,6 +176,7 @@ function flowTo(target) {
   if (calm.matches) { pos = goal; place(); return; }
   if (!frame) { clock = performance.now(); frame = requestAnimationFrame(tick); }
 }
+new ResizeObserver(() => { measure(); place(); }).observe(flow);
 const turn = (by) => flowTo(Math.round(goal) + by);
 flow.setAttribute('role', 'group');
 $('prev').addEventListener('click', () => turn(-1));
@@ -228,14 +254,15 @@ function pick(item) {
   const image = big.querySelector('img');
   const src = link.querySelector('img').src;
   if (image.src !== src) image.src = src;
+  image.className = link.querySelector('img').className;
+  big.classList.toggle('shot', link.classList.contains('shot')); // 유튜브 영상은 크게 보기 대신 유튜브로 감
   big.querySelector('.words').innerHTML = link.querySelector('span').innerHTML;
-  if (link.classList.contains('shot')) big.querySelector('.words').innerHTML = `<strong>${link.querySelector('span').innerHTML}</strong>`;
 }
 document.querySelectorAll('.room .grid').forEach((list) => {
   const box = document.createElement('div');
   box.className = 'pick-room';
   const big = document.createElement('a');
-  big.className = `feature ${list.querySelector('a').className}`;
+  big.className = 'feature';
   big.innerHTML = '<img alt="" width="1600" height="900"><span class="words" aria-live="polite"></span>';
   list.before(box);
   box.append(big, list);
@@ -259,10 +286,10 @@ document.querySelectorAll('.room .grid').forEach((list) => {
 
 /* 작품 크게 보기 */
 const viewer = $('viewer');
-document.querySelectorAll('.feature.shot, #flow .shot').forEach((shot) => shot.addEventListener('click', (event) => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+document.querySelectorAll('.feature, #flow .shot').forEach((shot) => shot.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || !shot.classList.contains('shot')) return;
   event.preventDefault();
-  const caption = shot.querySelector(`span [lang=${root.lang}]`).textContent;
+  const caption = [...shot.querySelectorAll(`span [lang=${root.lang}]`)].map((text) => text.textContent).join(', ');
   viewer.querySelector('img').src = shot.href;
   viewer.querySelector('img').alt = caption;
   viewer.querySelector('p').textContent = caption;
@@ -365,6 +392,7 @@ if (location.pathname === '/index.html') {
 const asked = new URLSearchParams(location.search).get('lang') || store.get('lang');
 setLang(asked === 'en' ? 'en' : 'ko');
 setDark(store.get('theme') === 'dark');
+measure();
 place();
 openFromHash();
 /* 글꼴과 그림이 다 온 뒤 한 번 더 맞춤. 그 전에 손을 댔으면 그대로 둠 */
