@@ -77,90 +77,17 @@ nav .line { min-height: 44px; padding-inline: .9rem; }
 .menu div { position: absolute; top: 100%; left: -1rem; min-width: 11rem; padding: .5rem 0; background: var(--ink); color: var(--on); }
 .menu div a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; text-decoration: none; }
 .menu div a:hover { text-decoration: underline; }
-/* --b: 인사말 바닥. 납작한 창에서도 아래 소개 줄이 건물 지붕에 닿지 않는 높이 */
-.hero { --g: clamp(56px, 7.4vw, 150px); --w: clamp(1.05rem, 1.6vw, 1.75rem); --b: max(calc(var(--u) * 410 - .5 * var(--g)), calc(var(--u) * 302 + 1.8 * var(--w))); --d: clamp(190px, 24vw, 360px); position: relative; height: max(calc((100vh - 62px) * .72), 32.4vw); height: max(calc((100svh - 62px) * .72), 32.4vw); min-height: 396px; max-height: 912px; overflow: hidden; isolation: isolate; touch-action: pan-y; }
-.scene { position: absolute; inset: 0; background: linear-gradient(#b5dfdf, #dcefe3 42%, #fdeed7 72%); }
-.scene.night { background: linear-gradient(#081d2b, #12384a 45%, #2d5a60 75%); }
-.hero svg { position: absolute; left: -4%; top: -3%; width: 108%; height: 103%; overflow: visible; will-change: transform; pointer-events: none; }
-.hero .defs { width: 0; height: 0; }
-.hero text { font-family: 'Gothic A1', 'Malgun Gothic', sans-serif; font-weight: 900; letter-spacing: -.03em; }
-.hero .wh { stroke: #12463a; stroke-width: 4; }
-.hero .sp { stroke: #b9c4be; stroke-width: 1.4; }
-/* 색이 섞이는 동안 그림 속 도형 수천 개를 다시 계산하지 않게 여기서 끊음 */
-.scene, .sheet { --fade: 0s; color: #000; --ink: #000; --bg: #000; --on: #000; --soft: #000; --tint: #000; --line: #000; --field: #000; --edge: #000; --grid: #000; --bar: #000; --hello: #000; --sky: #000; --road: #000; color-scheme: light; }
-.world { position: absolute; inset: 0; }
-/* 인사말: 하늘과 산 사이. --u는 그림 한 칸의 화면 크기 */
-.greet { position: absolute; inset: 0; color: #07573a; font-weight: 900; font-size: var(--g); line-height: 1; white-space: nowrap; will-change: transform; pointer-events: none; }
-.night .greet { color: #fff0cf; }
-.hi { position: absolute; left: 0; right: 0; bottom: var(--b); text-align: center; letter-spacing: -.05em; }
-.greet b { position: absolute; left: var(--p); bottom: calc(var(--u) * 250); font: inherit; opacity: 0; }
-/* 기본은 산 위에 떠 있는 모습. 떠오르는 동작은 움직임을 허용한 기기에서만 더함 */
-@media (prefers-reduced-motion: no-preference) {
-  .hi { animation: rise 2.8s .3s cubic-bezier(.16, .8, .3, 1) both; }
-  .greet b { animation: drift var(--t) var(--d) linear infinite; }
-}
-.calm .greet * { animation: none; }
-/* 멈춘 화면에서는 앞쪽 작은 구름이 글자를 계속 가리므로 뺌 */
-.calm .hero svg:nth-of-type(3) .flow { display: none; }
-@keyframes rise { from { transform: translateY(calc(var(--u) * 100 + .7em)); } to { transform: none; } }
-@keyframes drift {
-  /* 소개 한 줄을 지난 다음에 나타남 */
-  0%, 13% { opacity: 0; }
-  0% { transform: translate(calc(var(--p) * -1), 0); }
-  17% { opacity: .6; }
-  14% { transform: translate(calc(var(--p) * -1 + 12px), calc(var(--u) * -130)); }
-  28% { transform: translate(calc(var(--p) * -1 - 10px), calc(var(--u) * -260)); }
-  36% { opacity: .6; }
-  46%, 100% { opacity: 0; transform: translate(calc(var(--p) * -1 + 8px), calc(var(--u) * -430)); }
-}
+/* 첫 화면: 3D 거리(hero.js). 뜨기 전과 3D가 안 되는 기기에서는 구운 그림을 보여줌 */
+.hero { position: relative; height: max(calc((100vh - 62px) * .72), 32.4vw); height: max(calc((100svh - 62px) * .72), 32.4vw); min-height: 396px; max-height: 912px; overflow: hidden; isolation: isolate; touch-action: pan-y; background: #b9d9d2; }
+.hero.night { background: #12303f; }
+.world, .world > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world::before { content: ''; position: absolute; inset: 0; background: url(street/town.webp) 50% 50% / cover; }
+.night .world::before { background-image: url(street/town-night.webp); }
+@media (max-aspect-ratio: 1/1) { .world::before { background-image: url(street/town-tall.webp); } .night .world::before { background-image: url(street/town-tall-night.webp); } }
+.world canvas { display: block; animation: appear .7s both; }
+@keyframes appear { from { opacity: 0; } }
 .hero .actions { position: absolute; z-index: 3; inset: auto 0 1.5rem; justify-content: flex-end; pointer-events: none; }
 .hero .actions a { pointer-events: auto; }
-/* 인사말 아래 소개 한 줄. 색은 본문이 아니라 첫 화면의 낮밤을 따름 */
-.who { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--b) - 1.8 * var(--w)); padding-inline: 1rem; text-align: center; color: #07573a; font-size: var(--w); font-weight: 700; line-height: 1.35; letter-spacing: -.02em; pointer-events: none; transition: color var(--fade) ease-in-out; }
-.night .who { color: #fff0cf; }
-/* 큰 인사가 다 떠오른 다음에 나타남. 그림이 깔릴 때 함께 출발하고 함께 멈춤 */
-@media (prefers-reduced-motion: no-preference) {
-  .js .hero:not(:has(.scene)) .who { opacity: 0; }
-  .hero:has(.scene) .who { animation: appear .8s 2s both; }
-}
-@keyframes appear { from { opacity: 0; } }
-/* 커서 그림자: 옅은 그늘 위에 도면 선만 얹음(검정은 screen에서 사라짐) */
-.shadow, .lens { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); will-change: transform; pointer-events: none; }
-.shadow { background: radial-gradient(closest-side, #07573a 68%, transparent); opacity: .46; }
-.shadow, .lens { transition: opacity .4s; }
-/* 손대기 전에는 인사말을 가리지 않게 숨김 */
-.hero:not(.touched) :is(.shadow, .lens) { opacity: 0; }
-.lens { overflow: hidden; mix-blend-mode: screen; -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); }
-.sheet { position: absolute; left: 0; top: 0; background: #000; will-change: transform; }
-.sheet::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#ffffff1f 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, #ffffff1f 1px, transparent 1px) 0 0 / 28px 28px; }
-.sheet svg * { fill: #000; stroke: #f1fff6; stroke-width: 1.15; }
-.sheet svg .l { fill: none; }
-.sheet svg .k, .world svg .d { display: none; }
-.sheet svg .d * { fill: none; stroke: #ffe27a; }
-.sheet svg .d text { fill: #ffe27a; stroke: none; font-weight: 500; font-size: 13px; letter-spacing: 0; }
-/* 도면에는 큰 인사만. 작은 인사까지 그리면 느려짐 */
-.sheet .greet b { display: none; }
-.sheet .greet { color: #000; -webkit-text-stroke: 1.5px #f1fff6; }
-/* 움직이는 것들: 그림 속 자리는 street.js가 정함 */
-.flow { transform: translateX(var(--rest)); animation: flow var(--t) var(--d) linear infinite; }
-.float { animation: float var(--t) var(--d) ease-in-out infinite alternate; }
-.flap { animation: flap .62s var(--d) ease-in-out infinite alternate; }
-.sway { animation: sway 4.5s ease-in-out infinite alternate; }
-.spin { animation: spin var(--t) linear infinite; }
-.fly { transform: translateX(var(--rest)); animation: fly var(--t) var(--d) linear infinite; }
-.drive { transform: translateX(var(--rest)); animation: var(--k) var(--t) var(--d) linear infinite; }
-@keyframes flow { from { transform: translateX(-800px); } to { transform: translateX(3000px); } }
-@keyframes float { 0% { transform: translate(0, 9px) rotate(-.4deg); } 50% { transform: translate(var(--x), -2px); } 100% { transform: translate(0, -15px) rotate(.4deg); } }
-@keyframes flap { from { transform: scaleY(1.15); } to { transform: scaleY(-.45); } }
-@keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes fly { 0% { transform: translate(var(--from), 20px); } 25% { transform: translate(calc(var(--from) * .67 + var(--to) * .33), -8px); } 50% { transform: translate(calc(var(--from) * .33 + var(--to) * .67), 14px); } 75%, 100% { transform: translate(var(--to), -14px); } }
-@keyframes drive-right { 0% { transform: translateX(-660px); } 28%, 100% { transform: translateX(2860px); } }
-@keyframes drive-left { 0% { transform: translateX(2820px); } 22%, 100% { transform: translateX(-640px); } }
-@keyframes drive-bike { 0% { transform: translateX(-560px); } 42%, 100% { transform: translateX(2760px); } }
-.still .hero svg *, .still .greet *, .still .hero .who { animation-play-state: paused !important; }
-@media (prefers-reduced-motion: reduce) { .hero svg * { animation: none !important; } }
-html:not(.js) .shadow, html:not(.js) .lens { display: none; }
 .actions .text:last-child { padding-right: 0; }
 
 /* 소개·이력서 */
@@ -197,11 +124,12 @@ main > section#work { padding-bottom: 0; background: linear-gradient(var(--bg) 2
 .street a > span { display: flex; justify-content: center; padding: clamp(.6rem, 1.6vw, 1.4rem) 0 clamp(.9rem, 2.2vw, 1.9rem); color: var(--sign); font-size: clamp(.95rem, 2.4vw, 1.9rem); font-weight: 900; line-height: 1.1; letter-spacing: -.05em; white-space: nowrap; }
 .street a:hover > span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .path { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(5.6rem, 13.5vw, 11rem); overflow: hidden; }
-.house { position: relative; display: block; margin-inline: auto; width: min(100%, 11.5rem); aspect-ratio: 196 / 296; overflow: hidden; }
-.house img { position: absolute; left: 50%; bottom: 0; width: 122%; max-width: none; transform: translateX(-50%); }
+.house { position: relative; display: block; margin-inline: auto; width: min(100%, 11.5rem); aspect-ratio: 196 / 262; }
+.house img { position: absolute; left: 50%; bottom: 0; width: 152%; max-width: none; height: auto; transform: translateX(-50%); }
 .path img, .strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .path img { object-position: 50% 0; }
-.strip { position: relative; height: clamp(130px, 16.5vw, 260px); overflow: hidden; }
+.strip { position: relative; height: clamp(150px, 20.77vw, 540px); overflow: hidden; }
+#work { overflow-x: clip; }
 :is(.house, .path) .night { opacity: 0; transition: opacity var(--fade) ease-in-out; }
 .dark :is(.house, .path) .night { opacity: 1; }
 /* 집에 다가가면 불이 켜짐 */
@@ -215,17 +143,17 @@ main .room { padding-top: calc(58px + clamp(1.25rem, 3svh, 2.25rem)); }
 html[lang=en] :is(.sign, #contact h2) { letter-spacing: -.05em; }
 .room strong { display: block; font-size: 1.3rem; line-height: 1.3; letter-spacing: -.03em; }
 .room small { font-size: 1rem; line-height: 1.5; }
-#apps { --wall: #1e5a56; --ink: #fbf4e6; --bg: #1e5a56; --on: #1e5a56; --soft: #cfe6dc; --tint: #17474480; --trim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='58'%3E%3Cpath d='M0 0h96v22H0z' fill='%2312322f'/%3E%3Cpath d='M0 22h96v5H0z' fill='%23cfd6d1'/%3E%3Cpath d='M0 27h96v9H0z' fill='%2300000022'/%3E%3C/svg%3E"); }
-#games { --wall: #b3d4da; --ink: #12463a; --bg: #b3d4da; --on: #fff; --soft: #24544a; --tint: #8dbac3; --trim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='58'%3E%3Cpath d='M0 0h96v32a24 24 0 0 1-48 0a24 24 0 0 1-48 0z' fill='%230f3d3a' opacity='.13' transform='translate(0 -.5) scale(1 1.03)'/%3E%3Cpath d='M0 0h48v26a24 24 0 0 1-48 0z' fill='%23ee5535'/%3E%3Cpath d='M48 0h48v26a24 24 0 0 1-48 0z' fill='%23fbf4e6'/%3E%3C/svg%3E"); }
-#web { --wall: #f6d5c1; --ink: #12463a; --bg: #f6d5c1; --on: #fff; --soft: #3a5a4c; --tint: #eabda3; --trim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='58'%3E%3Cpath d='M0 0h96v32a24 24 0 0 1-48 0a24 24 0 0 1-48 0z' fill='%230f3d3a' opacity='.13' transform='translate(0 -.5) scale(1 1.03)'/%3E%3Cpath d='M0 0h48v26a24 24 0 0 1-48 0z' fill='%23efbb55'/%3E%3Cpath d='M48 0h48v26a24 24 0 0 1-48 0z' fill='%23fbf4e6'/%3E%3C/svg%3E"); }
-#pictures { --wall: #0f3634; --ink: #fbf4e6; --bg: #0f3634; --on: #0f3634; --soft: #a9cbbd; --tint: #17474480; --trim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='58'%3E%3Cpath d='M0 0h96v20H0z' fill='%23fbf4e6'/%3E%3Cpath d='M0 20h96v7H0z' fill='%23e3d5bd'/%3E%3Cpath d='M0 27h96v9H0z' fill='%2300000022'/%3E%3C/svg%3E"); overflow: clip; }
-#video { --wall: #efbb55; --ink: #3d2606; --bg: #efbb55; --on: #fff; --soft: #573a10; --tint: #d1983a; --trim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='58'%3E%3Cpath d='M0 0h48v40H0z' fill='%23d9432a'/%3E%3Cpath d='M0 40h48v8H0z' fill='%230f3d3a22'/%3E%3Ccircle cx='24' cy='20' r='6' fill='%23fff2c4'/%3E%3C/svg%3E"); }
+#apps { --wall: #1e5a56; --ink: #fbf4e6; --bg: #1e5a56; --on: #1e5a56; --soft: #cfe6dc; --tint: #17474480; --trim: url(street/trim-apps.webp); }
+#games { --wall: #b3d4da; --ink: #12463a; --bg: #b3d4da; --on: #fff; --soft: #24544a; --tint: #8dbac3; --trim: url(street/trim-games.webp); }
+#web { --wall: #f6d5c1; --ink: #12463a; --bg: #f6d5c1; --on: #fff; --soft: #3a5a4c; --tint: #eabda3; --trim: url(street/trim-web.webp); }
+#pictures { --wall: #0f3634; --ink: #fbf4e6; --bg: #0f3634; --on: #0f3634; --soft: #a9cbbd; --tint: #17474480; --trim: url(street/trim-pictures.webp); overflow: clip; }
+#video { --wall: #efbb55; --ink: #3d2606; --bg: #efbb55; --on: #fff; --soft: #573a10; --tint: #d1983a; --trim: url(street/trim-video.webp); }
 .dark #apps { --wall: #123c3a; --bg: #123c3a; --on: #123c3a; }
 .dark #games { --wall: #1c414b; --bg: #1c414b; --ink: #dcf0f0; --on: #1c414b; --soft: #a9ccd0; --tint: #16343c; }
 .dark #web { --wall: #54352b; --bg: #54352b; --ink: #fbe6d8; --on: #54352b; --soft: #e2bba5; --tint: #432a22; }
 .dark #pictures { --wall: #071f1e; --bg: #071f1e; --on: #071f1e; }
 .dark #video { --wall: #5a3e10; --bg: #5a3e10; --ink: #ffe9b8; --on: #5a3e10; --soft: #ecc983; --tint: #46300b; }
-.dark .room::before { filter: brightness(.72); }
+.dark .room::before { filter: brightness(.66) saturate(.9); }
 .more-link a, .links a { font-weight: 700; }
 
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
@@ -282,7 +210,6 @@ html:not(.js) .flow-foot { display: none; }
 /* 거리 끝은 밤. 낮 화면에서도 늘 밤으로 둠 */
 #contact { --ink: #fbf4e6; --bg: #0f2f3d; --on: #0f2f3d; --soft: #b5d2d0; --field: #17424e; --edge: #8fb9b8; --spark: #f6c566; margin-top: clamp(6rem, 11vw, 10rem); background: linear-gradient(#081d2b, #12384a 55%, #2d5a60); color: var(--ink); color-scheme: dark; }
 #contact h2 { font-size: clamp(3.5rem, 8vw, 7rem); line-height: 1; letter-spacing: -.07em; text-indent: -.04em; }
-#contact .day { opacity: 0; }
 .contact { display: flex; flex-wrap: wrap; gap: 2rem 3rem; padding-bottom: 3rem; }
 .contact > div { flex: 1 1 24rem; }
 .contact > div p { font-size: 1.25rem; }
@@ -324,7 +251,7 @@ dialog p { margin: .75rem 0; }
   .logo { font-size: 1.15rem; }
   .who { white-space: nowrap; }
   nav .wide { display: none; }
-  .hero { --w: clamp(.85rem, 4.3vw, 1.05rem); height: calc((100svh - 54px) * .72); }
+  .hero { height: calc((100svh - 54px) * .72); }
   .hero .actions { justify-content: center; }
   nav { gap: 0 .5rem; font-size: .9rem; }
   nav .icon { width: 36px; }
