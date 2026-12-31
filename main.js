@@ -88,10 +88,12 @@ function openFromHash(event) {
   const target = location.hash.length > 1 && $(location.hash.slice(1));
   if (!target) return;
   if (target.closest('[hidden]')) { $('work').scrollIntoView(); return; } // 자료 준비 중이라 숨긴 칸
-  const block = target.closest('.grid') ? 'center' : 'start';
+  const item = target.closest('.grid > li');
+  if (item) pick(item); // 항목 주소로 오면 그 항목을 큰 그림에 띄움
+  const place = item ? item.closest('.room') : target;
   // 처음 열 때 부드럽게 내려가면 도중에 끊겨서 바로 감
-  if (!event) target.scrollIntoView({ behavior: 'instant', block });
-  else if (block === 'center') target.scrollIntoView({ block });
+  if (!event) place.scrollIntoView({ behavior: 'instant' });
+  else if (item) place.scrollIntoView();
 }
 menu.addEventListener('click', (event) => {
   const link = event.target.closest('a');
@@ -217,9 +219,47 @@ if (!calm.matches) {
   }, { threshold: .5 }).observe(flow);
 }
 
+/* 작은 그림을 누르면 왼쪽 큰 그림과 설명이 바뀌고, 큰 그림을 누르면 그 작품으로 감 */
+function pick(item) {
+  const link = item.querySelector('a');
+  const big = item.closest('.pick-room').querySelector('.feature');
+  item.parentElement.querySelectorAll('a').forEach((other) => other.setAttribute('aria-pressed', other === link));
+  big.href = link.href;
+  const image = big.querySelector('img');
+  const src = link.querySelector('img').src;
+  if (image.src !== src) image.src = src;
+  big.querySelector('.words').innerHTML = link.querySelector('span').innerHTML;
+  if (link.classList.contains('shot')) big.querySelector('.words').innerHTML = `<strong>${link.querySelector('span').innerHTML}</strong>`;
+}
+document.querySelectorAll('.room .grid').forEach((list) => {
+  const box = document.createElement('div');
+  box.className = 'pick-room';
+  const big = document.createElement('a');
+  big.className = `feature ${list.querySelector('a').className}`;
+  big.innerHTML = '<img alt="" width="1600" height="900"><span class="words" aria-live="polite"></span>';
+  list.before(box);
+  box.append(big, list);
+  list.querySelectorAll('a').forEach((link) => link.setAttribute('role', 'button'));
+  pick(list.firstElementChild);
+  list.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const item = link.closest('li');
+    pick(item);
+    history.replaceState(null, '', `#${item.id || list.closest('.room').id}`); // 이 항목을 바로 공유할 수 있는 주소
+    big.scrollIntoView({ block: 'nearest' });
+  });
+  list.addEventListener('keydown', (event) => {
+    if (event.key !== ' ' || !event.target.matches('a')) return;
+    event.preventDefault();
+    event.target.click();
+  });
+});
+
 /* 작품 크게 보기 */
 const viewer = $('viewer');
-document.querySelectorAll('.shot').forEach((shot) => shot.addEventListener('click', (event) => {
+document.querySelectorAll('.feature.shot, #flow .shot').forEach((shot) => shot.addEventListener('click', (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   const caption = shot.querySelector(`span [lang=${root.lang}]`).textContent;
@@ -342,6 +382,8 @@ fetch(GAMES).then((answer) => (answer.ok ? answer.text() : '')).then((html) => {
     if (!mine) return;
     const src = full(image.getAttribute('src'));
     const shown = mine.querySelector('img');
-    if (shown.src !== src) shown.src = src;
+    if (shown.src === src) return;
+    shown.src = src;
+    if (mine.getAttribute('aria-pressed') === 'true') pick(mine.closest('li'));
   });
 }).catch(() => {});
